@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P5 Semester 1 Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear exam paper for a 10-year-old; nothing to distract from the questions
+   IDEA: a printed end-of-semester test booklet — white paper, numbered questions, marks in brackets
+   PICTURE: hand-drawn style figures (3D shapes, nets, spinners, bags, thermometers) in every question possible
+   COLOUR and TYPE: deep teal desk, white paper, teal figures, coral for marking; Archivo headings, Arimo body
+   LAYOUT: one centred paper column, section bands, sticky marking bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#0f5c55,#0a2f2c);--paper:#fff;--ink:#1f2a2e;--soft:#5b6b6e;--line:#d7e0df;--teal:#11786e;--tint:#e7f4f1;--coral:#d8432f;--ok:#1e8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arimo,Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input{font:inherit}
+html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.paper{max-width:900px;margin:clamp(12px,3vw,36px) auto;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.cover{padding:clamp(22px,4vw,44px);border-bottom:3px solid var(--ink)}
+.brand{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.cover h1{font-size:clamp(30px,5vw,46px);font-weight:800;margin:14px 0 6px}
+.cover .sub{font-size:18px;color:var(--soft);margin:0 0 20px}
+.cand{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin-bottom:20px}
+.cand label{font-size:14px;color:var(--soft);display:block}
+.cand input{width:100%;border:0;border-bottom:2px dotted var(--ink);padding:6px 2px;font-size:17px;background:transparent;color:var(--ink)}
+.cand input:focus{outline:none;border-bottom-color:var(--teal)}
+.instr{border:2px solid var(--ink);padding:14px 18px;font-size:15px}
+.instr b{font-family:Archivo,Arial,sans-serif;font-size:16px}
+.instr ul{margin:6px 0 0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;background:var(--tint)}
+.toc a:hover{border-color:var(--teal)}
+</style>
+<div class="paper" id="paper">
+<header class="cover">
+  <div class="brand"><span>Math Tutoring by Deni</span><span>Cambridge Primary Mathematics · Stage 5</span></div>
+  <h1>Semester 1 Final Test — Practice Paper</h1>
+  <p class="sub">3D shapes · Nets of a cube · Probability · Addition and subtraction</p>
+  <div class="cand">
+    <div><label for="nm">Name</label><input id="nm" autocomplete="off"></div>
+    <div><label for="cl">Class</label><input id="cl" autocomplete="off"></div>
+  </div>
+  <div class="instr"><b>Instructions</b>
+    <ul>
+      <li>Answer all 100 questions. Each question is worth 1 mark.</li>
+      <li>Click one answer, or type your answer in the box. Negative numbers can be typed like <b>-25</b>.</li>
+      <li>Look carefully at every picture. Dashed lines show edges you cannot see.</li>
+      <li>When you finish, press <b>Mark my paper</b> at the bottom of the screen.</li>
+    </ul>
+  </div>
+  <nav class="toc" id="toc"></nav>
+</header>
+
+<style>
+.sec{padding:0 clamp(16px,4vw,44px) 10px}
+.sechead{display:flex;gap:14px;align-items:baseline;padding:30px 0 12px;border-bottom:2px solid var(--ink);margin-bottom:4px;flex-wrap:wrap}
+.sechead h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
+.sechead span{color:var(--soft);font-size:15px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.qn{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:20px;line-height:1.3}
+.qt{font-size:17px}
+.qt .ic svg{width:24px;height:22px;vertical-align:-4px}
+.mk{float:right;color:var(--soft);font-size:14px;margin-left:10px}
+.fig{margin:12px 0 4px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:240px;height:auto}
+.fig svg.wide{max-width:420px}
+.fig svg.net{max-width:200px}
+.fig svg.th{max-width:120px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.opts.pics{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.opts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-template-columns:34px minmax(0,1fr)}}
+@media(max-width:420px){.opts:not(.pics){grid-template-columns:minmax(0,1fr)}}
+.o{display:flex;gap:10px;align-items:center;text-align:left;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.o b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);font-size:14px}
+.pics .o{flex-direction:column;padding:10px 8px}
+.pics .o svg{width:100%;max-width:130px;height:96px}
+.o:hover{border-color:var(--teal)}
+.o:focus-visible,.num input:focus-visible,.bar button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.o[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.o[aria-pressed=true] b{background:var(--ink);color:#fff}
+.num{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.num input{width:150px;font-size:18px;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:8px;font-size:15px}
+.done .fb{display:block}
+.q.ok .fb{background:#e6f5ec;border-left:5px solid var(--ok)}
+.q.bad .fb{background:#fcebe8;border-left:5px solid var(--coral)}
+.fb strong{font-family:Archivo,Arial,sans-serif}
+.q.ok .fb strong{color:var(--ok)}.q.bad .fb strong{color:var(--coral)}
+.done .q.bad .o.right,.done .q.ok .o.right{border-color:var(--ok);background:#e6f5ec}
+.done .q.bad .o[aria-pressed=true]{border-color:var(--coral);background:#fcebe8}
+.onlywrong .q.ok{display:none}
+</style>
+<main id="secs"></main>
+
+<style>
+.res{padding:clamp(22px,4vw,44px);border-top:3px solid var(--ink);display:none}
+.done .res{display:block}
+.res h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
+.score .big{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(56px,10vw,88px);line-height:1;color:var(--teal)}
+.score .msg{font-size:18px}
+.rows{margin:18px 0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.row .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 60px}.row .t{grid-column:1/-1;grid-row:2}}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+</style>
+<section class="res" id="results" aria-live="polite">
+  <h2>Your result</h2>
+  <div class="score"><span class="big" id="sc">0</span><span class="msg" id="msg"></span></div>
+  <div class="rows" id="rows"></div>
+  <div class="acts">
+    <button class="btn" id="wrongBtn" type="button">Show only my mistakes</button>
+    <button class="btn" id="topBtn" type="button">Back to question 1</button>
+    <button class="btn pri" id="againBtn" type="button">Clear and try again</button>
+  </div>
+</section>
+</div>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px max(4vw,14px);display:flex;gap:14px;align-items:center;z-index:5}
+.bar .p{flex:1;display:grid;gap:5px;font-size:14px}
+.bar .tr{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;background:#5fd0bf;transition:width .3s}
+.bar button{min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:9;padding:16px}
+.dlg.on{display:grid}
+.dlg div{background:#fff;color:var(--ink);max-width:420px;border-radius:12px;padding:22px}
+.dlg p{margin:0 0 16px}
+</style>
+<div class="bar"><div class="p"><span id="cnt">Answered 0 of 100</span><div class="tr"><i id="prog"></i></div></div><button id="markBtn" type="button">Mark my paper</button></div>
+<div class="dlg" id="dlg"><div><p id="dlgTxt"></p><div class="acts"><button class="btn" id="dlgNo" type="button">Keep working</button><button class="btn pri" id="dlgYes" type="button">Mark now</button></div></div></div>
+
+<script>
+{
+/* ---------- drawing helpers ---------- */
+const INK='#1f2a2e',FR='#bfe5de',SD='#86cbbd',TP='#e3f4f0';
+const W=(vb,inner,cls='')=>`<svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const L=(a,b,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${INK}" stroke-width="1.8"${d?' stroke-dasharray="4 3"':''}/>`;
+const PG=(p,f)=>`<polygon points="${p.map(q=>q.map(n=>+n.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+const reg=(cx,cy,r,n,st)=>Array.from({length:n},(_,i)=>{const t=(st+i*360/n)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]});
+function prism(P,dx,dy,ex=''){const n=P.length,B=P.map(([x,y])=>[x+dx,y+dy]);const cx=P.reduce((s,p)=>s+p[0],0)/n,cy=P.reduce((s,p)=>s+p[1],0)/n;let s='';
+  for(let i=0;i<n;i++)s+=L(B[i],B[(i+1)%n],1)+L(P[i],B[i],1);
+  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],mx=(a[0]+b[0])/2-cx,my=(a[1]+b[1])/2-cy;if(mx*dx+my*dy>0.01)s+=PG([a,b,B[(i+1)%n],B[i]],my<-1?TP:SD)}
+  return W('0 0 140 120',s+PG(P,FR)+ex)}
+const cyl=(ex='')=>W('0 0 140 120',`<path d="M30,100 A40,12 0 0 1 110,100" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M30,28 L30,100 A40,12 0 0 0 110,100 L110,28 Z" fill="${SD}" stroke="${INK}" stroke-width="1.8"/><ellipse cx="70" cy="28" rx="40" ry="12" fill="${TP}" stroke="${INK}" stroke-width="1.8"/>${ex}`);
+const cone=(ex='')=>W('0 0 140 120',`<path d="M28,100 A42,12 0 0 1 112,100" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M70,10 L28,100 A42,12 0 0 0 112,100 Z" fill="${SD}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>${ex}`);
+const sphere=(ex='')=>W('0 0 140 120',`<circle cx="70" cy="60" r="48" fill="${FR}" stroke="${INK}" stroke-width="1.8"/><ellipse cx="54" cy="42" rx="14" ry="9" fill="#fff" opacity=".6"/><path d="M22,60 A48,13 0 0 1 118,60" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M22,60 A48,13 0 0 0 118,60" fill="none" stroke="${INK}" stroke-width="1.4"/>${ex}`);
+function sqPyr(){const FL=[18,102],FR2=[90,102],BR=[122,80],BL=[50,80],A=[72,12];return W('0 0 140 120',L(BL,FL,1)+L(BL,BR,1)+L(A,BL,1)+PG([A,FR2,BR],SD)+PG([A,FL,FR2],FR))}
+function triPyr(){const A=[15,100],B=[85,106],C=[122,76],T=[66,12];return W('0 0 140 120',L(A,C,1)+PG([T,B,C],SD)+PG([T,A,B],FR))}
+const SH={
+  cube:(ex)=>prism([[20,45],[85,45],[85,110],[20,110]],30,-25,ex),
+  cuboid:()=>prism([[8,58],[100,58],[100,108],[8,108]],28,-24),
+  triPrism:(ex)=>prism([[12,108],[72,108],[42,52]],52,-32,ex),
+  hexPrism:()=>prism(reg(48,74,32,6,0),40,-30),
+  pentPrism:()=>prism(reg(48,76,32,5,-90),40,-30),
+  sqPyr,triPyr,cyl:()=>cyl(),cone:()=>cone(),sphere:()=>sphere(),
+  tent:()=>SH.triPrism(`<path d="M35,108 L42,80 L49,108 Z" fill="${INK}"/><line x1="42" y1="52" x2="42" y2="38" stroke="${INK}" stroke-width="2"/><path d="M42,38 L56,43 L42,48 Z" fill="#d8432f"/>`),
+  dice:()=>SH.cube([[34,59],[71,59],[52.5,77.5],[34,96],[71,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${INK}"/>`).join('')),
+  can:()=>cyl(`<path d="M30,52 A40,12 0 0 0 110,52 L110,76 A40,12 0 0 1 30,76 Z" fill="#d8432f" stroke="${INK}" stroke-width="1.5"/><text x="70" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial">SOUP</text>`),
+  hat:()=>cone(`<circle cx="70" cy="10" r="7" fill="#f1c232" stroke="${INK}" stroke-width="1.5"/>${[[58,50],[80,44],[70,72],[50,84],[92,80],[66,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${['#d8432f','#2f6fd6','#8a4fd0'][i%3]}"/>`).join('')}`),
+  ball:()=>sphere(`<path d="M70,12 C40,40 40,80 70,108 M70,12 C100,40 100,80 70,108" fill="none" stroke="#d8432f" stroke-width="2"/>`)
+};
+/* nets */
+function net(cells,lab){const u=26,p=4,mc=Math.max(...cells.map(c=>c[1])),mr=Math.max(...cells.map(c=>c[0]));let s='';
+  cells.forEach(([r,c],i)=>{const x=p+c*u,y=p+r*u;s+=`<rect x="${x}" y="${y}" width="${u}" height="${u}" fill="${FR}" stroke="${INK}" stroke-width="1.6"/>`;if(lab)s+=`<text x="${x+u/2}" y="${y+u/2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}" font-family="Arial">${lab[i]}</text>`});
+  return W(`0 0 ${(mc+1)*u+2*p} ${(mr+1)*u+2*p}`,s,'net')}
+const R=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${FR}" stroke="${INK}" stroke-width="1.6"/>`;
+const NETS={
+  cuboid:()=>W('0 0 140 96',R(18,12,34,18).replace('x="18"','x="36"')+R(18,30,18,36)+R(36,30,34,36)+R(70,30,18,36)+R(88,30,34,36)+R(36,66,34,18)),
+  triPrism:()=>W('0 0 140 124',R(25,36,30,50)+R(55,36,30,50)+R(85,36,30,50)+PG([[55,36],[85,36],[70,10]],FR)+PG([[55,86],[85,86],[70,112]],FR)),
+  sqPyr:()=>W('0 0 140 120',R(53,43,34,34)+PG([[53,43],[87,43],[70,12]],FR)+PG([[53,77],[87,77],[70,108]],FR)+PG([[53,43],[53,77],[22,60]],FR)+PG([[87,43],[87,77],[118,60]],FR)),
+  cyl:()=>W('0 0 140 128',R(30,38,80,50)+`<circle cx="70" cy="20" r="18" fill="${TP}" stroke="${INK}" stroke-width="1.6"/><circle cx="70" cy="106" r="18" fill="${TP}" stroke="${INK}" stroke-width="1.6"/>`),
+  cone:()=>W('0 0 140 120',`<path d="M55,14 L106.4,75.3 A80,80 0 0 1 3.6,75.3 Z" fill="${FR}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="116" cy="88" r="16" fill="${TP}" stroke="${INK}" stroke-width="1.6"/>`)
+};
+const V={cross:[[0,1],[1,0],[1,1],[1,2],[1,3],[2,1]],T:[[0,0],[0,1],[0,2],[1,1],[2,1],[3,1]],a141:[[0,0],[1,0],[1,1],[1,2],[1,3],[2,3]],b141:[[0,1],[1,0],[1,1],[1,2],[1,3],[2,2]],n231:[[0,0],[0,1],[1,1],[1,2],[1,3],[2,2]],stairs:[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3]],n33:[[0,0],[0,1],[0,2],[1,2],[1,3],[1,4]]};
+const X={rect:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],five:[[0,0],[1,0],[1,1],[1,2],[1,3],[1,4]],same:[[0,0],[1,0],[2,0],[3,0],[0,1],[3,1]],off33:[[0,0],[0,1],[0,2],[1,1],[1,2],[1,3]],blk:[[0,0],[0,1],[1,0],[1,1],[2,1],[3,1]],U:[[0,0],[0,3],[1,0],[1,1],[1,2],[1,3]]};
+/* probability */
+const COL={R:'#e0483a',B:'#2f6fd6',Y:'#f1c232',G:'#36a56b'};
+function spin(a){const c=60,r=52,n=a.length;let s='';a.forEach((k,i)=>{const t0=i/n*2*Math.PI-Math.PI/2,t1=(i+1)/n*2*Math.PI-Math.PI/2,tm=(t0+t1)/2,f=v=>v.toFixed(1);
+  s+=`<path d="M${c},${c} L${f(c+r*Math.cos(t0))},${f(c+r*Math.sin(t0))} A${r},${r} 0 0 1 ${f(c+r*Math.cos(t1))},${f(c+r*Math.sin(t1))} Z" fill="${COL[k]}" stroke="#fff" stroke-width="2"/><text x="${f(c+r*.68*Math.cos(tm))}" y="${f(c+r*.68*Math.sin(tm)+5)}" text-anchor="middle" font-size="14" font-weight="700" font-family="Arial" fill="${k==='Y'?INK:'#fff'}">${k}</text>`});
+  return W('0 0 120 120',s+`<circle cx="60" cy="60" r="52" fill="none" stroke="${INK}" stroke-width="2"/><line x1="60" y1="60" x2="72" y2="46" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M77,40 L66,45 L73,51 Z" fill="${INK}"/><circle cx="60" cy="60" r="6" fill="${INK}"/>`)}
+function bag(a){let s=`<path d="M32,42 Q14,124 70,124 Q126,124 108,42 Z" fill="#e6cfa6" stroke="${INK}" stroke-width="1.8"/><path d="M46,42 L40,22 L100,22 L94,42" fill="#d8bb88" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><line x1="44" y1="34" x2="96" y2="34" stroke="${INK}" stroke-width="2.5"/>`;
+  a.forEach((k,i)=>{const x=46+(i%4)*16,y=60+Math.floor(i/4)*19;s+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${COL[k]}" stroke="${INK}" stroke-width="1.2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial" fill="${k==='Y'?INK:'#fff'}">${k}</text>`});return W('0 0 140 130',s)}
+const cards=()=>W('0 0 300 54',Array.from({length:10},(_,i)=>`<rect x="${3+i*29.6}" y="4" width="26" height="44" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text x="${16+i*29.6}" y="32" text-anchor="middle" font-size="15" font-weight="700" font-family="Arial" fill="${INK}">${i+1}</text>`).join(''),'wide');
+function scale(p){const x=v=>20+v*280;return W('0 0 320 74',`<line x1="20" y1="44" x2="300" y2="44" stroke="${INK}" stroke-width="2.5"/>${[0,.25,.5,.75,1].map(v=>`<line x1="${x(v)}" y1="38" x2="${x(v)}" y2="50" stroke="${INK}" stroke-width="2"/>`).join('')}${[[0,'0'],[.5,'½'],[1,'1']].map(([v,t])=>`<text x="${x(v)}" y="68" text-anchor="middle" font-size="15" font-family="Arial" fill="${INK}">${t}</text>`).join('')}<path d="M${x(p)},34 l-8,-14 h16 Z" fill="#d8432f"/><line x1="${x(p)}" y1="6" x2="${x(p)}" y2="22" stroke="#d8432f" stroke-width="4"/>`,'wide')}
+/* shape equations */
+const IC={T:(x,y)=>`<polygon points="${x},${y+30} ${x+34},${y+30} ${x+17},${y}" fill="#2f6fd6" stroke="${INK}" stroke-width="1.4"/>`,C:(x,y)=>`<circle cx="${x+17}" cy="${y+15}" r="15" fill="#f08a24" stroke="${INK}" stroke-width="1.4"/>`,S:(x,y)=>`<rect x="${x+3}" y="${y+1}" width="28" height="28" fill="#36a56b" stroke="${INK}" stroke-width="1.4"/>`,H:(x,y)=>`<polygon points="${reg(x+17,y+16,16,10,-90).map((p,i)=>{const r=i%2?7:16,t=(-90+i*36)*Math.PI/180;return[(x+17+r*Math.cos(t)).toFixed(1),(y+16+r*Math.sin(t)).toFixed(1)].join(',')}).join(' ')}" fill="#8a4fd0" stroke="${INK}" stroke-width="1.4"/>`};
+const mini=k=>`<span class="ic"><svg viewBox="0 0 36 32">${IC[k](1,1)}</svg></span>`;
+function eq(lines){let mw=0,s='';lines.forEach((ln,j)=>{let x=4;const y=8+j*46;ln.forEach(t=>{if(IC[t]){s+=IC[t](x,y);x+=40}else{const w=t.length*13+10;s+=`<text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-size="24" font-family="Arial" fill="${INK}">${t}</text>`;x+=w}});mw=Math.max(mw,x)});return W(`0 0 ${mw+4} ${lines.length*46+8}`,s,'wide')}
+/* number line & thermometer */
+function nline(a,b,o){const x=v=>20+(v-a)*300/(b-a);let s=`<line x1="10" y1="40" x2="330" y2="40" stroke="${INK}" stroke-width="2"/><path d="M10,40 l8,-5 v10Z M330,40 l-8,-5 v10Z" fill="${INK}"/>`;
+  for(let v=a;v<=b;v++)s+=`<line x1="${x(v)}" y1="34" x2="${x(v)}" y2="46" stroke="${INK}" stroke-width="1.5"/>`+(o.lab||v%2===0||v===0?`<text x="${x(v)}" y="64" text-anchor="middle" font-size="11" font-family="Arial" fill="${INK}">${v<0?'−'+(-v):v}</text>`:'');
+  if(o.dot!=null)s+=`<circle cx="${x(o.dot)}" cy="40" r="6" fill="#d8432f"/>`;
+  if(o.arrow!=null)s+=`<path d="M${x(o.arrow)},30 l-7,-12 h14Z" fill="#d8432f"/><line x1="${x(o.arrow)}" y1="2" x2="${x(o.arrow)}" y2="18" stroke="#d8432f" stroke-width="4"/>`;
+  if(o.hide)s+=`<rect x="${x(o.hide)-9}" y="52" width="18" height="16" fill="#fff"/>`;
+  return W('0 0 340 74',s,'wide')}
+function thermo(t){const y=v=>190-(v+10)*5.4;let s=`<rect x="48" y="16" width="20" height="184" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="58" cy="204" r="15" fill="#d8432f" stroke="${INK}" stroke-width="2"/><rect x="53" y="${y(t)}" width="10" height="${200-y(t)}" fill="#d8432f"/>`;
+  for(let v=-10;v<=20;v++){const big=v%5===0;s+=`<line x1="68" y1="${y(v)}" x2="${big?80:74}" y2="${y(v)}" stroke="${INK}" stroke-width="${big?1.6:1}"/>`;if(big)s+=`<text x="84" y="${y(v)+4}" font-size="12" font-family="Arial" fill="${INK}">${v<0?'−'+(-v):v}</text>`}
+  return W('0 0 120 224',s+`<text x="8" y="14" font-size="11" font-family="Arial" fill="${INK}">°C</text>`,'th')}
+
+/* ---------- questions ---------- */
+const PW=['Impossible','Unlikely','Even chance','Likely','Certain'];
+const Q=[];
+const mc=(s,t,f,o,a,e)=>Q.push({s,t,f,o,a,e});
+const nu=(s,t,f,a,e)=>Q.push({s,t,f,o:null,a,e});
+const pr=(t,f,w,e)=>mc('c',t,f,PW,PW.indexOf(w),e);
+const N3=['Cube','Cuboid','Triangular prism','Square-based pyramid','Triangular-based pyramid','Cylinder','Cone','Sphere','Hexagonal prism','Pentagonal prism'];
+const name=(f,ans,others,e)=>{const o=[ans,...others];mc('a','Name this 3D shape.',f,o,0,e)};
+// shuffle options in a fixed (seeded) way so the right answer is not always A
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+
+/* A. 3D shapes */
+name(SH.cube(),'Cube',['Cuboid','Square-based pyramid','Triangular prism'],'All 6 faces are equal squares, so it is a cube.');
+name(SH.cuboid(),'Cuboid',['Cube','Triangular prism','Cylinder'],'It has 6 faces but not all are squares — some are rectangles. It is a cuboid.');
+name(SH.triPrism(),'Triangular prism',['Triangular-based pyramid','Cuboid','Cone'],'2 equal triangle faces at the ends joined by 3 rectangles: a triangular prism.');
+name(SH.sqPyr(),'Square-based pyramid',['Triangular prism','Cone','Triangular-based pyramid'],'1 square base and triangles that meet at one vertex (point): a square-based pyramid.');
+name(SH.cyl(),'Cylinder',['Cone','Sphere','Cuboid'],'2 equal circles as bases joined by a curved surface: a cylinder.');
+name(SH.cone(),'Cone',['Cylinder','Square-based pyramid','Sphere'],'1 circle base, 1 curved surface and 1 vertex: a cone.');
+name(SH.triPyr(),'Triangular-based pyramid',['Triangular prism','Square-based pyramid','Cone'],'The base is a triangle and all faces meet at one vertex: a triangular-based pyramid (tetrahedron).');
+name(SH.sphere(),'Sphere',['Cylinder','Cone','Circle'],'It is round all over with one curved surface: a sphere. (A circle is flat, 2D.)');
+name(SH.hexPrism(),'Hexagonal prism',['Pentagonal prism','Cylinder','Hexagonal pyramid'],'The two end faces are hexagons (6 sides) joined by rectangles: a hexagonal prism.');
+mc('a','Which 3D shape can be made from this net?',NETS.cuboid(),['Cuboid','Cube','Triangular prism','Square-based pyramid'],0,'There are 6 rectangles, and they are not all squares, so it folds into a cuboid.');
+mc('a','Which of these shapes is a <b>cuboid</b>?',null,[SH.sqPyr(),SH.cuboid(),SH.triPrism(),SH.cyl()],1,'B has 6 faces with rectangles: it is the cuboid.');
+mc('a','Which shape has <b>exactly one</b> vertex (a sharp point)?',null,[SH.cyl(),SH.sphere(),SH.cone(),SH.cube()],2,'A cone has 1 vertex at the top. A cylinder and a sphere have no vertices; a cube has 8.');
+mc('a','Ana sleeps in this tent. What 3D shape is the tent?',SH.tent(),['Triangular prism','Triangular-based pyramid','Cone','Cuboid'],0,'Triangles at the front and back, rectangles on the sides: a triangular prism.');
+mc('a','What 3D shape is this tin of soup?',SH.can(),['Cylinder','Cone','Sphere','Cuboid'],0,'A tin has 2 circle ends and a curved side: a cylinder.');
+mc('a','What 3D shape is this party hat?',SH.hat(),['Cone','Square-based pyramid','Cylinder','Triangular prism'],0,'Circle base, curved surface, one point at the top: a cone.');
+mc('a','What 3D shape is this dice?',SH.dice(),['Cube','Cuboid','Square-based pyramid','Sphere'],0,'All faces of a dice are equal squares: a cube.');
+nu('a','How many <b>faces</b> does this shape have?',SH.cube(),6,'A cube has 6 square faces.');
+nu('a','How many <b>edges</b> does this cuboid have?',SH.cuboid(),12,'4 edges on top, 4 on the bottom, 4 going up: 12 edges.');
+nu('a','How many <b>vertices</b> (corners) does this cuboid have?',SH.cuboid(),8,'4 corners on top and 4 on the bottom: 8 vertices.');
+nu('a','How many <b>faces</b> does this triangular prism have?',SH.triPrism(),5,'2 triangles + 3 rectangles = 5 faces.');
+nu('a','How many <b>edges</b> does this triangular prism have?',SH.triPrism(),9,'3 edges on each triangle (3 + 3) and 3 long edges joining them: 9 edges.');
+nu('a','How many <b>vertices</b> does this square-based pyramid have?',SH.sqPyr(),5,'4 corners on the square base + 1 at the top = 5 vertices.');
+nu('a','How many <b>edges</b> does this square-based pyramid have?',SH.sqPyr(),8,'4 edges around the base + 4 edges up to the top = 8 edges.');
+mc('a','Which faces make a triangular prism?',SH.triPrism(),['2 triangles and 3 rectangles','3 triangles and 2 rectangles','2 triangles and 2 rectangles','4 triangles and 1 square'],0,'A triangular prism has 2 equal triangle bases and 3 rectangles.');
+mc('a','Which faces make a square-based pyramid?',SH.sqPyr(),['1 square and 4 triangles','2 squares and 4 triangles','1 square and 3 triangles','4 squares and 1 triangle'],0,'1 square base and 4 triangles that meet at the top vertex.');
+mc('a','Which sentence describes a cylinder?',SH.cyl(),['2 equal circles and 1 curved surface','1 circle and 1 vertex','6 equal squares','2 triangles and 3 rectangles'],0,'A cylinder has 2 equal circles as bases and 1 curved surface (it is a rectangle when you open it flat).');
+mc('a','Which 3D shape can be made from this net?',NETS.triPrism(),['Triangular prism','Triangular-based pyramid','Cuboid','Square-based pyramid'],0,'2 triangles and 3 rectangles fold into a triangular prism.');
+mc('a','Which 3D shape can be made from this net?',NETS.sqPyr(),['Square-based pyramid','Cube','Triangular prism','Cone'],0,'1 square with 4 triangles around it folds into a square-based pyramid.');
+mc('a','Which 3D shape can be made from this net?',NETS.cyl(),['Cylinder','Cone','Sphere','Cuboid'],0,'A rectangle with 2 equal circles rolls up into a cylinder.');
+mc('a','Which 3D shape can be made from this net?',NETS.cone(),['Cone','Cylinder','Square-based pyramid','Sphere'],0,'A curved fan shape and 1 circle make a cone.');
+
+/* B. Nets of a cube */
+mc('b','Which of these is a net of a cube?',null,[net(X.rect),net(V.cross),net(X.five),net(X.same)],1,'B is the cross shape (Group 3). A has a 2 × 3 block, C has 5 in a row, D has two squares that fold onto the same face.');
+mc('b','Which of these is a net of a cube?',null,[net(X.blk),net(X.five),net(V.stairs),net(X.U)],2,'C looks like stairs (Group 4). A has a 2 × 2 block, which can never fold into a cube.');
+mc('b','Which of these is <b>NOT</b> a net of a cube?',null,[net(V.T),net(V.n231),net(X.rect),net(V.n33)],2,'C is a 2 × 3 rectangle. When folded, squares overlap and two faces are missing.');
+mc('b','Which of these is <b>NOT</b> a net of a cube?',null,[net(V.a141),net(X.same),net(V.b141),net(V.stairs)],1,'In B, both side squares are on the same side of the column, so they fold onto the same face.');
+mc('b','Is this a net of a cube?',net(V.cross),['Yes','No'],0,'Yes. A row of 4 squares with one square above and one below always folds into a cube.');
+mc('b','Is this a net of a cube?',net(X.rect),['Yes','No'],1,'No. A 2 × 3 rectangle cannot fold into a cube — some faces overlap.');
+mc('b','Is this a net of a cube?',net(V.stairs),['Yes','No'],0,'Yes. This is the "stairs" net (Group 4).');
+mc('b','Is this a net of a cube?',net(X.five),['Yes','No'],1,'No. A cube has only 4 faces around it, so 5 squares in a row will overlap.');
+nu('b','How many squares are there in every net of a cube?',net(V.T),6,'A cube has 6 faces, so its net always has 6 squares.');
+mc('b','This net is folded into a cube. Which face is opposite face <b>A</b>?',net(V.cross,['E','A','B','C','D','F']),['B','C','D','E'],1,'In a row of 4, faces with one square between them are opposite: A and C.');
+mc('b','This net is folded into a cube. Which face is opposite face <b>E</b>?',net(V.cross,['E','A','B','C','D','F']),['A','B','D','F'],3,'E (above B) and F (below B) end up on opposite sides of the cube.');
+mc('b','This net is folded into a cube. Which face is opposite face <b>B</b>?',net(V.cross,['E','A','B','C','D','F']),['A','C','D','F'],2,'In the row A B C D, B and D have one square between them, so they are opposite.');
+mc('b','Which net will fold into a cube?',null,[net(V.n231),net(X.off33),net(X.U),net(X.blk)],0,'A is a correct net. B and D have a 2 × 2 block; in C two squares fold onto the same face.');
+mc('b','This net is folded into a cube. Which face is opposite face <b>Q</b>?',net(V.n33,['P','Q','R','S','T','U']),['P','R','S','T'],3,'P is opposite R and S is opposite U, so the last pair, Q and T, are opposite.');
+
+/* C. Probability */
+const sp=(t,a,w,e)=>pr(t,spin(a),w,e);
+sp('This spinner is spun. What is the chance it lands on <b>red</b>?',['R','R','R','R'],'Certain','All 4 parts are red, so it is certain.');
+sp('What is the chance this spinner lands on <b>blue</b>?',['R','B','R','B'],'Even chance','2 of the 4 parts are blue — exactly half, so it is an even chance.');
+sp('What is the chance this spinner lands on <b>blue</b>?',['R','R','R','B'],'Unlikely','Only 1 of 4 parts is blue — less than half, so it is unlikely.');
+sp('What is the chance this spinner lands on <b>red</b>?',['R','R','R','B'],'Likely','3 of 4 parts are red — more than half, so it is likely.');
+sp('What is the chance this spinner lands on <b>purple</b>?',['R','B','Y','G'],'Impossible','There is no purple part, so it is impossible.');
+sp('What is the chance this spinner lands on <b>blue</b>?',['B','B','B','B','B','R','Y','G'],'Likely','5 of 8 parts are blue — more than half (4), so it is likely.');
+sp('What is the chance this spinner lands on <b>yellow</b>?',['Y','Y','Y','G','G','G'],'Even chance','3 of 6 parts are yellow — exactly half: even chance.');
+sp('What is the chance this spinner lands on <b>green</b>?',['G','R','R','R','R','R'],'Unlikely','1 of 6 parts is green — less than half: unlikely.');
+pr('Sam takes one ball from this bag without looking. What is the chance it is <b>blue</b>?',bag(['R','B','R','B','R','B','R','B','R','B']),'Even chance','5 blue out of 10 balls is exactly half: even chance.');
+pr('One ball is taken from this bag without looking. What is the chance it is <b>green</b>?',bag(['G','G','G','G','G','G','G','Y']),'Likely','7 of 8 balls are green — more than half: likely.');
+pr('One ball is taken from this bag without looking. What is the chance it is <b>red</b>?',bag(['R','R','R','R','R','R']),'Certain','Every ball is red, so it is certain.');
+pr('One ball is taken from this bag without looking. What is the chance it is <b>red</b>?',bag(['B','R','B','B','B','B','R','B','B','B']),'Unlikely','Only 2 of 10 balls are red — less than half: unlikely.');
+pr('One ball is taken from this bag without looking. What is the chance it is <b>yellow</b>?',bag(['R','G','R','G','R','G','R','G']),'Impossible','There are no yellow balls in the bag: impossible.');
+const dz=SH.dice();
+pr('A fair dice has the numbers 1 to 6. What is the chance of rolling a <b>7</b>?',dz,'Impossible','There is no 7 on the dice: impossible.');
+pr('A fair dice has the numbers 1 to 6. What is the chance of rolling a number <b>less than 7</b>?',dz,'Certain','1, 2, 3, 4, 5 and 6 are all less than 7: certain.');
+pr('A fair dice has the numbers 1 to 6. What is the chance of rolling an <b>even</b> number?',dz,'Even chance','2, 4 and 6 are even — 3 out of 6 is exactly half: even chance.');
+pr('A fair dice has the numbers 1 to 6. What is the chance of rolling a <b>6</b>?',dz,'Unlikely','Only 1 of the 6 numbers is a 6 — less than half: unlikely.');
+pr('A fair dice has the numbers 1 to 6. What is the chance of rolling a number <b>greater than 2</b>?',dz,'Likely','3, 4, 5, 6 — 4 out of 6 is more than half: likely.');
+const cd=cards();
+pr('These 10 cards are turned over and mixed. Mia picks one. What is the chance it is an <b>odd</b> number?',cd,'Even chance','1, 3, 5, 7, 9 — 5 out of 10 is exactly half: even chance.');
+pr('Mia picks one of these 10 cards. What is the chance the number is <b>less than 9</b>?',cd,'Likely','1 to 8 — 8 out of 10 is more than half: likely.');
+pr('Mia picks one of these 10 cards. What is the chance she picks the <b>10</b>?',cd,'Unlikely','Only 1 card out of 10: unlikely.');
+pr('Mia picks one of these 10 cards. What is the chance the number is <b>greater than 0</b>?',cd,'Certain','Every card is greater than 0: certain.');
+pr('The arrow points to a chance on this probability scale. Which word matches it?',scale(0),'Impossible','0 on the scale means impossible.');
+pr('The arrow points to a chance on this probability scale. Which word matches it?',scale(.5),'Even chance','½ (the middle) means an even chance.');
+pr('The arrow points to a chance on this probability scale. Which word matches it?',scale(.8),'Likely','Between ½ and 1 means more than half: likely.');
+mc('c','Which spinner gives an <b>even chance</b> of landing on blue?',null,[spin(['B','B','B','R']),spin(['B','R','B','R']),spin(['B','R','R','R']),spin(['R','R','R','R'])],1,'B has 2 blue parts out of 4 — exactly half.');
+mc('c','From which bag is picking a <b>red</b> ball <b>certain</b>?',null,[bag(['R','B','R','B']),bag(['R','R','R','R','R','R']),bag(['B','B','B','B','B','B']),bag(['R','R','R','G'])],1,'Only bag B has nothing but red balls.');
+mc('c','On which spinner is landing on <b>yellow impossible</b>?',null,[spin(['Y','B','G','R']),spin(['Y','Y','B','B']),spin(['B','G','R','B']),spin(['Y','Y','Y','Y'])],2,'Spinner C has no yellow part at all.');
+
+/* D. Unknown numbers */
+const T='T',C='C',S='S',H='H';
+nu('d',`Each shape stands for a number. What is the value of ${mini(T)}?`,eq([[T,'+',T,'=','6.8']]),3.4,'2 triangles make 6.8, so one triangle is 6.8 ÷ 2. 6 ÷ 2 = 3 and 0.8 ÷ 2 = 0.4, so 3.4.');
+nu('d',`What is the value of ${mini(C)}?`,eq([[C,'+',C,'=','8.6']]),4.3,'8.6 ÷ 2: 8 ÷ 2 = 4 and 0.6 ÷ 2 = 0.3, so 4.3.');
+nu('d',`What is the value of ${mini(S)}?`,eq([[S,'+',S,'+',S,'=','9.3']]),3.1,'3 squares make 9.3. 9 ÷ 3 = 3 and 0.3 ÷ 3 = 0.1, so 3.1.');
+nu('d',`What is the value of ${mini(H)}?`,eq([[H,'+',H,'=','5.4']]),2.7,'5.4 ÷ 2 = 2.7 (because 2.7 + 2.7 = 5.4).');
+nu('d',`What is the value of ${mini(T)}?`,eq([[T,'+',T,'+',T,'+',T,'=','8.8']]),2.2,'4 triangles make 8.8. 8 ÷ 4 = 2 and 0.8 ÷ 4 = 0.2, so 2.2.');
+nu('d',`What is the value of ${mini(S)}?`,eq([[S,'+','2.5','=','7.1']]),4.6,'Square = 7.1 − 2.5 = 4.6.');
+nu('d',`What is the value of ${mini(C)}?`,eq([[C,'−','1.8','=','4.5']]),6.3,'Circle = 4.5 + 1.8 = 6.3.');
+nu('d',`What is the value of ${mini(T)}?`,eq([[T,'+','3.4','=','10']]),6.6,'Triangle = 10 − 3.4 = 6.6.');
+nu('d',`Look at both lines. What is the value of ${mini(C)}?`,eq([[T,'+',T,'=','6.4'],[T,'+',C,'=','7.5']]),4.3,'First, triangle = 6.4 ÷ 2 = 3.2. Then circle = 7.5 − 3.2 = 4.3.');
+nu('d',`Look at both lines. What is the value of ${mini(H)}?`,eq([[S,'+',S,'=','9.8'],[S,'+',H,'=','8']]),3.1,'Square = 9.8 ÷ 2 = 4.9. Star = 8 − 4.9 = 3.1.');
+nu('d',`Look at both lines. What is the value of ${mini(T)}?`,eq([[C,'+',C,'+',C,'=','12.6'],[C,'+',T,'=','10']]),5.8,'Circle = 12.6 ÷ 3 = 4.2. Triangle = 10 − 4.2 = 5.8.');
+nu('d',`Look at both lines. What is the value of ${mini(S)}?`,eq([[H,'+',H,'=','7.2'],[H,'+',H,'+',S,'=','10']]),2.8,'Two stars make 7.2, so square = 10 − 7.2 = 2.8.');
+nu('d',`What is the value of ${mini(T)} + ${mini(T)} + ${mini(T)}?`,eq([[T,'+',T,'=','6.8']]),10.2,'One triangle = 3.4, so three triangles = 3.4 + 3.4 + 3.4 = 10.2.');
+nu('d',`What is the value of ${mini(S)}?`,eq([['10','−',S,'=','3.7']]),6.3,'10 − 3.7 = 6.3, and 10 − 6.3 = 3.7. Square = 6.3.');
+
+/* E. Negative numbers */
+nu('e','Work out: <b>−45 + 90</b>',null,45,'−45 + 90 = 90 − 45 = 45.');
+nu('e','Work out: <b>−45 + 20</b>',null,-25,'−45 + 20 = 20 − 45. 45 is bigger than 20, so the answer is negative: −25.');
+nu('e','Work out: <b>85 + (−90)</b>',null,-5,'85 + (−90) = 85 − 90. 90 is bigger, so the answer is negative: −5.');
+nu('e','Work out: <b>85 + (−70)</b>',null,15,'85 + (−70) = 85 − 70 = 15.');
+nu('e','The dot is at −3. Use the number line to work out <b>−3 + 7</b>.',nline(-10,10,{dot:-3}),4,'Start at −3 and move 7 to the right: −2, −1, 0, 1, 2, 3, 4. Answer 4.');
+nu('e','The dot is at 2. Use the number line to work out <b>2 − 6</b>.',nline(-10,10,{dot:2}),-4,'Start at 2 and move 6 to the left: 1, 0, −1, −2, −3, −4. Answer −4.');
+nu('e','In the morning the temperature was <b>−4 °C</b>. By noon it rose by <b>9 degrees</b>. What was the temperature at noon? (°C)',thermo(-4),5,'−4 + 9 = 9 − 4 = 5 °C.');
+nu('e','The temperature was <b>6 °C</b>. At night it fell by <b>10 degrees</b>. What was the temperature at night? (°C)',thermo(6),-4,'6 − 10: 10 is bigger than 6, so the answer is negative: −4 °C.');
+nu('e','Work out: <b>−12 + 30</b>',null,18,'−12 + 30 = 30 − 12 = 18.');
+nu('e','Work out: <b>−50 + 35</b>',null,-15,'−50 + 35 = 35 − 50 = −15.');
+nu('e','Work out: <b>40 + (−65)</b>',null,-25,'40 + (−65) = 40 − 65 = −25.');
+nu('e','Work out: <b>−8 − 5</b>',null,-13,'Start at −8 and go down 5 more: −13.');
+nu('e','What temperature does this thermometer show? (°C)',thermo(-7),-7,'The red line stops 3 marks above −10: −9, −8, −7. It shows −7 °C.');
+nu('e','What number is the arrow pointing to?',nline(-10,10,{arrow:-6}),-6,'Count left from 0: −1, −2, −3, −4, −5, −6. The arrow points to −6.');
+
+/* shuffle text options (keep Yes/No and probability word order) */
+Q.forEach(q=>{if(!q.o||q.o===PW||q.o[0]==='Yes'||q.o[0].startsWith('<svg'))return;const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}q.o=idx.map(i=>q.o[i]);q.a=idx.indexOf(q.a)});
+
+const SECS=[['a','Section A','3D shapes'],['b','Section B','Nets of a cube'],['c','Section C','Probability and chance'],['d','Section D','Using shapes for unknown numbers'],['e','Section E','Adding and subtracting negative numbers']];
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+let st={ans:{},done:false};
+try{const v=JSON.parse(localStorage.getItem('p5sem1')||'null');if(v&&v.ans)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem('p5sem1',JSON.stringify(st))}catch(e){}};
+const LET='ABCDE';
+let n=0;
+$('secs').innerHTML=SECS.map(([id,h,t])=>{const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.s===id);const first=n+1;
+  const body=qs.map(([q,i])=>{n++;const pics=q.o&&q.o[0].startsWith('<svg');
+    const opts=q.o?`<div class="opts${pics?' pics':''}">${q.o.map((o,k)=>`<button type="button" class="o" data-q="${i}" data-k="${k}" aria-pressed="false"><b>${LET[k]}</b><span>${o}</span></button>`).join('')}</div>`:`<div class="num"><label for="in${i}">Answer:</label><input id="in${i}" data-q="${i}" inputmode="text" autocomplete="off" spellcheck="false"></div>`;
+    return `<div class="q" id="q${i}"><div class="qn">${n}</div><div><div class="qt"><span class="mk">[1]</span>${q.t}</div>${q.f?`<div class="fig">${q.f}</div>`:''}${opts}<div class="fb" id="fb${i}"></div></div></div>`}).join('');
+  return `<section class="sec" id="sec-${id}"><div class="sechead"><h2>${h}: ${t}</h2><span>Questions ${first}–${n}</span></div>${body}</section>`}).join('');
+$('toc').innerHTML=SECS.map(([id,h,t])=>`<a href="#sec-${id}">${h.replace('Section ','')} · ${t}</a>`).join('');
+
+const parse=v=>{v=String(v).trim().replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s+/g,'').replace(/°c?$/i,'');return /^[-+]?\d*\.?\d+$/.test(v)?parseFloat(v):NaN};
+const fmt=v=>v<0?'−'+(-v):String(v);
+function paint(){document.querySelectorAll('.o').forEach(b=>b.setAttribute('aria-pressed',String(st.ans[b.dataset.q]===+b.dataset.k)));
+  document.querySelectorAll('.num input').forEach(el=>{if(document.activeElement!==el)el.value=st.ans[el.dataset.q]??''});
+  const c=Object.values(st.ans).filter(v=>v!==''&&v!=null).length;$('cnt').textContent=`Answered ${c} of ${Q.length}`;$('prog').style.width=c/Q.length*100+'%';}
+function correct(i){const q=Q[i],a=st.ans[i];if(a==null||a==='')return false;return q.o?a===q.a:Math.abs(parse(a)-q.a)<1e-9}
+function mark(quiet){st.done=true;save();const paper=$('paper');paper.classList.add('done');let tot=0;const per={};
+  Q.forEach((q,i)=>{const ok=correct(i);if(ok)tot++;per[q.s]=(per[q.s]||0)+(ok?1:0);const el=$('q'+i);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
+    el.querySelectorAll('.o').forEach(b=>b.classList.toggle('right',+b.dataset.k===q.a));
+    const right=q.o?(q.o[q.a].startsWith('<svg')?LET[q.a]:LET[q.a]+' — '+q.o[q.a]):fmt(q.a);
+    const fb=$('fb'+i);fb.innerHTML=`<strong>${ok?'✓ Correct.':'✗ Answer: '}</strong>`;if(!ok)fb.querySelector('strong').textContent+=right;fb.append(' '+q.e)});
+  $('sc').textContent=tot+' / '+Q.length;
+  $('msg').textContent=tot>=90?'Excellent! You are ready for the test.':tot>=75?'Very good. Check the questions you missed.':tot>=50?'Good effort. Study the sections with lower scores.':'Keep practising — read the explanations and try again.';
+  $('rows').innerHTML=SECS.map(([id,h,t])=>{const all=Q.filter(q=>q.s===id).length,g=per[id]||0;return `<div class="row"><span>${h.replace('Section ','')} · ${t}</span><div class="t"><i style="width:${g/all*100}%"></i></div><span class="v">${g} / ${all}</span></div>`}).join('');
+  if(!quiet)$('results').scrollIntoView({behavior:'smooth'})}
+function unmark(){st.done=false;const p=$('paper');p.classList.remove('done','onlywrong');$('wrongBtn').textContent='Show only my mistakes';document.querySelectorAll('.q').forEach(e=>e.classList.remove('ok','bad'));save()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;if(st.done)unmark();const i=b.dataset.q,k=+b.dataset.k;st.ans[i]=st.ans[i]===k?null:k;save();paint()});
+document.addEventListener('input',e=>{const el=e.target;if(el.matches('.num input')){if(st.done)unmark();st.ans[el.dataset.q]=el.value;save();paint()}
+  if(el.id==='nm'||el.id==='cl'){st[el.id]=el.value;save()}});
+$('nm').value=st.nm||'';$('cl').value=st.cl||'';
+const dlg=$('dlg');
+$('markBtn').onclick=()=>{const c=Q.filter((_,i)=>st.ans[i]!=null&&st.ans[i]!=='').length;if(c<Q.length){$('dlgTxt').textContent=`You have answered ${c} of ${Q.length} questions. Unanswered questions get 0 marks. Mark your paper now?`;dlg.classList.add('on');$('dlgYes').focus()}else mark()};
+$('dlgNo').onclick=()=>dlg.classList.remove('on');
+$('dlgYes').onclick=()=>{dlg.classList.remove('on');mark()};
+$('wrongBtn').onclick=()=>{const p=$('paper'),on=p.classList.toggle('onlywrong');$('wrongBtn').textContent=on?'Show all questions':'Show only my mistakes';if(on)$('secs').scrollIntoView()};
+$('topBtn').onclick=()=>$('q0').scrollIntoView({behavior:'smooth'});
+$('againBtn').onclick=()=>{st={ans:{},done:false,nm:st.nm,cl:st.cl};unmark();paint();window.scrollTo(0,0)};
+paint();if(st.done)mark(true);
+}
+</script>
+</body>
+</html>
