@@ -40,12 +40,18 @@ html{scroll-padding-top:20px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .toc a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;background:var(--tint)}
 .toc a:hover{border-color:var(--teal)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--ink);border-radius:6px 6px 0 0;overflow:hidden}
+.tab{min-height:56px;border:0;background:transparent;color:#cfd8d9;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:17px;padding:10px 14px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.tab small{font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:13px;opacity:.8}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.tab:focus-visible{outline:3px solid #5fd0bf;outline-offset:-3px}
 </style>
 <div class="paper" id="paper">
+<div class="tabs" id="tabs" role="tablist" aria-label="Papers"></div>
 <header class="cover">
   <div class="brand"><span>Math Tutoring by Deni</span><span>Cambridge Primary Mathematics · Stage 5</span></div>
-  <h1>Semester 1 Final Test — Practice Paper</h1>
-  <p class="sub">3D shapes · Nets of a cube · Probability · Addition and subtraction</p>
+  <h1 id="ttl">Semester 1 Final Test — Practice Paper</h1>
+  <p class="sub" id="sub">3D shapes · Nets of a cube · Probability · Addition and subtraction</p>
   <div class="cand">
     <div><label for="nm">Name</label><input id="nm" autocomplete="off"></div>
     <div><label for="cl">Class</label><input id="cl" autocomplete="off"></div>
@@ -77,6 +83,8 @@ html{scroll-padding-top:20px}
 .fig svg.wide{max-width:420px}
 .fig svg.net{max-width:200px}
 .fig svg.th{max-width:120px}
+.fig svg.xw{max-width:600px}
+.fig{overflow-x:auto}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .opts.pics{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:600px){.opts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-template-columns:34px minmax(0,1fr)}}
@@ -101,7 +109,7 @@ html{scroll-padding-top:20px}
 .done .q.bad .o[aria-pressed=true]{border-color:var(--coral);background:#fcebe8}
 .onlywrong .q.ok{display:none}
 </style>
-<main id="secs"></main>
+<div id="papers"></div>
 
 <style>
 .res{padding:clamp(22px,4vw,44px);border-top:3px solid var(--ink);display:none}
@@ -120,16 +128,6 @@ html{scroll-padding-top:20px}
 .btn{min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
 .btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
 </style>
-<section class="res" id="results" aria-live="polite">
-  <h2>Your result</h2>
-  <div class="score"><span class="big" id="sc">0</span><span class="msg" id="msg"></span></div>
-  <div class="rows" id="rows"></div>
-  <div class="acts">
-    <button class="btn" id="wrongBtn" type="button">Show only my mistakes</button>
-    <button class="btn" id="topBtn" type="button">Back to question 1</button>
-    <button class="btn pri" id="againBtn" type="button">Clear and try again</button>
-  </div>
-</section>
 </div>
 
 <style>
@@ -339,54 +337,170 @@ nu('e','Work out: <b>−8 − 5</b>',null,-13,'Start at −8 and go down 5 more:
 nu('e','What temperature does this thermometer show? (°C)',thermo(-7),-7,'The red line stops 3 marks above −10: −9, −8, −7. It shows −7 °C.');
 nu('e','What number is the arrow pointing to?',nline(-10,10,{arrow:-6}),-6,'Count left from 0: −1, −2, −3, −4, −5, −6. The arrow points to −6.');
 
-/* shuffle text options (keep Yes/No and probability word order) */
-Q.forEach(q=>{if(!q.o||q.o===PW||q.o[0]==='Yes'||q.o[0].startsWith('<svg'))return;const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}q.o=idx.map(i=>q.o[i]);q.a=idx.indexOf(q.a)});
+/* shuffle text options (keep Yes/No and likelihood word order) */
+const LM=['Less likely','Equally likely','More likely'];
+const shuf=arr=>arr.forEach(q=>{if(!q.o||q.o===PW||q.o===LM||q.o[0]==='Yes'||q.o[0].startsWith('<svg'))return;const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}q.o=idx.map(i=>q.o[i]);q.a=idx.indexOf(q.a)});
+shuf(Q);
+const P1=Q.slice();Q.length=0;
+const SECS1=[['a','Section A','3D shapes'],['b','Section B','Nets of a cube'],['c','Section C','Probability and chance'],['d','Section D','Using shapes for unknown numbers'],['e','Section E','Adding and subtracting negative numbers']];
 
-const SECS=[['a','Section A','3D shapes'],['b','Section B','Nets of a cube'],['c','Section C','Probability and chance'],['d','Section D','Using shapes for unknown numbers'],['e','Section E','Adding and subtracting negative numbers']];
+/* ================= PAPER 2 (exercise style) ================= */
+const fm=v=>v<0?'−'+(-v):String(v);
+const why=(a,b,r)=>b>=-a?`${b} − ${-a} = ${fm(r)}.`:`${b} − ${-a}. ${-a} is bigger than ${b}, so the answer is negative: ${fm(r)}.`;
+/* A. unknown letter */
+[['A',3,24.9],['B',4,36.8],['C',2,15.4],['D',3,45.6],['E',4,50.4],['F',5,27.5],['G',2,30.8],['H',3,63.9],['K',4,18.4],['M',3,9.6],['N',4,64.8],['P',5,61.5]].forEach(([v,k,t])=>{const a=+(t/k).toFixed(1);
+  nu('a',`<b>${Array(k).fill(v).join(' + ')} = ${t}</b><br>${v} = ?`,null,a,`There are ${k} lots of ${v}, so ${v} = ${t} ÷ ${k} = ${a}. Check: ${Array(k).fill(a).join(' + ')} = ${t}.`)});
+/* B. negative + positive */
+[[-55,83],[-64,90],[-73,100],[-88,125],[-49,70],[-36,95],[-81,150],[-125,200],[-70,64],[-58,50],[-83,47],[-95,79],[-66,29],[-120,85],[-45,45],[-150,99],[-38,12],[-200,175],[-99,140],[-74,30]].forEach(([a,b])=>{const r=a+b;
+  nu('b',`<b>${fm(a)} + ${b} = ____</b>`,null,r,`${fm(a)} + ${b} = ${why(a,b,r)}`)});
+/* C. positive + (negative) */
+[[55,32],[64,48],[72,130],[95,210],[150,375],[48,48],[120,85],[86,200],[39,91],[205,450],[77,29],[300,125],[63,140],[180,416]].forEach(([a,b])=>{const r=a-b;
+  nu('c',`<b>${a} + (${fm(-b)}) = ____</b>`,null,r,`${a} + (${fm(-b)}) = ${a} − ${b}`+(a>=b?` = ${fm(r)}.`:`. ${b} is bigger than ${a}, so the answer is negative: ${fm(r)}.`))});
+/* D. word problems */
+const calc=s=>s.replace(/\s/g,'').match(/[+-]?\d+/g).reduce((x,y)=>x+ +y,0);
+[['Rafa had 365 marbles. He buys 248 more marbles on Saturday and 417 more on Sunday. What is the total number of his marbles?','365 + 248 + 417',''],
+ ['Nina has 529 beads. She gets 186 more beads from Dito and 374 from Lala. What is the total number of her beads?','529 + 186 + 374',''],
+ ['A library has 1245 books. It buys 368 more books in May and 495 more in June. How many books does the library have now?','1245 + 368 + 495',''],
+ ['On Friday 2345 people visited the zoo. On Saturday 3476 people visited and on Sunday 2909 people visited. How many people visited in the three days?','2345 + 3476 + 2909',''],
+ ['Sara read 148 pages on Monday, 236 pages on Tuesday and 189 pages on Wednesday. How many pages did she read altogether?','148 + 236 + 189',''],
+ ['A balloon shop has 815 red, 692 blue and 457 yellow balloons. How many balloons are there in total?','815 + 692 + 457',''],
+ ['A farmer picks 2356 apples. He sells 875 apples on Monday and 1092 apples on Tuesday. How many apples are left?','2356 - 875 - 1092',''],
+ ['A bakery orders 4250 eggs. It uses 1368 eggs in the first week and 1745 eggs in the second week. How many eggs are left after the second week?','4250 - 1368 - 1745',''],
+ ['Zizi has 5000 g of sugar. She uses 1850 g to make cakes and 960 g to make drinks. How many grams of sugar are left?','5000 - 1850 - 960','g'],
+ ['A school has 2480 pencils. The teachers give out 735 pencils in Term 1 and 948 pencils in Term 2. How many pencils are left?','2480 - 735 - 948',''],
+ ['A shop has 3000 ml of milk. It sells 1275 ml in the morning and 868 ml in the afternoon. How many millilitres of milk are left?','3000 - 1275 - 868','ml'],
+ ['A train carries 1208 passengers. At the first station 386 passengers get off. At the second station 279 more get off. How many passengers are still on the train?','1208 - 386 - 279',''],
+ ['A water tank holds 6400 litres. 2750 litres are used for the garden and 1385 litres for washing. How many litres are left?','6400 - 2750 - 1385','litres'],
+ ['A factory makes 4028 toys. It sends 1519 toys to Jakarta and 1684 toys to Bandung. How many toys are left in the factory?','4028 - 1519 - 1684',''],
+ ['Dina had 720 stickers. She gave away 285 stickers and then bought 364 more. How many stickers does she have now?','720 - 285 + 364',''],
+ ['Rudi has 2000 g of rice. He cooks 650 g and then buys 1250 g more. How many grams of rice does he have now?','2000 - 650 + 1250','g']
+].forEach(([t,x,u])=>{const r=calc(x);nu('d',t+(u?` (answer in ${u})`:''),null,r,`${x.replace(/-/g,'−')} = ${r}${u?' '+u:''}.`)});
+/* E. temperature */
+nu('e','The temperature in the country was <b>6 °C</b> in the morning. It dropped by <b>15 °C</b> by evening time. What was the temperature in the evening? (°C)',thermo(6),-9,'6 − 15: 15 is bigger than 6, so the answer is negative: −9 °C.');
+nu('e','The temperature was <b>−8 °C</b> at night. It rose by <b>13 °C</b> by midday. What was the temperature at midday? (°C)',thermo(-8),5,'−8 + 13 = 13 − 8 = 5 °C.');
+nu('e','During winter, the temperature was <b>9 °C</b> at 7 am and <b>−4 °C</b> at 7 pm. By how many degrees did the temperature drop?',null,13,'From 9 down to 0 is 9 degrees, and from 0 down to −4 is 4 more: 9 + 4 = 13 degrees.');
+nu('e','The temperature was <b>−2 °C</b> in the morning and <b>11 °C</b> in the afternoon. By how many degrees did it rise?',null,13,'From −2 up to 0 is 2 degrees, then 0 up to 11 is 11 degrees: 2 + 11 = 13 degrees.');
+nu('e','At midnight the temperature was <b>−6 °C</b>. By noon it had risen by <b>9 °C</b>. What was the temperature at noon? (°C)',null,3,'−6 + 9 = 9 − 6 = 3 °C.');
+nu('e','The thermometer shows the temperature in the afternoon. By night it dropped by <b>10 °C</b>. What was the temperature at night? (°C)',thermo(4),-6,'The thermometer shows 4 °C. 4 − 10 = −6 °C.');
+nu('e','The temperature in Moscow is <b>−9 °C</b> and in Jakarta it is <b>31 °C</b>. What is the difference in temperature?',null,40,'From −9 up to 0 is 9, then 0 up to 31 is 31: 9 + 31 = 40 degrees.');
+nu('e','The thermometer shows the temperature now. It will fall by <b>5 °C</b>. What will the new temperature be? (°C)',thermo(-3),-8,'The thermometer shows −3 °C. −3 − 5 = −8 °C.');
+nu('e','A freezer is <b>−18 °C</b> and a fridge is <b>4 °C</b>. How many degrees warmer is the fridge than the freezer?',null,22,'From −18 up to 0 is 18, then up to 4 is 4 more: 18 + 4 = 22 degrees.');
+nu('e','The temperature was <b>−5 °C</b>. It rose by <b>7 °C</b>, then dropped by <b>4 °C</b>. What is the temperature now? (°C)',null,-2,'−5 + 7 = 2, then 2 − 4 = −2 °C.');
+/* F. 8-part spinners */
+function spin8(lab,g){const c=60,r=52,f=v=>v.toFixed(1);let s='';lab.forEach((k,i)=>{const t0=i/8*2*Math.PI-Math.PI/2,t1=(i+1)/8*2*Math.PI-Math.PI/2,tm=(t0+t1)/2;
+  s+=`<path d="M${c},${c} L${f(c+r*Math.cos(t0))},${f(c+r*Math.sin(t0))} A${r},${r} 0 0 1 ${f(c+r*Math.cos(t1))},${f(c+r*Math.sin(t1))} Z" fill="${g[i]?'#c4c8c9':'#fff'}" stroke="${INK}" stroke-width="1.6"/><text x="${f(c+r*.68*Math.cos(tm))}" y="${f(c+r*.68*Math.sin(tm)+6)}" text-anchor="middle" font-size="16" font-weight="700" font-family="Arial" fill="${INK}">${k}</text>`});
+  return W('0 0 120 120',s+`<circle cx="60" cy="60" r="52" fill="none" stroke="${INK}" stroke-width="2.2"/><line x1="60" y1="60" x2="60" y2="26" stroke="${INK}" stroke-width="3"/><path d="M60,14 L55.5,27 L64.5,27 Z" fill="${INK}"/><circle cx="60" cy="60" r="5" fill="${INK}"/>`)}
+const lk=(f,t,w,e)=>mc('f',`Here is a fair 8-sided spinner. Fill in the blank with <i>less likely</i>, <i>equally likely</i> or <i>more likely</i>.<br><b>${t}</b>`,f,LM,LM.indexOf(w),e);
+const s1=spin8(['B','C','5','4','3','2','1','A'],[0,1,0,1,0,1,0,1]);
+lk(s1,'It is ______ to land on a number rather than on a letter.','More likely','5 parts are numbers and 3 parts are letters. 5 is more than 3: more likely.');
+lk(s1,'It is ______ to land on a white part than on a grey part.','Equally likely','4 parts are white and 4 parts are grey: equally likely.');
+lk(s1,'It is ______ to land on a number less than 4.','Less likely','Numbers less than 4 are 1, 2, 3: 3 parts out of 8. That is less than half: less likely.');
+lk(s1,'It is ______ to land on a letter rather than on a number.','Less likely','3 letters but 5 numbers. 3 is less than 5: less likely.');
+const s2=spin8(['1','2','3','4','5','6','7','8'],[1,1,1,0,0,0,0,0]);
+lk(s2,'It is ______ to land on a grey part than on a white part.','Less likely','3 parts are grey and 5 are white. 3 is less than 5: less likely.');
+lk(s2,'It is ______ to land on an even number than on an odd number.','Equally likely','Even: 2, 4, 6, 8. Odd: 1, 3, 5, 7. 4 and 4: equally likely.');
+lk(s2,'It is ______ to land on a number greater than 2.','More likely','3, 4, 5, 6, 7, 8 — 6 parts out of 8. That is more than half: more likely.');
+lk(s2,'It is ______ to land on a number less than 5 than on a number greater than 4.','Equally likely','1, 2, 3, 4 and 5, 6, 7, 8 — 4 parts each: equally likely.');
+const s3=spin8(['A','B','C','D','E','1','2','3'],[1,1,1,1,1,1,0,0]);
+lk(s3,'It is ______ to land on a letter rather than on a number.','More likely','5 letters and 3 numbers. 5 is more than 3: more likely.');
+lk(s3,'It is ______ to land on a white part than on a grey part.','Less likely','2 white parts and 6 grey parts: less likely.');
+lk(s3,'It is ______ to land on A or B than on 1 or 2.','Equally likely','A or B is 2 parts; 1 or 2 is also 2 parts: equally likely.');
+lk(s3,'It is ______ to land on a grey part than on a white part.','More likely','6 grey parts and only 2 white parts: more likely.');
+const s4=spin8(['1','A','2','B','3','C','4','D'],[1,1,0,1,0,1,0,1]);
+lk(s4,'It is ______ to land on a white part than on a grey part.','Less likely','3 white parts (2, 3, 4) and 5 grey parts: less likely.');
+lk(s4,'It is ______ to land on a number less than 4.','Less likely','1, 2, 3 — 3 parts out of 8. That is less than half: less likely.');
+lk(s4,'It is ______ to land on a number rather than on a letter.','Equally likely','4 numbers (1–4) and 4 letters (A–D): equally likely.');
+lk(s4,'It is ______ to land on a grey part than on a white part.','More likely','5 grey parts and 3 white parts: more likely.');
+/* G. weather forecast */
+const WI={Sunny:(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#f1c232" stroke="${INK}" stroke-width="1.2"/>`+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return `<line x1="${(x+12*Math.cos(t)).toFixed(1)}" y1="${(y+12*Math.sin(t)).toFixed(1)}" x2="${(x+17*Math.cos(t)).toFixed(1)}" y2="${(y+17*Math.sin(t)).toFixed(1)}" stroke="#e0a800" stroke-width="2.4" stroke-linecap="round"/>`}).join(''),
+  Cloudy:(x,y)=>`<g fill="#d5dbdd" stroke="${INK}" stroke-width="1.2"><ellipse cx="${x-7}" cy="${y+3}" rx="10" ry="8"/><ellipse cx="${x+6}" cy="${y+2}" rx="11" ry="9"/><ellipse cx="${x}" cy="${y-5}" rx="9" ry="8"/></g>`,
+  Rain:(x,y)=>WI.Cloudy(x,y-5)+[-8,0,8].map(d=>`<line x1="${x+d}" y1="${y+8}" x2="${x+d-3}" y2="${y+17}" stroke="#2f6fd6" stroke-width="2.4" stroke-linecap="round"/>`).join(''),
+  Fog:(x,y)=>[-8,-2,4,10].map((d,i)=>`<line x1="${x-14+(i%2)*4}" y1="${y+d}" x2="${x+14-(i%2)*4}" y2="${y+d}" stroke="#8a9599" stroke-width="3" stroke-linecap="round"/>`).join('')};
+function weather(w){const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let s='';w.forEach((k,i)=>{const x=i*80;
+  s+=`<rect x="${x+1}" y="1" width="78" height="128" fill="#fff" stroke="${INK}" stroke-width="1.4"/><text x="${x+40}" y="20" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial" fill="${INK}">${D[i]}</text><text x="${x+40}" y="36" text-anchor="middle" font-size="11" font-family="Arial" fill="#5b6b6e">${i+1} August</text>${WI[k](x+40,72)}<text x="${x+40}" y="118" text-anchor="middle" font-size="13" font-family="Arial" fill="${INK}">${k}</text>`});
+  return W('0 0 561 131',s,'xw')}
+const wf1=weather(['Sunny','Rain','Rain','Sunny','Rain','Rain','Cloudy']),wf2=weather(['Sunny','Sunny','Sunny','Cloudy','Sunny','Rain','Sunny']);
+const leo='The picture shows the weather forecast for the next 7 days. Leo will go to the beach on days that are <b>sunny</b> and he needs an umbrella on days when it <b>rains</b>.<br>';
+mc('g',leo+'How likely is Leo to go to the beach in the next 7 days?',wf1,LM,0,'Only 2 of the 7 days are sunny. That is less than half: less likely.');
+mc('g',leo+'How likely is Leo to use his umbrella in the next 7 days?',wf1,LM,2,'4 of the 7 days are rainy. That is more than half: more likely.');
+nu('g',leo+'On how many days will Leo need his umbrella?',wf1,4,'Tuesday, Wednesday, Friday and Saturday are rainy: 4 days.');
+mc('g',leo+'How likely is Leo to go to the beach in the next 7 days?',wf2,LM,2,'5 of the 7 days are sunny. That is more than half: more likely.');
+mc('g',leo+'How likely is Leo to use his umbrella in the next 7 days?',wf2,LM,0,'Only Saturday is rainy — 1 of 7 days: less likely.');
+nu('g',leo+'On how many days will Leo <b>not</b> go to the beach?',wf2,2,'Thursday (cloudy) and Saturday (rain): 2 days.');
+/* H. 3D shapes and nets */
+mc('h','Name this 3D shape.',SH.cone(),['Cone','Cylinder','Square-based pyramid','Sphere'],0,'1 circle base, 1 curved surface and 1 vertex: a cone.');
+mc('h','Name this 3D shape.',SH.triPyr(),['Triangular-based pyramid','Triangular prism','Square-based pyramid','Cone'],0,'A triangle base with all faces meeting at one vertex: a triangular-based pyramid.');
+nu('h','How many <b>faces</b> does this cuboid have?',SH.cuboid(),6,'A cuboid has 6 faces: top, bottom, front, back, left and right.');
+nu('h','How many <b>vertices</b> does this triangular prism have?',SH.triPrism(),6,'3 corners on each triangle: 3 + 3 = 6 vertices.');
+mc('h','Which of these is a net of a cube?',null,[net(X.U),net(X.off33),net(V.a141),net(X.rect)],2,'C is a row of 4 squares with one square above and one below — a correct net.');
+mc('h','Is this a net of a cube?',net(X.U),['Yes','No'],1,'No. Both top squares are on the same side of the row, so they fold onto the same face.');
+shuf(Q);
+const P2=Q.slice();
+const SECS2=[['a','Section A','Find the unknown letter'],['b','Section B','Negative plus positive'],['c','Section C','Adding a negative number'],['d','Section D','Word problems'],['e','Section E','Temperature problems'],['f','Section F','Spinners: less, equally or more likely'],['g','Section G','Weather forecast'],['h','Section H','3D shapes and nets']];
 
-/* ---------- render ---------- */
+/* ---------- papers, tabs and render ---------- */
 const $=id=>document.getElementById(id);
-let st={ans:{},done:false};
-try{const v=JSON.parse(localStorage.getItem('p5sem1')||'null');if(v&&v.ans)st=v}catch(e){}
-const save=()=>{try{localStorage.setItem('p5sem1',JSON.stringify(st))}catch(e){}};
+const PAPERS=[
+  {k:'1',tab:'Paper 1 · Practice',title:'Semester 1 Final Test — Practice Paper',sub:'3D shapes · Nets of a cube · Probability · Addition and subtraction',Q:P1,S:SECS1,key:'p5sem1'},
+  {k:'2',tab:'Paper 2 · Exercise',title:'Semester 1 Final Test — Exercise Paper',sub:'Addition and subtraction · Probability · 3D shapes and nets',Q:P2,S:SECS2,key:'p5sem2'}];
+const byK=k=>PAPERS.find(P=>P.k===k);
+let who={nm:'',cl:''};
+PAPERS.forEach(P=>{P.st={ans:{},done:false};try{const v=JSON.parse(localStorage.getItem(P.key)||'null');if(v&&v.ans){P.st={ans:v.ans,done:!!v.done};if(v.nm||v.cl)who={nm:v.nm||'',cl:v.cl||''}}}catch(e){}});
+try{const w=JSON.parse(localStorage.getItem('p5who')||'null');if(w)who=w}catch(e){}
+const save=P=>{try{localStorage.setItem(P.key,JSON.stringify(P.st))}catch(e){}};
+const saveWho=()=>{try{localStorage.setItem('p5who',JSON.stringify(who))}catch(e){}};
+let act='1';try{act=localStorage.getItem('p5tab')||'1'}catch(e){}if(!byK(act))act='1';
+const cur=()=>byK(act);
 const LET='ABCDE';
-let n=0;
-$('secs').innerHTML=SECS.map(([id,h,t])=>{const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.s===id);const first=n+1;
-  const body=qs.map(([q,i])=>{n++;const pics=q.o&&q.o[0].startsWith('<svg');
-    const opts=q.o?`<div class="opts${pics?' pics':''}">${q.o.map((o,k)=>`<button type="button" class="o" data-q="${i}" data-k="${k}" aria-pressed="false"><b>${LET[k]}</b><span>${o}</span></button>`).join('')}</div>`:`<div class="num"><label for="in${i}">Answer:</label><input id="in${i}" data-q="${i}" inputmode="text" autocomplete="off" spellcheck="false"></div>`;
-    return `<div class="q" id="q${i}"><div class="qn">${n}</div><div><div class="qt"><span class="mk">[1]</span>${q.t}</div>${q.f?`<div class="fig">${q.f}</div>`:''}${opts}<div class="fb" id="fb${i}"></div></div></div>`}).join('');
-  return `<section class="sec" id="sec-${id}"><div class="sechead"><h2>${h}: ${t}</h2><span>Questions ${first}–${n}</span></div>${body}</section>`}).join('');
-$('toc').innerHTML=SECS.map(([id,h,t])=>`<a href="#sec-${id}">${h.replace('Section ','')} · ${t}</a>`).join('');
 
-const parse=v=>{v=String(v).trim().replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s+/g,'').replace(/°c?$/i,'');return /^[-+]?\d*\.?\d+$/.test(v)?parseFloat(v):NaN};
-const fmt=v=>v<0?'−'+(-v):String(v);
-function paint(){document.querySelectorAll('.o').forEach(b=>b.setAttribute('aria-pressed',String(st.ans[b.dataset.q]===+b.dataset.k)));
-  document.querySelectorAll('.num input').forEach(el=>{if(document.activeElement!==el)el.value=st.ans[el.dataset.q]??''});
-  const c=Object.values(st.ans).filter(v=>v!==''&&v!=null).length;$('cnt').textContent=`Answered ${c} of ${Q.length}`;$('prog').style.width=c/Q.length*100+'%';}
-function correct(i){const q=Q[i],a=st.ans[i];if(a==null||a==='')return false;return q.o?a===q.a:Math.abs(parse(a)-q.a)<1e-9}
-function mark(quiet){st.done=true;save();const paper=$('paper');paper.classList.add('done');let tot=0;const per={};
-  Q.forEach((q,i)=>{const ok=correct(i);if(ok)tot++;per[q.s]=(per[q.s]||0)+(ok?1:0);const el=$('q'+i);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
+$('papers').innerHTML=PAPERS.map(P=>{let n=0;const secs=P.S.map(([id,h,t])=>{const qs=P.Q.map((q,i)=>[q,i]).filter(([q])=>q.s===id);const first=n+1;
+  const body=qs.map(([q,i])=>{n++;const pics=q.o&&q.o[0].startsWith('<svg'),u=P.k+'_'+i;
+    const opts=q.o?`<div class="opts${pics?' pics':''}">${q.o.map((o,k)=>`<button type="button" class="o" data-p="${P.k}" data-q="${i}" data-k="${k}" aria-pressed="false"><b>${LET[k]}</b><span>${o}</span></button>`).join('')}</div>`:`<div class="num"><label for="in${u}">Answer:</label><input id="in${u}" data-p="${P.k}" data-q="${i}" autocomplete="off" spellcheck="false"></div>`;
+    return `<div class="q" id="q${u}"><div class="qn">${n}</div><div><div class="qt"><span class="mk">[1]</span>${q.t}</div>${q.f?`<div class="fig">${q.f}</div>`:''}${opts}<div class="fb" id="fb${u}"></div></div></div>`}).join('');
+  return `<section class="sec" id="sec${P.k}-${id}"><div class="sechead"><h2>${h}: ${t}</h2><span>Questions ${first}–${n}</span></div>${body}</section>`}).join('');
+  return `<div class="pp" id="pp${P.k}" hidden><main>${secs}</main><section class="res" aria-live="polite"><h2>Your result</h2><div class="score"><span class="big"></span><span class="msg"></span></div><div class="rows"></div><div class="acts"><button class="btn" type="button" data-act="wrong">Show only my mistakes</button><button class="btn" type="button" data-act="top">Back to question 1</button><button class="btn pri" type="button" data-act="again">Clear and try again</button></div></section></div>`}).join('');
+$('tabs').innerHTML=PAPERS.map(P=>`<button type="button" role="tab" class="tab" data-tab="${P.k}">${P.tab}<small>${P.Q.length} questions</small></button>`).join('');
+
+const parse=v=>{v=String(v).trim().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/°c?$/i,'').replace(/(g|ml|litres?|l)$/i,'');if(/^-?\d{1,3}(,\d{3})+$/.test(v))v=v.replace(/,/g,'');else v=v.replace(/,/g,'.');return /^[-+]?\d*\.?\d+$/.test(v)?parseFloat(v):NaN};
+const fmt=fm;
+const answered=P=>P.Q.filter((_,i)=>P.st.ans[i]!=null&&P.st.ans[i]!=='').length;
+function paint(){const P=cur(),root=$('pp'+P.k);
+  root.querySelectorAll('.o').forEach(b=>b.setAttribute('aria-pressed',String(P.st.ans[b.dataset.q]===+b.dataset.k)));
+  root.querySelectorAll('.num input').forEach(el=>{if(document.activeElement!==el)el.value=P.st.ans[el.dataset.q]??''});
+  const c=answered(P);$('cnt').textContent=`${P.tab} — answered ${c} of ${P.Q.length}`;$('prog').style.width=c/P.Q.length*100+'%'}
+function correct(P,i){const q=P.Q[i],a=P.st.ans[i];if(a==null||a==='')return false;return q.o?a===q.a:Math.abs(parse(a)-q.a)<1e-9}
+function mark(P,quiet){P.st.done=true;save(P);const root=$('pp'+P.k);root.classList.add('done');let tot=0;const per={};
+  P.Q.forEach((q,i)=>{const ok=correct(P,i),u=P.k+'_'+i;if(ok)tot++;per[q.s]=(per[q.s]||0)+(ok?1:0);const el=$('q'+u);el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
     el.querySelectorAll('.o').forEach(b=>b.classList.toggle('right',+b.dataset.k===q.a));
     const right=q.o?(q.o[q.a].startsWith('<svg')?LET[q.a]:LET[q.a]+' — '+q.o[q.a]):fmt(q.a);
-    const fb=$('fb'+i);fb.innerHTML=`<strong>${ok?'✓ Correct.':'✗ Answer: '}</strong>`;if(!ok)fb.querySelector('strong').textContent+=right;fb.append(' '+q.e)});
-  $('sc').textContent=tot+' / '+Q.length;
-  $('msg').textContent=tot>=90?'Excellent! You are ready for the test.':tot>=75?'Very good. Check the questions you missed.':tot>=50?'Good effort. Study the sections with lower scores.':'Keep practising — read the explanations and try again.';
-  $('rows').innerHTML=SECS.map(([id,h,t])=>{const all=Q.filter(q=>q.s===id).length,g=per[id]||0;return `<div class="row"><span>${h.replace('Section ','')} · ${t}</span><div class="t"><i style="width:${g/all*100}%"></i></div><span class="v">${g} / ${all}</span></div>`}).join('');
-  if(!quiet)$('results').scrollIntoView({behavior:'smooth'})}
-function unmark(){st.done=false;const p=$('paper');p.classList.remove('done','onlywrong');$('wrongBtn').textContent='Show only my mistakes';document.querySelectorAll('.q').forEach(e=>e.classList.remove('ok','bad'));save()}
+    const fb=$('fb'+u);fb.innerHTML=`<strong>${ok?'✓ Correct.':'✗ Answer: '}</strong>`;if(!ok)fb.querySelector('strong').textContent+=right;fb.append(' '+q.e)});
+  root.querySelector('.big').textContent=tot+' / '+P.Q.length;
+  root.querySelector('.msg').textContent=tot>=90?'Excellent! You are ready for the test.':tot>=75?'Very good. Check the questions you missed.':tot>=50?'Good effort. Study the sections with lower scores.':'Keep practising — read the explanations and try again.';
+  root.querySelector('.rows').innerHTML=P.S.map(([id,h,t])=>{const all=P.Q.filter(q=>q.s===id).length,g=per[id]||0;return `<div class="row"><span>${h.replace('Section ','')} · ${t}</span><div class="t"><i style="width:${g/all*100}%"></i></div><span class="v">${g} / ${all}</span></div>`}).join('');
+  if(!quiet)root.querySelector('.res').scrollIntoView({behavior:'smooth'})}
+function unmark(P){P.st.done=false;const root=$('pp'+P.k);root.classList.remove('done','onlywrong');root.querySelector('[data-act=wrong]').textContent='Show only my mistakes';root.querySelectorAll('.q').forEach(e=>e.classList.remove('ok','bad'));save(P)}
+function show(k,scroll){act=k;try{localStorage.setItem('p5tab',k)}catch(e){}const P=cur();
+  PAPERS.forEach(Q=>{$('pp'+Q.k).hidden=Q.k!==k});
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===k)));
+  $('ttl').textContent=P.title;$('sub').textContent=P.sub;
+  $('toc').innerHTML=P.S.map(([id,h,t])=>`<a href="#sec${P.k}-${id}">${h.replace('Section ','')} · ${t}</a>`).join('');
+  paint();if(scroll)$('paper').scrollIntoView()}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;if(st.done)unmark();const i=b.dataset.q,k=+b.dataset.k;st.ans[i]=st.ans[i]===k?null:k;save();paint()});
-document.addEventListener('input',e=>{const el=e.target;if(el.matches('.num input')){if(st.done)unmark();st.ans[el.dataset.q]=el.value;save();paint()}
-  if(el.id==='nm'||el.id==='cl'){st[el.id]=el.value;save()}});
-$('nm').value=st.nm||'';$('cl').value=st.cl||'';
+document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){show(t.dataset.tab,true);return}
+  const a=e.target.closest('[data-act]');if(a){const P=cur(),root=$('pp'+P.k);
+    if(a.dataset.act==='wrong'){const on=root.classList.toggle('onlywrong');a.textContent=on?'Show all questions':'Show only my mistakes';if(on)root.scrollIntoView()}
+    if(a.dataset.act==='top')root.querySelector('.q').scrollIntoView({behavior:'smooth'});
+    if(a.dataset.act==='again'){P.st={ans:{},done:false};unmark(P);paint();$('paper').scrollIntoView()}return}
+  const b=e.target.closest('.o');if(!b)return;const P=byK(b.dataset.p);if(P.st.done)unmark(P);const i=b.dataset.q,k=+b.dataset.k;P.st.ans[i]=P.st.ans[i]===k?null:k;save(P);paint()});
+document.addEventListener('input',e=>{const el=e.target;if(el.matches('.num input')){const P=byK(el.dataset.p);if(P.st.done)unmark(P);P.st.ans[el.dataset.q]=el.value;save(P);paint()}
+  if(el.id==='nm'||el.id==='cl'){who[el.id]=el.value;saveWho()}});
+$('nm').value=who.nm||'';$('cl').value=who.cl||'';
 const dlg=$('dlg');
-$('markBtn').onclick=()=>{const c=Q.filter((_,i)=>st.ans[i]!=null&&st.ans[i]!=='').length;if(c<Q.length){$('dlgTxt').textContent=`You have answered ${c} of ${Q.length} questions. Unanswered questions get 0 marks. Mark your paper now?`;dlg.classList.add('on');$('dlgYes').focus()}else mark()};
+$('markBtn').onclick=()=>{const P=cur(),c=answered(P);if(c<P.Q.length){$('dlgTxt').textContent=`You have answered ${c} of ${P.Q.length} questions in ${P.tab}. Unanswered questions get 0 marks. Mark your paper now?`;dlg.classList.add('on');$('dlgYes').focus()}else mark(P)};
 $('dlgNo').onclick=()=>dlg.classList.remove('on');
-$('dlgYes').onclick=()=>{dlg.classList.remove('on');mark()};
-$('wrongBtn').onclick=()=>{const p=$('paper'),on=p.classList.toggle('onlywrong');$('wrongBtn').textContent=on?'Show all questions':'Show only my mistakes';if(on)$('secs').scrollIntoView()};
-$('topBtn').onclick=()=>$('q0').scrollIntoView({behavior:'smooth'});
-$('againBtn').onclick=()=>{st={ans:{},done:false,nm:st.nm,cl:st.cl};unmark();paint();window.scrollTo(0,0)};
-paint();if(st.done)mark(true);
+$('dlgYes').onclick=()=>{dlg.classList.remove('on');mark(cur())};
+PAPERS.forEach(P=>{if(P.st.done)mark(P,true)});
+show(act);
 }
 </script>
 </body>
