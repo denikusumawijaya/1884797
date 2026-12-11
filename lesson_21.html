@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiply numbers up to 1000 by 2-digit numbers</title>
+<meta name="claude:search" content="An interactive bilingual (English with small Indonesian translation) maths lesson and practice page on multiplying numbers up to 1000 by 1-digit and 2-digit numbers. It opens with a class-rules pop-up, shows a step-by-step column multiplication board, area models and estimation, then gives 100 varied practice questions with checking and worked steps. It looks like a squared-paper exercise book.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear classroom workbook for primary pupils, big type for Zoom
+   IDEA: a squared-paper maths exercise book
+   PICTURE: a live column-multiplication board that reveals each step, coloured carries and rows
+   COLOUR and TYPE: white grid paper, school blue, coral carries, plum second row, sunflower zero; Baloo 2 + Nunito
+   LAYOUT: rules pop-up, title + step board, four lesson steps, 100 practice cards in ten parts */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#141a2c);--paper:light-dark(#fff,#1b2238);--ink:light-dark(#1b2340,#eef1fb);--mute:light-dark(#596181,#a7afcc);--line:light-dark(#e3e8f4,#283152);--blue:light-dark(#2457d6,#86a8ff);--coral:light-dark(#e2532f,#ff8d6e);--plum:light-dark(#7a3fc4,#c7a2ff);--sun:light-dark(#ffd23f,#e3b51f);--sunt:light-dark(#fff3c2,#4a3f12);--ok:light-dark(#16825a,#52d6a0);--bad:light-dark(#cf3434,#ff7d7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.tr{display:block;font-size:.8em;font-style:italic;color:var(--mute);font-weight:400;line-height:1.4;margin-top:2px}
+.tl{font-style:italic;color:var(--mute);font-weight:400;font-size:.85em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:800}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgb(10 15 35/.6)}
+.modal.open{display:grid}
+.mbox{background:var(--paper);border-radius:22px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:clamp(20px,4vw,34px);box-shadow:0 20px 60px rgb(0 0 0/.35);border-top:10px solid var(--sun)}
+.mbox h2{font-size:clamp(28px,5vw,38px)}
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.rules li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);font-weight:700;font-size:18px}
+.rules svg{width:64px;height:64px}
+</style>
+<div class="modal open" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT">
+ <div class="mbox">
+  <h2 id="rulesT">Class rules<span class="tr">Aturan kelas</span></h2>
+  <ol class="rules">
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="34" height="24" rx="8" fill="#2457d6"/><path d="M12 32l-2 9 10-9z" fill="#2457d6"/><rect x="26" y="26" width="34" height="24" rx="8" fill="#ffd23f"/><path d="M52 50l2 9-10-9z" fill="#ffd23f"/><circle cx="15" cy="20" r="2.6" fill="#fff"/><circle cx="21" cy="20" r="2.6" fill="#fff"/><circle cx="27" cy="20" r="2.6" fill="#fff"/><path d="M34 38h18M34 43h12" stroke="#1b2340" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Take turns to speak.<span class="tr">Berbicara secara bergantian.</span></span></li>
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="30" height="52" rx="3" fill="#e2532f"/><rect x="14" y="10" width="22" height="44" rx="2" fill="#ff8d6e"/><circle cx="31" cy="33" r="2.8" fill="#ffd23f"/><path d="M44 33h14m-6-6 6 6-6 6" stroke="#2457d6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Ask permission if you want to leave the class.<span class="tr">Meminta izin jika ingin meninggalkan kelas.</span></span></li>
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="36" height="26" rx="6" fill="#7a3fc4"/><path d="M40 24l12-7v24l-12-7z" fill="#7a3fc4"/><circle cx="20" cy="29" r="7" fill="#fff"/><circle cx="20" cy="29" r="3.5" fill="#1b2340"/><rect x="48" y="36" width="10" height="16" rx="5" fill="#16825a"/><path d="M45 46a8 8 0 0 0 16 0M53 54v6" stroke="#16825a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span>Turn on your camera and microphone when needed.<span class="tr">Menyalakan kamera dan mikrofon jika diperlukan.</span></span></li>
+  </ol>
+  <button class="btn pri" id="agree" style="width:100%">OK, I am ready! <span class="tl" style="color:#fff">/ Oke, saya siap!</span></button>
+ </div>
+</div>
+
+<style>
+.top{background:var(--blue);color:#fff;padding-bottom:0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5.4vw,52px)}.top .tr{color:#dfe7ff}
+.top p{margin:8px 0 0;max-width:60ch;font-weight:600}
+.top .btn{background:transparent;color:#fff;border-color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{color:#fff;font-weight:800;text-decoration:none;padding:6px 14px;border-radius:99px;background:rgb(255 255 255/.16)}
+.grid-paper{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.lab{margin-top:24px;border-radius:22px 22px 0 0;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;color:var(--ink);box-shadow:0 -6px 0 var(--sun)}
+.board{display:grid;place-items:center;min-height:300px;padding:10px}
+.col{display:inline-grid;grid-template-columns:repeat(var(--n),.78em);font:800 clamp(30px,6vw,58px)/1.2 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums}
+.col i{font-style:normal;text-align:center;display:block;height:1.2em}
+.col .sy{color:var(--mute)}.col .u{border-bottom:4px solid var(--ink)}
+.col .cr{color:var(--coral);font-size:.5em;height:1.4em;line-height:2.4em}
+.col .p1{color:var(--blue)}.col .p2{color:var(--plum)}.col .z{background:var(--sunt);border-radius:6px;color:var(--ink)}
+.col .tot{color:var(--ok)}.col .new{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.8)}}
+.ctl{display:flex;flex-direction:column;gap:14px}
+.ctl label{font-weight:800;font-size:15px}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ins input,.ans{font:800 20px 'Baloo 2',sans-serif;width:100%;min-height:48px;padding:4px 12px;border:2px solid var(--mute);border-radius:12px;background:var(--paper);color:var(--ink)}
+.say{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;font-size:18px;font-weight:700;min-height:130px}
+.say .stp{display:inline-block;font:800 14px Nunito;color:#fff;background:var(--coral);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.board{min-height:220px}}
+</style>
+<header class="band top" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Multiply numbers up to 1000 by up to 2-digit numbers<span class="tr">Perkalian bilangan sampai 1000 dengan bilangan sampai 2 angka</span></h1>
+   <p>Watch each step on the board, learn the 4 steps, then try 100 questions.<span class="tr">Lihat setiap langkah di papan, pelajari 4 langkah, lalu kerjakan 100 soal.</span></p>
+  </div>
+  <button class="btn" id="openRules">Class rules <span class="tl" style="color:#dfe7ff">/ Aturan kelas</span></button>
+ </div>
+ <div class="wrap"><nav class="nav"><a href="#lesson">Lesson · Materi</a><a href="#practice">Practice · Latihan</a></nav></div>
+ <div class="wrap lab grid-paper">
+  <div class="board" id="xBoard" aria-live="polite"></div>
+  <div class="ctl">
+   <div class="ins">
+    <div><label for="xa">First number (1–1000)<span class="tr">Bilangan pertama</span></label><input id="xa" inputmode="numeric" value="243"></div>
+    <div><label for="xb">Second number (1–99)<span class="tr">Bilangan kedua</span></label><input id="xb" inputmode="numeric" value="34"></div>
+   </div>
+   <div class="say" id="xSay"></div>
+   <div class="row"><button class="btn" id="xBack">Back <span class="tl">/ Kembali</span></button><button class="btn pri" id="xNext">Next step <span class="tl" style="color:#fff">/ Langkah berikutnya</span></button><span class="dots" id="xDots"></span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.lesson h2,.prac h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.step{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.step h3{font-size:26px;display:flex;gap:12px;align-items:flex-start}
+.step h3 b{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#1b2340;font-size:24px}
+.step .col{font-size:clamp(28px,4vw,40px)}
+.m{font:700 19px/1.5 'Baloo 2',sans-serif;margin:0;overflow-wrap:anywhere}
+.big{font:800 clamp(22px,3vw,30px)/1.5 'Baloo 2',sans-serif}.hl{background:var(--sunt);border-radius:6px;padding:0 4px}
+.tip{border-left:6px solid var(--coral);background:var(--bg);padding:10px 14px;border-radius:0 12px 12px 0;font-weight:700}
+.am{display:grid;gap:4px;grid-auto-rows:minmax(54px,auto);font:800 18px 'Baloo 2',sans-serif;max-width:560px}
+.am .ah{display:grid;place-items:center;color:var(--mute)}
+.ac{display:grid;place-items:center;border-radius:10px;padding:6px;text-align:center}
+.c0{background:light-dark(#dfe8ff,#24345f)}.c1{background:light-dark(#ffe1d7,#55301f)}.c2{background:light-dark(#fff1bd,#4a3f12)}.c3{background:light-dark(#ecdffd,#3c2a5c)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band lesson" id="lesson">
+ <div class="wrap">
+  <h2>Learn in 4 steps<span class="tr">Belajar dalam 4 langkah</span></h2>
+  <div class="steps">
+   <article class="step">
+    <h3><b>1</b><span>Multiply by a 1-digit number<span class="tr">Kali dengan bilangan 1 angka</span></span></h3>
+    <p>Line up the digits by place value. Start from the <b>ones</b>. If a product is 10 or more, write the ones and <b>carry</b> the tens to the next column.<span class="tr">Susun angka sesuai nilai tempat. Mulai dari <b>satuan</b>. Jika hasilnya 10 atau lebih, tulis satuannya dan <b>simpan</b> puluhannya ke kolom berikutnya.</span></p>
+    <div class="row" style="gap:28px"><div id="L1"></div>
+     <p class="m">3 × 4 = 12 → write 2, carry 1<br>4 × 4 = 16, + 1 = 17 → write 7, carry 1<br>2 × 4 = 8, + 1 = 9<span class="tr">tulis 2, simpan 1 · tulis 7, simpan 1</span></p></div>
+   </article>
+   <article class="step">
+    <h3><b>2</b><span>Multiply by tens<span class="tr">Kali dengan puluhan</span></span></h3>
+    <p>30 is 3 × 10. So multiply by 3 first, then put a <b>0</b> at the end.<span class="tr">30 adalah 3 × 10. Jadi kalikan dengan 3 dulu, lalu tambahkan <b>0</b> di belakang.</span></p>
+    <p class="big">243 × 3 = 729<br>243 × 30 = 729<span class="hl">0</span></p>
+    <p class="tip">More examples: 56 × 40 = 224<span class="hl">0</span> · 125 × 80 = 1000<span class="hl">0</span><span class="tr">Contoh lain</span></p>
+   </article>
+   <article class="step">
+    <h3><b>3</b><span>Multiply by a 2-digit number<span class="tr">Kali dengan bilangan 2 angka</span></span></h3>
+    <p>Split the 2-digit number into tens and ones: 34 = 30 + 4. Multiply twice, then <b>add</b>.<span class="tr">Pecah bilangan 2 angka menjadi puluhan dan satuan: 34 = 30 + 4. Kalikan dua kali, lalu <b>jumlahkan</b>.</span></p>
+    <div class="row" style="gap:28px;align-items:flex-start"><div id="L3"></div>
+     <p class="m"><span style="color:var(--blue)">243 × 4 = 972</span><br><span style="color:var(--plum)">243 × 30 = 7290</span><br><span style="color:var(--ok)">972 + 7290 = 8262</span></p></div>
+    <p>The same idea as an <b>area model</b>:<span class="tr">Ide yang sama dengan <b>model luas</b>:</span></p>
+    <div id="L3b"></div>
+    <p class="tip">Don't forget the 0 in the second row!<span class="tr">Jangan lupa angka 0 di baris kedua!</span></p>
+   </article>
+   <article class="step">
+    <h3><b>4</b><span>Check with an estimate<span class="tr">Cek dengan perkiraan</span></span></h3>
+    <p>Round the big number to the nearest hundred and the 2-digit number to the nearest ten. Then multiply.<span class="tr">Bulatkan bilangan besar ke ratusan terdekat dan bilangan 2 angka ke puluhan terdekat. Lalu kalikan.</span></p>
+    <p class="big">243 ≈ 200 · 34 ≈ 30<br>200 × 30 = 6000</p>
+    <p>Our answer 8262 is in the thousands too, so it makes sense. If you got 826 or 82620, check the zeros!<span class="tr">Jawaban kita 8262 juga ribuan, jadi masuk akal. Jika kamu mendapat 826 atau 82620, periksa angka nolnya!</span></p>
+    <p class="tip">Tip: 3-digit × 2-digit usually gives 4 or 5 digits.<span class="tr">Tips: 3 angka × 2 angka biasanya menghasilkan 4 atau 5 angka.</span></p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.prac{background:light-dark(#f2f5ff,#10162a)}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.meter{flex:1 1 180px;height:14px;background:var(--line);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.score{font:800 20px 'Baloo 2';white-space:nowrap}
+.parts{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.parts button{flex:none;min-height:44px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:6px 14px;font-weight:800;text-align:left;line-height:1.2}
+.parts button small{display:block;font-weight:600;color:var(--mute)}
+.parts button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}.parts button[aria-pressed=true] small{color:#dfe7ff}
+.phead{margin:0 0 14px}.phead h3{font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.q{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.q.done{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.qh{display:flex;justify-content:space-between;align-items:center}
+.num{font:800 18px 'Baloo 2';background:var(--sun);color:#1b2340;border-radius:10px;padding:0 10px}
+.q.done .num{background:var(--ok);color:#fff}
+.pr{margin:0;font-weight:700}
+.eq{font:800 clamp(24px,3vw,30px)/1.4 'Baloo 2',sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.eq .ans{width:7.5em;font-size:24px}.ans.dg{width:1.9em;text-align:center;padding:4px}.ans.sm{width:100%;font-size:16px;min-height:40px;padding:2px 4px;text-align:center}
+.ans.bad{border-color:var(--bad)}.q.done .ans{border-color:var(--ok)}
+.blank{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:3px dashed var(--mute);border-radius:10px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 20px 'Baloo 2'}
+.ch button.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}.ch button.yes{border-color:var(--ok);background:var(--ok);color:#fff}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}.act .btn{min-height:42px;padding:6px 14px;font-size:15px}
+.fb{font-weight:800;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{background:var(--bg);border-radius:12px;padding:12px;overflow-x:auto}.hint .col{font-size:26px}.hint .m{font-size:17px}
+.pic{width:100%;height:auto;max-height:120px}
+.pic text{font:800 15px 'Baloo 2';fill:var(--ink)}
+</style>
+<section class="band prac" id="practice">
+ <div class="wrap">
+  <h2>Practice: 100 questions<span class="tr">Latihan: 100 soal</span></h2>
+  <div class="bar">
+   <span class="score" id="score">0 / 100</span>
+   <span class="meter"><i id="meter"></i></span>
+   <button class="btn" id="newSet">New questions <span class="tl">/ Soal baru</span></button>
+  </div>
+  <div class="parts" id="parts" role="toolbar" aria-label="Parts"></div>
+  <div class="phead" id="phead"></div>
+  <div class="cards" id="cards"></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn" id="prevP">← Previous part <span class="tl">/ Bagian sebelumnya</span></button><button class="btn pri" id="nextP">Next part → <span class="tl" style="color:#fff">/ Bagian berikutnya</span></button></div>
+ </div>
+</section>
+<footer class="band" style="padding-block:24px;color:var(--mute);font-size:14px"><div class="wrap">Math Tutoring by Deni · Multiplication up to 1000 × 2-digit<span class="tr">Perkalian sampai 1000 × 2 angka</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-box" viewBox="0 0 48 48"><path d="M4 14h40v8H4z" fill="#c98a3f"/><rect x="7" y="21" width="34" height="23" rx="2" fill="#e0a35a"/><rect x="20" y="14" width="8" height="30" fill="#f5d08a"/><rect x="12" y="4" width="3" height="11" fill="#ffd23f"/><rect x="18" y="2" width="3" height="13" fill="#2457d6"/><rect x="31" y="5" width="3" height="10" fill="#e2532f"/></symbol>
+ <symbol id="i-cookie" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#d79a52"/><circle cx="24" cy="24" r="19" fill="none" stroke="#b9792f" stroke-width="3"/><circle cx="17" cy="18" r="3" fill="#5a3415"/><circle cx="29" cy="15" r="2.5" fill="#5a3415"/><circle cx="31" cy="28" r="3" fill="#5a3415"/><circle cx="18" cy="31" r="2.5" fill="#5a3415"/></symbol>
+ <symbol id="i-plant" viewBox="0 0 48 48"><path d="M24 46V10" stroke="#2f8a3a" stroke-width="4"/><path d="M24 30C14 28 8 20 8 14c8 1 14 8 16 16zM24 36c10-2 16-9 16-15-8 1-14 7-16 15z" fill="#4caf50"/><ellipse cx="24" cy="12" rx="6" ry="10" fill="#ffd23f"/><path d="M21 6v12M24 4v16M27 6v12" stroke="#e3b51f" stroke-width="1.5"/></symbol>
+ <symbol id="i-seat" viewBox="0 0 48 48"><rect x="12" y="4" width="24" height="26" rx="6" fill="#2457d6"/><rect x="8" y="28" width="32" height="10" rx="4" fill="#1a3f9e"/><rect x="12" y="38" width="4" height="8" fill="#555"/><rect x="32" y="38" width="4" height="8" fill="#555"/></symbol>
+ <symbol id="i-bottle" viewBox="0 0 48 48"><rect x="19" y="2" width="10" height="6" rx="2" fill="#2457d6"/><path d="M18 8h12v6l5 6v22a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V20l5-6z" fill="#9fd3ff"/><path d="M13 26h22v16a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="#4aa8f0"/></symbol>
+ <symbol id="i-book" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="3" fill="#e2532f"/><rect x="8" y="4" width="7" height="40" fill="#a8341a"/><rect x="20" y="12" width="14" height="4" rx="2" fill="#fff"/><rect x="20" y="20" width="10" height="3" rx="1.5" fill="#ffd9cc"/></symbol>
+ <symbol id="i-egg" viewBox="0 0 48 48"><path d="M3 30h42l-4 12H7z" fill="#b48a5a"/><ellipse cx="12" cy="24" rx="7" ry="9" fill="#fff5e6" stroke="#d9c3a0"/><ellipse cx="24" cy="22" rx="7" ry="9" fill="#fff5e6" stroke="#d9c3a0"/><ellipse cx="36" cy="24" rx="7" ry="9" fill="#fff5e6" stroke="#d9c3a0"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 48 48"><path d="M16 12h16l-3-6H19z" fill="#5a2e9a"/><path d="M14 12h20c6 6 9 14 9 20a12 12 0 0 1-12 12H17A12 12 0 0 1 5 32c0-6 3-14 9-20z" fill="#7a3fc4"/><circle cx="18" cy="32" r="4" fill="#ffd23f"/><circle cx="28" cy="30" r="4" fill="#86a8ff"/><circle cx="24" cy="38" r="3.5" fill="#ff8d6e"/></symbol>
+ <symbol id="i-rope" viewBox="0 0 48 48"><path d="M8 14C8 40 40 40 40 14" fill="none" stroke="#e2532f" stroke-width="3"/><rect x="5" y="4" width="6" height="12" rx="3" fill="#2457d6"/><rect x="37" y="4" width="6" height="12" rx="3" fill="#2457d6"/><circle cx="24" cy="12" r="4" fill="#d79a52"/><path d="M24 16v10m0 0-5 7m5-7 5 7m-11-13h12" stroke="#1b2340" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const tr=(en,id)=>`${en}<span class="tr">${id}</span>`;
+const lab=(en,id)=>`${en} <i class="tl">/ ${id}</i>`;
+const pv=x=>{const s=String(x);return [...s].map((d,i)=>+d*10**(s.length-1-i)).filter(v=>v)};
+
+/* ---------- column method board ---------- */
+function col(a,b,st){
+ const o=b%10,t=(b-o)/10,two=b>9,p1=a*o,q=a*t,c=a*b;
+ const n=Math.max(String(c).length,String(a).length,String(b).length,two?String(q).length+1:0)+1;
+ const cell=(ch,cls)=>`<i class="${cls}">${ch}</i>`;
+ const row=(sym,L,cls='',fx)=>{let h=cell(sym,'sy '+cls);for(let k=1;k<n;k++){const idx=k-(n-L.length);h+=cell(idx>=0?L[idx]:'',cls+(fx&&idx>=0?fx(idx,L.length):''))}return h};
+ const m=st==1?o:(st==3&&two)?t:-1,s=String(a),cr=Array(s.length).fill('');
+ if(m>=0){let carry=0;for(let k=s.length-1;k>=0;k--){const v=+s[k]*m+carry;carry=Math.floor(v/10);if(k>0&&carry)cr[k-1]=String(carry)}}
+ let h=row('',cr,'cr')+row('',[...s])+row('×',[...String(b)],'u');
+ if(st>=1)h+=row('',[...String(p1)],(two?'p1':'tot')+(st==1?' new':''));
+ if(two&&st>=2){const L=st==2?['0']:[...String(q),'0'];h+=row(st>=4?'+':'',L,'p2'+(st<=3?' new':'')+(st>=4?' u':''),(i,len)=>i==len-1?' z':'')}
+ if(two&&st>=4)h+=row('',[...String(c)],'tot'+(st==4?' new':''));
+ return `<div class="col" style="--n:${n}" role="img" aria-label="${a} × ${b}">${h}</div>`;
+}
+function area(a,b,bk,q){
+ const C=pv(a),Rw=pv(b),cells=[],ans=[];
+ let h=`<div class="am" style="grid-template-columns:auto ${C.map(v=>`minmax(56px,${Math.sqrt(v).toFixed(1)}fr)`).join(' ')}"><b class="ah">×</b>${C.map(v=>`<b class="ah">${v}</b>`).join('')}`;
+ Rw.forEach((r,i)=>{h+=`<b class="ah">${r}</b>`;C.forEach((c,j)=>{const v=r*c,bl=bk==`${i}-${j}`;cells.push(v);if(bl)ans.push(v);h+=`<span class="ac c${j%4}">${bl?inp('sm'):v}</span>`})});
+ h+='</div>';
+ if(q){h+=`<div class="eq" style="margin-top:10px">${a} × ${b} = ${inp()}</div>`;ans.push(a*b)}
+ else h+=`<p class="m" style="margin-top:10px">${cells.join(' + ')} = <span style="color:var(--ok)">${a*b}</span></p>`;
+ return {html:h,ans,cells};
+}
+const inp=(cls='')=>`<input class="ans ${cls}" inputmode="numeric" autocomplete="off" aria-label="answer">`;
+function steps(a,b){
+ if(b<10){const p=pv(a);return p.length>1?`${a} × ${b} = ${p.map(v=>v+' × '+b).join(' + ')} = ${p.map(v=>v*b).join(' + ')} = ${a*b}`:`${a} × ${b} = ${a*b}`}
+ const o=b%10,t=b-o;
+ if(!o)return `${a} × ${t} = ${a} × ${t/10} × 10 = ${a*t/10} × 10 = ${a*b}`;
+ return `${a} × ${b} = ${a} × ${t} + ${a} × ${o} = ${a*t} + ${a*o} = ${a*b}`;
+}
+
+/* ---------- lesson boards ---------- */
+$('#L1').innerHTML=col(243,4,1);
+$('#L3').innerHTML=col(243,34,5);
+$('#L3b').innerHTML=area(243,34,'',false).html;
+
+/* ---------- step explorer ---------- */
+let xa=243,xb=34,xs=0;
+const rnd=a=>a<100?Math.round(a/10)*10:Math.round(a/100)*100;
+function xList(){return xb>9?[0,1,2,3,4,5]:[0,1,5]}
+function xText(st){
+ const a=xa,b=xb,o=b%10,t=(b-o)/10,ra=rnd(a),rb=b<10?b:Math.round(b/10)*10;
+ switch(st){
+  case 0:return tr('Line up the numbers by place value: ones under ones, tens under tens.','Susun angka sesuai nilai tempat: satuan di bawah satuan, puluhan di bawah puluhan.');
+  case 1:return b>9?tr(`Multiply ${a} by the ones digit <b>${o}</b>: ${a} × ${o} = <b style="color:var(--blue)">${a*o}</b>. Small red numbers are carries.`,`Kalikan ${a} dengan angka satuan ${o}: ${a} × ${o} = ${a*o}. Angka merah kecil adalah simpanan.`)
+   :tr(`Multiply each digit of ${a} by <b>${b}</b>, starting from the ones. Small red numbers are carries. ${a} × ${b} = <b style="color:var(--ok)">${a*b}</b>`,`Kalikan setiap angka ${a} dengan ${b}, mulai dari satuan. Angka merah kecil adalah simpanan.`);
+  case 2:return tr(`Now multiply by the tens digit <b>${t}</b>. It really means ${t*10}, so first write a <span class="hl">0</span> in the ones place.`,`Sekarang kalikan dengan angka puluhan ${t}. Nilainya sebenarnya ${t*10}, jadi tulis 0 dulu di tempat satuan.`);
+  case 3:return tr(`${a} × ${t} = ${a*t}. Write it next to the 0: ${a} × ${t*10} = <b style="color:var(--plum)">${a*t*10}</b>.`,`${a} × ${t} = ${a*t}. Tulis di sebelah angka 0: ${a} × ${t*10} = ${a*t*10}.`);
+  case 4:return tr(`Add the two rows: ${a*o} + ${a*t*10} = <b style="color:var(--ok)">${a*b}</b>.`,`Jumlahkan kedua baris: ${a*o} + ${a*t*10} = ${a*b}.`);
+  default:return tr(`Check: ${a} ≈ ${ra} and ${b} ≈ ${rb}, so the answer should be near ${ra*rb}. Our answer is <b style="color:var(--ok)">${a*b}</b>.`,`Cek: ${a} ≈ ${ra} dan ${b} ≈ ${rb}, jadi jawabannya mendekati ${ra*rb}. Jawaban kita ${a*b}.`);
+ }
+}
+function xDraw(){
+ const L=xList();xs=Math.max(0,Math.min(xs,L.length-1));const st=L[xs];
+ $('#xBoard').innerHTML=col(xa,xb,st);
+ $('#xSay').innerHTML=`<span class="stp">Step ${xs+1} / ${L.length} · Langkah</span><div>${xText(st)}</div>`;
+ $('#xDots').innerHTML=L.map((_,i)=>`<i class="${i<=xs?'on':''}"></i>`).join('');
+ $('#xBack').disabled=xs==0;$('#xNext').innerHTML=xs==L.length-1?lab('Start again','Ulangi'):`Next step <span class="tl" style="color:#fff">/ Langkah berikutnya</span>`;
+}
+function xRead(){const a=parseInt($('#xa').value),b=parseInt($('#xb').value);
+ if(a>=1&&a<=1000&&b>=1&&b<=99){xa=a;xb=b;xs=0;xDraw()}
+ else $('#xSay').innerHTML=tr('Use a first number from 1 to 1000 and a second number from 1 to 99.','Gunakan bilangan pertama 1 sampai 1000 dan bilangan kedua 1 sampai 99.');}
+$('#xa').addEventListener('input',xRead);$('#xb').addEventListener('input',xRead);
+$('#xNext').addEventListener('click',()=>{xs=xs==xList().length-1?0:xs+1;xDraw()});
+$('#xBack').addEventListener('click',()=>{xs--;xDraw()});
+xDraw();
+
+/* ---------- rules modal ---------- */
+const md=$('#rules');
+$('#agree').addEventListener('click',()=>md.classList.remove('open'));
+$('#openRules').addEventListener('click',()=>{md.classList.add('open');$('#agree').focus()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')md.classList.remove('open')});
+$('#agree').focus();
+
+/* ---------- question bank ---------- */
+const PARTS=[
+ {k:'A',en:'Multiply by a 1-digit number',id:'Kali bilangan 1 angka'},
+ {k:'B',en:'Multiply by tens',id:'Kali puluhan'},
+ {k:'C',en:'Choose the answer',id:'Pilih jawaban'},
+ {k:'D',en:'3-digit × 2-digit',id:'3 angka × 2 angka'},
+ {k:'E',en:'Area model',id:'Model luas'},
+ {k:'F',en:'Missing digit',id:'Angka yang hilang'},
+ {k:'G',en:'Estimate',id:'Perkiraan'},
+ {k:'H',en:'Story problems',id:'Soal cerita'},
+ {k:'I',en:'True or false',id:'Benar atau salah'},
+ {k:'J',en:'Compare',id:'Bandingkan'}];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R;const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nzNum=len=>{let s='';for(let i=0;i<len;i++)s+=ri(1,9);return +s};
+const uniq=(arr,no)=>arr.filter((v,j)=>v>0&&v!==no&&arr.indexOf(v)==j);
+const eq=(a,b)=>`<div class="eq">${a} × ${b} = ${inp()}</div>`;
+const hm=(a,b)=>`<div class="board" style="min-height:0">${col(a,b,9)}</div><p class="m">${steps(a,b)}</p>`;
+const num=v=>({v,l:String(v)});
+const TPL=[
+ {ic:'box',a:[120,480],b:[12,48],en:(a,b)=>`A shop has ${b} boxes of pencils. Each box holds ${a} pencils. How many pencils are there in all?`,id:(a,b)=>`Sebuah toko punya ${b} kotak pensil. Setiap kotak berisi ${a} pensil. Berapa banyak pensil seluruhnya?`},
+ {ic:'cookie',a:[120,950],b:[12,31],en:(a,b)=>`A bakery bakes ${a} cookies every day. How many cookies does it bake in ${b} days?`,id:(a,b)=>`Sebuah toko roti memanggang ${a} kue setiap hari. Berapa banyak kue yang dipanggang dalam ${b} hari?`},
+ {ic:'plant',a:[105,350],b:[12,60],en:(a,b)=>`A farmer plants ${b} rows of corn. Each row has ${a} corn plants. How many corn plants are there?`,id:(a,b)=>`Seorang petani menanam ${b} baris jagung. Setiap baris ada ${a} tanaman jagung. Berapa banyak tanaman jagung seluruhnya?`},
+ {ic:'seat',a:[40,96],b:[11,24],en:(a,b)=>`A train has ${b} carriages. Each carriage has ${a} seats. How many seats are on the train?`,id:(a,b)=>`Sebuah kereta punya ${b} gerbong. Setiap gerbong punya ${a} kursi. Berapa banyak kursi di kereta itu?`},
+ {ic:'bottle',a:[250,750],b:[12,48],en:(a,b)=>`One bottle holds ${a} mL of water. How many mL of water are in ${b} bottles?`,id:(a,b)=>`Satu botol berisi ${a} mL air. Berapa mL air dalam ${b} botol?`},
+ {ic:'book',a:[105,260],b:[12,40],en:(a,b)=>`A library has ${b} shelves. Each shelf has ${a} books. How many books are there?`,id:(a,b)=>`Sebuah perpustakaan punya ${b} rak. Setiap rak berisi ${a} buku. Berapa banyak buku seluruhnya?`},
+ {ic:'egg',a:[30,30],b:[105,600],en:(a,b)=>`An egg tray holds 30 eggs. A farm fills ${b} trays. How many eggs are there?`,id:(a,b)=>`Satu nampan telur berisi 30 butir. Sebuah peternakan mengisi ${b} nampan. Berapa banyak telur seluruhnya?`},
+ {ic:'bag',a:[120,300],b:[12,25],two:1,en:(a,b)=>`Dina has ${b} bags of marbles. Each bag has ${a} marbles. She gives away 100 marbles. How many marbles does she have now?`,id:(a,b)=>`Dina punya ${b} kantong kelereng. Setiap kantong berisi ${a} kelereng. Ia memberikan 100 kelereng. Berapa kelereng Dina sekarang?`},
+ {ic:'rope',a:[105,250],b:[12,30],en:(a,b)=>`Dimas jumps rope ${a} times every day. How many jumps does he make in ${b} days?`,id:(a,b)=>`Dimas lompat tali ${a} kali setiap hari. Berapa lompatan yang ia lakukan dalam ${b} hari?`}];
+function pic(ic,each,groups){
+ const k=Math.min(groups,5),more=groups>k,W=k*66+(more?40:0)+110;
+ let s=`<svg class="pic" viewBox="0 0 ${W} 86" role="img" aria-label="${groups} groups of ${each}">`;
+ for(let i=0;i<k;i++)s+=`<use href="#i-${ic}" x="${i*66+6}" y="2" width="54" height="54"/><text x="${i*66+33}" y="78" text-anchor="middle">${each}</text>`;
+ const x0=k*66+(more?40:0);if(more)s+=`<text x="${k*66+12}" y="36" style="font-size:26px">…</text>`;
+ return s+`<text x="${x0+10}" y="40" style="font-size:24px;fill:var(--coral)">× ${groups}</text></svg>`;
+}
+function gen(seed){
+ R=rng(seed);const Q=[],add=(k,o)=>Q.push({k,...o});
+ for(let i=0;i<10;i++){const a=i==9?1000:i<3?ri(102,399):ri(400,999),b=i<3?ri(2,5):ri(3,9);add('A',{en:'Multiply.',id:'Kalikan.',body:eq(a,b),ans:[a*b],hint:hm(a,b)})}
+ for(let i=0;i<10;i++){const a=i<5?ri(12,99):ri(105,999),b=ri(2,9)*10;add('B',{en:'Multiply by the digit, then add a 0.',id:'Kalikan dengan angkanya, lalu tambahkan 0.',body:eq(a,b),ans:[a*b],hint:`<p class="m">${steps(a,b)}</p>`})}
+ for(let i=0;i<10;i++){const a=i<5?ri(21,99):ri(101,499);let b=ri(12,98);if(b%10==0)b++;const c=a*b,o=b%10,t=(b-o)/10;
+  const w=shuf(uniq([a*o+a*t,c+100,c-10,c+a,c-a,c+1000],c)).slice(0,3);
+  add('C',{en:'Choose the correct answer.',id:'Pilih jawaban yang benar.',body:`<div class="eq">${a} × ${b} = ?</div>`,choices:shuf([c,...w]).map(num),correct:c,hint:hm(a,b)})}
+ for(let i=0;i<10;i++){const a=i==9?1000:ri(101,999),b=i==8?ri(2,9)*11:ri(11,99);add('D',{en:'Multiply. Use the column method.',id:'Kalikan. Gunakan cara bersusun.',body:eq(a,b),ans:[a*b],hint:hm(a,b)})}
+ for(let i=0;i<10;i++){const a=nzNum(i<5?2:3),b=nzNum(2),bk=`${ri(0,1)}-${ri(0,i<5?1:2)}`,m=area(a,b,bk,true);
+  add('E',{en:'Fill in the empty box, then find the total.',id:'Isi kotak yang kosong, lalu cari hasil akhirnya.',body:m.html,ans:m.ans,hint:`<p class="m">${m.cells.join(' + ')} = ${a*b}</p>`})}
+ for(let i=0;i<10;i++){const a=ri(102,987),b=i<3?ri(3,9):ri(11,49),c=a*b;let body,ans;
+  if(i<5){const s=String(a),p=ri(0,2);ans=[+s[p]];body=`<div class="eq">${[...s].map((d,j)=>j==p?inp('dg'):d).join('')} × ${b} = ${c}</div>`}
+  else{const s=String(c),p=ri(0,s.length-1);ans=[+s[p]];body=`<div class="eq">${a} × ${b} = ${[...s].map((d,j)=>j==p?inp('dg'):d).join('')}</div>`}
+  add('F',{en:'Find the missing digit.',id:'Temukan angka yang hilang.',body,ans,hint:hm(a,b)})}
+ for(let i=0;i<10;i++){const a=ri(110,949),b=ri(12,94),ra=Math.round(a/100)*100,rb=Math.round(b/10)*10,e=ra*rb;
+  const w=uniq([e*10,e/10,(ra+100)*(rb+10),e*100],e).slice(0,3);
+  add('G',{en:`Which is the best estimate?`,id:`Manakah perkiraan terbaik?`,body:`<div class="eq">${a} × ${b} ≈ ?</div>`,choices:shuf([e,...w]).map(num),correct:e,hint:`<p class="m">${a} ≈ ${ra} · ${b} ≈ ${rb}<br>${ra} × ${rb} = ${e}</p><p class="m">${lab('Exact answer','Jawaban tepat')}: ${a*b}</p>`})}
+ [0,1,2,3,4,5,6,7,8,1,4,0,7,2,5].forEach(ti=>{const T=TPL[ti],a=ri(...T.a),b=ri(...T.b),big=Math.max(a,b),sm=Math.min(a,b),p=a*b,ans=T.two?p-100:p;
+  add('H',{en:T.en(a,b),id:T.id(a,b),body:pic(T.ic,a,b)+`<div class="eq">${lab('Answer','Jawaban')}: ${inp()}</div>`,ans:[ans],hint:`<p class="m">${steps(big,sm)}${T.two?`<br>${p} − 100 = ${ans}`:''}</p>`})});
+ const TF=[{v:true,l:'True · Benar'},{v:false,l:'False · Salah'}];
+ shuf([0,0,1,1,2,3,4,5,3,5]).forEach(k=>{let a=ri(21,450),b=ri(12,89),s,v,why;const m=ri(2,9);
+  if(k==1&&b%10==0)b++;const c=a*b,o=b%10,t=(b-o)/10;
+  if(k==0){s=`${a} × ${b} = ${c}`;v=true;why=steps(a,b)}
+  else if(k==1){s=`${a} × ${b} = ${a*o+a*t}`;v=false;why=steps(a,b)+'<br>'+lab('The 0 in the second row was forgotten.','Angka 0 di baris kedua terlupa.')}
+  else if(k==2){s=`${a} × ${m*10} = ${a} × ${m} × 10`;v=true;why=`${a} × ${m*10} = ${a*m} × 10 = ${a*m*10}`}
+  else if(k==3){s=`${a} × ${m*10} = ${a*m*100}`;v=false;why=`${a} × ${m*10} = ${a*m} × 10 = ${a*m*10}`}
+  else if(k==4){s=`${a} × ${b} = ${b} × ${a}`;v=true;why=lab('Changing the order does not change the product.','Mengubah urutan tidak mengubah hasil.')+` ${c}`}
+  else{s=`${a} × ${b} = ${c+[100,10,1000][ri(0,2)]}`;v=false;why=steps(a,b)}
+  add('I',{en:'True or false?',id:'Benar atau salah?',body:`<div class="eq">${s}</div>`,choices:TF,correct:v,hint:`<p class="m">${why}</p>`})});
+ shuf([1,0,1,0,0]).forEach(eqk=>{let a,b,c,d;
+  if(eqk){a=ri(15,99);b=2*ri(6,24);c=a*2;d=b/2}else{a=ri(21,99);b=ri(12,40);c=a+ri(1,6)*(R()<.5?-1:1);d=b+ri(1,4)*(R()<.5?-1:1);if(a*b==c*d)d++}
+  const x=a*b,y=c*d,sym=x<y?'<':x>y?'>':'=';
+  add('J',{en:'Compare. Choose <, > or =.',id:'Bandingkan. Pilih <, > atau =.',body:`<div class="eq">${a} × ${b} <span class="blank">?</span> ${c} × ${d}</div>`,choices:['<','=','>'].map(v=>({v,l:v})),correct:sym,hint:`<p class="m">${a} × ${b} = ${x}<br>${c} × ${d} = ${y}</p>`})});
+ return Q;
+}
+
+/* ---------- practice UI ---------- */
+const KEY='mul1000x2:v1';let seed=2026,solved=new Set(),Q,part=0;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.seed){seed=d.seed;solved=new Set(d.solved)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed,solved:[...solved]}))}catch(e){}};
+const PRAISE=[['Great job!','Hebat!'],['Correct!','Benar!'],['Well done!','Bagus sekali!'],['Super!','Luar biasa!'],['You got it!','Kamu berhasil!']];
+function score(){const n=solved.size;$('#score').textContent=`${n} / 100`;$('#meter').style.width=n+'%';
+ $('#parts').innerHTML=PARTS.map((p,i)=>{const qs=Q.map((q,j)=>j).filter(j=>Q[j].k==p.k);const d=qs.filter(j=>solved.has(j)).length;
+  return `<button type="button" data-p="${i}" aria-pressed="${i==part}">${p.k}. ${p.en}<small>${p.id} · ${d}/${qs.length}</small></button>`}).join('')}
+function render(){
+ const p=PARTS[part];$('#phead').innerHTML=`<h3>Part ${p.k}: ${p.en}<span class="tr">Bagian ${p.k}: ${p.id}</span></h3>`;
+ $('#cards').innerHTML=Q.map((q,i)=>q.k!=p.k?'':`<article class="q${solved.has(i)?' done':''}" data-i="${i}">
+  <div class="qh"><span class="num">${i+1}</span>${solved.has(i)?`<span class="fb ok">${lab('Done','Selesai')}</span>`:''}</div>
+  <p class="pr">${tr(q.en,q.id)}</p>${q.body}
+  ${q.choices?`<div class="ch">${q.choices.map((c,j)=>`<button type="button" data-c="${j}">${c.l}</button>`).join('')}</div>`:''}
+  <div class="act">${q.choices?'':`<button class="btn pri" data-act="check">${lab('Check','Cek')}</button>`}<button class="btn" data-act="hint">${lab('Show steps','Lihat langkah')}</button><span class="fb" aria-live="polite"></span></div>
+  <div class="hint" hidden>${q.hint}</div></article>`).join('');
+ score();$('#prevP').disabled=part==0;$('#nextP').disabled=part==PARTS.length-1;
+}
+function result(card,i,ok,msg){const fb=card.querySelector('.fb:last-of-type');
+ if(ok){const p=PRAISE[Math.floor(Math.random()*PRAISE.length)];fb.className='fb ok';fb.innerHTML=lab(p[0],p[1]);card.classList.add('done');solved.add(i);save();score()}
+ else{fb.className='fb no';fb.innerHTML=msg||lab('Not yet. Try again!','Belum tepat. Coba lagi!')}}
+const clean=v=>v.replace(/[^\d]/g,'');
+$('#cards').addEventListener('click',e=>{
+ const card=e.target.closest('.q');if(!card)return;const i=+card.dataset.i,q=Q[i];
+ const ch=e.target.closest('[data-c]');
+ if(ch){const c=q.choices[+ch.dataset.c],ok=c.v===q.correct;ch.classList.add(ok?'yes':'no');result(card,i,ok);return}
+ const act=e.target.closest('[data-act]');if(!act)return;
+ if(act.dataset.act=='hint'){const h=card.querySelector('.hint');h.hidden=!h.hidden;return}
+ const ins=[...card.querySelectorAll('input.ans')];
+ if(ins.some(el=>clean(el.value)==='')){result(card,i,false,lab('Fill in every box first.','Isi semua kotak dulu.'));return}
+ let ok=true;ins.forEach((el,j)=>{const good=+clean(el.value)===q.ans[j];el.classList.toggle('bad',!good);if(!good)ok=false});
+ result(card,i,ok);
+});
+$('#cards').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input.ans')){const b=e.target.closest('.q').querySelector('[data-act=check]');if(b)b.click()}});
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){part=+b.dataset.p;render()}});
+const go=d=>{part=Math.max(0,Math.min(PARTS.length-1,part+d));render();$('#practice').scrollIntoView({behavior:'smooth'})};
+$('#prevP').addEventListener('click',()=>go(-1));$('#nextP').addEventListener('click',()=>go(1));
+$('#newSet').addEventListener('click',()=>{seed=1+Math.floor(Math.random()*1e9);solved=new Set();Q=gen(seed);save();render()});
+Q=gen(seed);render();
+}
+</script>
+</body>
+</html>
