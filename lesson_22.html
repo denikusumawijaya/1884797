@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividing numbers up to 1000</title>
+<meta name="claude:search" content="An interactive bilingual maths lesson on dividing numbers up to 1000 by 1-digit numbers, in English with small Indonesian translations that can be switched off. Pupils read illustrated theory, step through short division (the bus stop method), work through ten short lessons, each followed by a worked example where useful and ten practice questions (100 in total) with instant checking. Bright, friendly primary-school workbook style with class rules shown in a pop-up first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#121a33);--card:light-dark(#ffffff,#1b2547);--ink:light-dark(#1b2a5e,#eef1ff);--mute:light-dark(#5a6488,#aab3d8);--sun:light-dark(#ffcf3f,#e0a81a);--blue:light-dark(#2457d6,#7fa2ff);--coral:light-dark(#e8484d,#ff7a7e);--mint:light-dark(#18a46b,#4fd69c);--line:light-dark(#e4e2d6,#2d3a66);--soft:light-dark(#fff4cc,#26315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:.4em 0 .8em}
+.tr{display:block;font-size:.8em;font-style:italic;color:var(--mute);font-weight:400;line-height:1.4;margin-top:2px}
+body.notr .tr{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== CLASS RULES MODAL ===== -->
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,18,45,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--card);border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:26px 24px;border:4px solid var(--sun);animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.box h2{font-size:32px;text-align:center}
+.rules{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:12px}
+.rules li{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:700}
+.rules svg{flex:none;width:52px;height:52px}
+.rules b{font-family:"Baloo 2";font-size:24px;color:var(--coral);flex:none;width:22px}
+.big{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+.mini{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+</style>
+<div class="modal open" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+ <div class="box">
+  <h2 id="rt">Our Class Rules<span class="tr">Aturan Kelas Kita</span></h2>
+  <p style="text-align:center">Please read and follow these rules during our lesson.<span class="tr">Baca dan ikuti aturan ini selama pelajaran, ya.</span></p>
+  <ol class="rules">
+   <li><b>1</b><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="8" width="30" height="22" rx="8" fill="#2457d6"/><path d="M10 30l-2 8 9-8z" fill="#2457d6"/><rect x="20" y="20" width="30" height="22" rx="8" fill="#ffcf3f"/><path d="M42 42l2 8-9-8z" fill="#ffcf3f"/><circle cx="11" cy="19" r="2" fill="#fff"/><circle cx="17" cy="19" r="2" fill="#fff"/><circle cx="23" cy="19" r="2" fill="#fff"/></svg><div>Speak in turns. Wait until your friend or teacher has finished talking.<span class="tr">Berbicara secara bergantian. Tunggu sampai teman atau guru selesai berbicara.</span></div></li>
+   <li><b>2</b><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="4" width="26" height="44" rx="3" fill="#18a46b"/><rect x="12" y="8" width="18" height="40" fill="#0e6e47"/><circle cx="26" cy="28" r="2.5" fill="#ffcf3f"/><path d="M36 20c6 0 10 3 10 8M42 22l4 6-7 1" stroke="#e8484d" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div>Ask for permission if you want to leave the class.<span class="tr">Minta izin jika ingin meninggalkan kelas.</span></div></li>
+   <li><b>3</b><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="14" width="30" height="22" rx="5" fill="#e8484d"/><path d="M32 21l12-7v22l-12-7z" fill="#e8484d"/><circle cx="17" cy="25" r="6" fill="#fff"/><circle cx="17" cy="25" r="3" fill="#1b2a5e"/><rect x="36" y="32" width="10" height="16" rx="5" fill="#2457d6"/></svg><div>Turn on your camera and microphone when needed.<span class="tr">Nyalakan kamera dan mikrofon jika diperlukan.</span></div></li>
+  </ol>
+  <button class="big" id="agree">I understand, let's start!<span class="tr" style="color:#dfe7ff">Saya mengerti, ayo mulai!</span></button>
+ </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<style>
+.hero{background:var(--sun);color:#1b2a5e}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:26px 34px}
+.hero h1{font-size:clamp(34px,5.4vw,54px);margin-bottom:.2em}
+.hero .tr{color:#4a4a2a}
+.hero p{font-size:18px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bar .mini{border-color:#1b2a5e;background:#fff;color:#1b2a5e}
+.bar .mini[aria-pressed=false]{background:transparent}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+nav{position:sticky;top:0;z-index:10;background:var(--ink);}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--bg);text-decoration:none;font-weight:800;padding:8px 14px;border-radius:10px}
+nav a:hover{background:rgba(255,255,255,.15)}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Dividing Numbers up to 1000 by 1-Digit Numbers<span class="tr" style="font-size:.45em">Membagi Bilangan hingga 1000 dengan Bilangan 1 Angka</span></h1>
+   <p>Share fairly, make equal groups, and use the bus stop method like a maths pro!<span class="tr">Bagi dengan adil, buat kelompok sama banyak, dan gunakan metode "halte bus" seperti ahli matematika!</span></p>
+   <div class="bar">
+    <button class="mini" id="trBtn" aria-pressed="true">Translation: ON</button>
+    <button class="mini" id="rulesBtn">Class rules</button>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 320" role="img" aria-label="12 cookies shared equally onto 3 plates, 4 cookies on each plate">
+   <defs>
+    <g id="ck"><circle r="15" fill="#d99a4e" stroke="#a8692a" stroke-width="2"/><circle cx="-5" cy="-4" r="2.6" fill="#5a3315"/><circle cx="5" cy="-1" r="2.6" fill="#5a3315"/><circle cx="-1" cy="6" r="2.6" fill="#5a3315"/></g>
+    <g id="plate"><ellipse rx="78" ry="30" fill="#fff" stroke="#1b2a5e" stroke-width="3"/><ellipse rx="58" ry="20" fill="none" stroke="#c9d3f5" stroke-width="2"/></g>
+   </defs>
+   <rect x="70" y="14" width="380" height="58" rx="18" fill="#fff6" stroke="#1b2a5e" stroke-width="3"/>
+   <g><use href="#ck" x="102" y="43"/><use href="#ck" x="136" y="43"/><use href="#ck" x="170" y="43"/><use href="#ck" x="204" y="43"/><use href="#ck" x="238" y="43"/><use href="#ck" x="272" y="43"/><use href="#ck" x="306" y="43"/><use href="#ck" x="340" y="43"/><use href="#ck" x="374" y="43"/><use href="#ck" x="408" y="43"/></g>
+   <use href="#ck" x="38" y="43"/><use href="#ck" x="482" y="43"/>
+   <path d="M150 84l-50 70M260 84v70M370 84l50 70" stroke="#1b2a5e" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+   <g transform="translate(90 200)"><use href="#plate"/><use href="#ck" x="-36" y="-4"/><use href="#ck" x="-12" y="4"/><use href="#ck" x="12" y="-4"/><use href="#ck" x="36" y="4"/></g>
+   <g transform="translate(260 200)"><use href="#plate"/><use href="#ck" x="-36" y="-4"/><use href="#ck" x="-12" y="4"/><use href="#ck" x="12" y="-4"/><use href="#ck" x="36" y="4"/></g>
+   <g transform="translate(430 200)"><use href="#plate"/><use href="#ck" x="-36" y="-4"/><use href="#ck" x="-12" y="4"/><use href="#ck" x="12" y="-4"/><use href="#ck" x="36" y="4"/></g>
+   <rect x="150" y="254" width="220" height="54" rx="16" fill="#2457d6"/>
+   <text x="260" y="292" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#fff">12 ÷ 3 = 4</text>
+  </svg>
+ </div>
+</header>
+<nav><div class="wrap"><a href="#s1">1. What is ÷</a><a href="#s2">2. ×10 ×100</a><a href="#s3">3. Partitioning</a><a href="#s4">4. Bus stop</a><a href="#s5">5. Remainders</a><a href="#s6">6. Missing numbers</a><a href="#s7">7. Word problems</a><a href="#s8">8. Round up/down</a><a href="#s9">9. Reasoning</a><a href="#s10">10. Challenge</a><span class="navsc">Score <b id="sc">0 / 100</b><button id="reset">Reset</button></span></div></nav>
+
+<!-- ===== THEORY ===== -->
+<style>
+section{padding-block:40px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.card svg{width:100%;height:auto;margin:6px 0}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.eq{font-family:"Baloo 2";font-size:clamp(26px,4vw,36px);font-weight:800;text-align:center;margin:8px 0}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.parts div{border-radius:14px;padding:10px;text-align:center;font-weight:800;color:#fff}
+.parts span.n{display:block;font-family:"Baloo 2";font-size:28px}
+.parts .tr{color:#ffffffd0}
+@media(max-width:560px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.key{background:var(--soft);border-radius:16px;padding:14px 16px;font-weight:700;margin-top:12px}
+.hl{color:var(--coral);font-weight:800}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:"Baloo 2";font-size:22px;font-weight:800;margin:10px 0}
+.flow span{background:var(--soft);border-radius:12px;padding:4px 12px}
+</style>
+<!-- ===== BUS STOP STEPPER ===== -->
+<style>
+#busstop{background:var(--soft)}
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.stepper{grid-template-columns:1fr}}
+.bus{display:flex;justify-content:center;padding:26px 10px;background:var(--card);border-radius:22px;border:2px solid var(--line)}
+.bg{display:grid;font-family:"Baloo 2";font-weight:800;font-size:clamp(38px,7vw,58px);line-height:1}
+.bg div{width:1.1em;height:1.25em;display:flex;align-items:center;justify-content:center;position:relative}
+.bg .dv{border-right:5px solid var(--ink);color:var(--coral)}
+.bg .dd{border-top:5px solid var(--ink)}
+.bg .q{color:var(--mint)}
+.bg .q.z{opacity:.35}
+.bg .now{background:var(--sun);border-radius:10px;color:#1b2a5e}
+.bg sup{position:absolute;left:0;top:.15em;font-size:.38em;color:var(--coral)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ctrl select{font:inherit;font-size:16px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800;background:var(--blue);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.say{background:var(--card);border-radius:18px;padding:16px 18px;border-left:6px solid var(--sun);font-weight:700;min-height:110px}
+.say small{display:block;color:var(--mute);font-weight:800;margin-bottom:4px}
+</style>
+<!-- ===== PRACTICE ===== -->
+<style>
+.qs{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.qc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.qc.ok{border-color:var(--mint)}.qc.no{border-color:var(--coral)}
+.qc h4{margin:0 0 8px;font-size:18px;display:flex;gap:10px}
+.qc h4 .n{flex:none;background:var(--soft);border-radius:8px;padding:0 8px;font-family:"Baloo 2";font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input{width:110px;font:inherit;font-size:18px;font-weight:800;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+.opt.right{background:var(--mint);color:#fff;border-color:var(--mint)}.opt.wrong{background:var(--coral);color:#fff;border-color:var(--coral)}
+.fb{font-weight:800;margin-top:8px}
+.fb.ok{color:var(--mint)}.fb.no{color:var(--coral)}
+.intro{background:var(--soft);border-radius:16px;padding:12px 16px;margin-top:14px;font-weight:700}
+</style>
+<style>
+section{padding-block:40px}section.alt{background:var(--soft)}
+section.alt .card,section.alt .key,section.alt .flow span{}
+section.alt .key,section.alt .flow span{background:var(--bg)}
+h2 .ln{display:inline-grid;place-items:center;width:1.3em;height:1.3em;background:var(--coral);color:#fff;border-radius:12px;margin-right:10px;font-size:.85em;vertical-align:.08em}
+.exm{border-color:var(--coral);border-width:3px}
+.exm h3{display:flex;gap:10px;align-items:baseline}
+.exm .num{flex:none;background:var(--coral);color:#fff;border-radius:10px;padding:0 10px;font-size:16px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.sol{background:var(--soft);border-radius:14px;padding:12px 16px}
+section.alt .sol{background:var(--bg)}
+.sol ol{margin:0;padding-left:22px}.sol li{margin:6px 0}
+.ans{font-weight:800;color:var(--mint)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.steps4 div{background:var(--soft);border-radius:14px;padding:12px;font-weight:700}
+.steps4 b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;margin-bottom:6px}
+.pblock{margin-top:26px;border:3px dashed var(--blue);border-radius:24px;padding:18px;background:var(--card)}
+.phead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.phead h3{margin:0}
+.pcount{background:var(--blue);color:#fff;border-radius:99px;padding:4px 14px;font-weight:800}
+.navsc{margin-left:auto;flex:none;position:sticky;right:0;background:var(--ink);display:flex;align-items:center;gap:8px;color:var(--bg);font-weight:800;padding-left:10px}
+.navsc b{background:var(--sun);color:#1b2a5e;border-radius:10px;padding:4px 10px}
+.navsc button{min-height:36px;border-radius:10px;border:2px solid var(--bg);background:transparent;color:var(--bg);font-weight:800;padding:2px 10px}
+</style>
+
+<section id="s1">
+ <div class="wrap">
+  <h2><span class="ln">1</span>What Is Division?<span class="tr">Apa Itu Pembagian?</span></h2>
+  <p>Division means splitting a number into <b>equal groups</b>. It is the opposite of multiplication.<span class="tr">Pembagian berarti memecah suatu bilangan menjadi <b>kelompok-kelompok yang sama banyak</b>. Pembagian adalah kebalikan dari perkalian.</span></p>
+  <div class="grid2">
+   <div class="card">
+    <span class="tag">Sharing</span>
+    <h3>Sharing: how many in each group?<span class="tr">Berbagi: berapa banyak di setiap kelompok?</span></h3>
+    <p>15 balls are shared equally into 3 boxes. Each box gets 5 balls.<span class="tr">15 bola dibagi rata ke dalam 3 kotak. Setiap kotak mendapat 5 bola.</span></p>
+    <svg viewBox="0 0 330 130" role="img" aria-label="3 boxes with 5 balls each">
+     <defs><circle id="ball" r="11" fill="#e8484d" stroke="#9e2328" stroke-width="2"/></defs>
+     <g fill="none" stroke="#2457d6" stroke-width="4"><rect x="6" y="20" width="98" height="80" rx="12"/><rect x="116" y="20" width="98" height="80" rx="12"/><rect x="226" y="20" width="98" height="80" rx="12"/></g>
+     <g><use href="#ball" x="30" y="45"/><use href="#ball" x="55" y="45"/><use href="#ball" x="80" y="45"/><use href="#ball" x="42" y="74"/><use href="#ball" x="68" y="74"/>
+     <use href="#ball" x="140" y="45"/><use href="#ball" x="165" y="45"/><use href="#ball" x="190" y="45"/><use href="#ball" x="152" y="74"/><use href="#ball" x="178" y="74"/>
+     <use href="#ball" x="250" y="45"/><use href="#ball" x="275" y="45"/><use href="#ball" x="300" y="45"/><use href="#ball" x="262" y="74"/><use href="#ball" x="288" y="74"/></g>
+     <text x="165" y="124" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="currentColor">15 ÷ 3 = 5</text>
+    </svg>
+   </div>
+   <div class="card">
+    <span class="tag" style="background:var(--mint)">Grouping</span>
+    <h3>Grouping: how many groups?<span class="tr">Mengelompokkan: berapa banyak kelompok?</span></h3>
+    <p>15 balls are put into groups of 5. We can make 3 groups.<span class="tr">15 bola dikelompokkan, setiap kelompok berisi 5 bola. Kita dapat membuat 3 kelompok.</span></p>
+    <svg viewBox="0 0 330 130" role="img" aria-label="15 balls circled in 3 groups of 5">
+     <g fill="none" stroke="#18a46b" stroke-width="4" stroke-dasharray="7 5"><ellipse cx="55" cy="58" rx="50" ry="40"/><ellipse cx="165" cy="58" rx="50" ry="40"/><ellipse cx="275" cy="58" rx="50" ry="40"/></g>
+     <g fill="#ffcf3f" stroke="#a07c00" stroke-width="2">
+      <circle cx="32" cy="45" r="11"/><circle cx="57" cy="45" r="11"/><circle cx="82" cy="45" r="11"/><circle cx="44" cy="72" r="11"/><circle cx="70" cy="72" r="11"/>
+      <circle cx="142" cy="45" r="11"/><circle cx="167" cy="45" r="11"/><circle cx="192" cy="45" r="11"/><circle cx="154" cy="72" r="11"/><circle cx="180" cy="72" r="11"/>
+      <circle cx="252" cy="45" r="11"/><circle cx="277" cy="45" r="11"/><circle cx="302" cy="45" r="11"/><circle cx="264" cy="72" r="11"/><circle cx="290" cy="72" r="11"/></g>
+     <text x="165" y="124" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="currentColor">15 ÷ 5 = 3</text>
+    </svg>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <h3>Division words<span class="tr">Istilah dalam pembagian</span></h3>
+   <div class="eq">756 ÷ 6 = 126</div>
+   <div class="parts">
+    <div style="background:#2457d6"><span class="n">756</span>dividend<span class="tr">yang dibagi</span></div>
+    <div style="background:#e8484d"><span class="n">6</span>divisor<span class="tr">pembagi</span></div>
+    <div style="background:#18a46b"><span class="n">126</span>quotient<span class="tr">hasil bagi</span></div>
+    <div style="background:#b0700a"><span class="n">r</span>remainder<span class="tr">sisa</span></div>
+   </div>
+   <p>The <b>remainder</b> is what is left over when a number cannot be shared equally. Here the remainder is 0.<span class="tr"><b>Sisa</b> adalah bagian yang tertinggal ketika suatu bilangan tidak dapat dibagi sama rata. Di sini sisanya 0.</span></p>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Use multiplication facts<span class="tr">Gunakan fakta perkalian</span></h3>
+    <p>Multiplication and division are a family. If you know one fact, you know the others!<span class="tr">Perkalian dan pembagian adalah satu keluarga. Jika kamu tahu satu fakta, kamu tahu fakta lainnya!</span></p>
+    <div class="flow"><span>6 × 4 = 24</span><span>4 × 6 = 24</span><span>24 ÷ 6 = 4</span><span>24 ÷ 4 = 6</span></div>
+    <div class="key">To work out 63 ÷ 7, ask: "7 times what is 63?" 7 × 9 = 63, so 63 ÷ 7 = 9.<span class="tr">Untuk menghitung 63 ÷ 7, tanyakan: "7 kali berapa sama dengan 63?" 7 × 9 = 63, jadi 63 ÷ 7 = 9.</span></div>
+   </div>
+   </div>
+  <div class="pblock" data-set="A"></div>
+ </div>
+</section>
+
+<section id="s2" class="alt">
+ <div class="wrap">
+  <h2><span class="ln">2</span>Multiples of 10 and 100<span class="tr">Kelipatan 10 dan 100</span></h2>
+  <div class="card" style="margin-top:20px">
+    <h3>Multiples of 10 and 100<span class="tr">Kelipatan 10 dan 100</span></h3>
+    <p>Use a fact you know, then make it 10 or 100 times bigger.<span class="tr">Gunakan fakta yang kamu ketahui, lalu jadikan 10 atau 100 kali lebih besar.</span></p>
+    <div class="flow"><span>36 ÷ 4 = 9</span>→<span>360 ÷ 4 = 90</span></div>
+    <div class="flow"><span>8 ÷ 2 = 4</span>→<span>800 ÷ 2 = 400</span></div>
+    <div class="key">360 is 36 tens. 36 tens ÷ 4 = 9 tens = 90.<span class="tr">360 adalah 36 puluhan. 36 puluhan ÷ 4 = 9 puluhan = 90.</span></div>
+   </div>
+   </div>
+  <div class="pblock" data-set="B"></div>
+ </div>
+</section>
+
+<section id="s3">
+ <div class="wrap">
+  <h2><span class="ln">3</span>Partitioning<span class="tr">Partisi</span></h2>
+  <div class="card" style="margin-top:20px">
+   <h3>Partitioning: split the number into parts<span class="tr">Partisi: pecah bilangan menjadi beberapa bagian</span></h3>
+   <p>Split the dividend into tens and ones (or hundreds, tens and ones) that are easy to divide. Then add the answers.<span class="tr">Pecah bilangan yang dibagi menjadi puluhan dan satuan (atau ratusan, puluhan, dan satuan) yang mudah dibagi. Lalu jumlahkan hasilnya.</span></p>
+   <div class="flow"><span>84 ÷ 4</span>=<span>80 ÷ 4</span>+<span>4 ÷ 4</span>=<span>20 + 1</span>=<span class="hl">21</span></div>
+   <svg viewBox="0 0 560 190" role="img" aria-label="Base ten blocks: 84 split into 4 groups, each with 2 tens rods and 1 ones cube">
+    <defs><g id="rod"><rect width="16" height="120" rx="2" fill="#2457d6"/><path d="M0 12h16M0 24h16M0 36h16M0 48h16M0 60h16M0 72h16M0 84h16M0 96h16M0 108h16" stroke="#9fb6ff" stroke-width="1.5"/></g><rect id="cube" width="16" height="16" rx="2" fill="#ffcf3f" stroke="#a07c00" stroke-width="1.5"/></defs>
+    <g fill="none" stroke="#18a46b" stroke-width="3" stroke-dasharray="6 5"><rect x="6" y="6" width="124" height="140" rx="14"/><rect x="146" y="6" width="124" height="140" rx="14"/><rect x="286" y="6" width="124" height="140" rx="14"/><rect x="426" y="6" width="124" height="140" rx="14"/></g>
+    <g><use href="#rod" x="30" y="16"/><use href="#rod" x="56" y="16"/><use href="#cube" x="88" y="120"/>
+    <use href="#rod" x="170" y="16"/><use href="#rod" x="196" y="16"/><use href="#cube" x="228" y="120"/>
+    <use href="#rod" x="310" y="16"/><use href="#rod" x="336" y="16"/><use href="#cube" x="368" y="120"/>
+    <use href="#rod" x="450" y="16"/><use href="#rod" x="476" y="16"/><use href="#cube" x="508" y="120"/></g>
+    <g font-family="Baloo 2" font-weight="800" font-size="22" text-anchor="middle" fill="currentColor"><text x="68" y="178">21</text><text x="208" y="178">21</text><text x="348" y="178">21</text><text x="488" y="178">21</text></g>
+   </svg>
+   <p>Bigger numbers work the same way:<span class="tr">Bilangan yang lebih besar caranya sama:</span></p>
+   <div class="flow"><span>639 ÷ 3</span>=<span>600 ÷ 3</span>+<span>30 ÷ 3</span>+<span>9 ÷ 3</span>=<span>200 + 10 + 3</span>=<span class="hl">213</span></div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="card exm">
+    <h3><span class="num">Example 1</span><span>Work out 96 ÷ 4 using partitioning.<span class="tr">Hitung 96 ÷ 4 dengan cara partisi.</span></span></h3>
+    <details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>
+     <li>Split 96 into parts that are easy to divide by 4: 80 and 16.<span class="tr">Pecah 96 menjadi bagian yang mudah dibagi 4: 80 dan 16.</span></li>
+     <li>80 ÷ 4 = 20 and 16 ÷ 4 = 4.<span class="tr">80 ÷ 4 = 20 dan 16 ÷ 4 = 4.</span></li>
+     <li>Add: 20 + 4 = 24.<span class="tr">Jumlahkan: 20 + 4 = 24.</span></li>
+     <li class="ans">Answer: 96 ÷ 4 = 24<span class="tr">Jawaban: 96 ÷ 4 = 24</span></li></ol></div></details>
+   </div>
+  </div>
+  <div class="pblock" data-set="C"></div>
+ </div>
+</section>
+
+<section id="s4" class="alt">
+ <div class="wrap">
+  <h2><span class="ln">4</span>Short Division (The Bus Stop Method)<span class="tr">Pembagian Pendek (Metode Halte Bus)</span></h2>
+  <p>Write the divisor outside the "bus stop" and the dividend inside. Divide one digit at a time, <b>starting from the left</b>. If something is left over, carry it to the next digit.<span class="tr">Tulis pembagi di luar "halte bus" dan bilangan yang dibagi di dalamnya. Bagi satu angka demi satu angka, <b>mulai dari kiri</b>. Jika ada sisa, bawa sisa itu ke angka berikutnya.</span></p>
+  <div class="stepper">
+   <div class="bus"><div class="bg" id="bg"></div></div>
+   <div>
+    <div class="ctrl">
+     <label for="pick" style="align-self:center;font-weight:800">Choose:</label>
+     <select id="pick"><option value="756,6">756 ÷ 6</option><option value="245,7">245 ÷ 7</option><option value="832,8">832 ÷ 8</option><option value="918,3">918 ÷ 3</option><option value="437,5">437 ÷ 5</option></select>
+    </div>
+    <div class="say" id="say"></div>
+    <div class="ctrl"><button class="btn alt" id="prev">◀ Back</button><button class="btn" id="next">Next step ▶</button><button class="btn alt" id="again">Start again</button></div>
+   </div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="card exm">
+    <h3><span class="num">Example 2</span><span>Work out 852 ÷ 6 using short division.<span class="tr">Hitung 852 ÷ 6 dengan pembagian pendek.</span></span></h3>
+    <details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>
+     <li>Hundreds: 8 ÷ 6 = 1 remainder 2. Write 1 above and carry 2 to the tens.<span class="tr">Ratusan: 8 ÷ 6 = 1 sisa 2. Tulis 1 di atas dan bawa 2 ke puluhan.</span></li>
+     <li>Tens: 25 ÷ 6 = 4 remainder 1. Write 4 above and carry 1 to the ones.<span class="tr">Puluhan: 25 ÷ 6 = 4 sisa 1. Tulis 4 di atas dan bawa 1 ke satuan.</span></li>
+     <li>Ones: 12 ÷ 6 = 2. Write 2 above.<span class="tr">Satuan: 12 ÷ 6 = 2. Tulis 2 di atas.</span></li>
+     <li>Check: 142 × 6 = 852 ✓<span class="tr">Periksa: 142 × 6 = 852 ✓</span></li>
+     <li class="ans">Answer: 852 ÷ 6 = 142<span class="tr">Jawaban: 852 ÷ 6 = 142</span></li></ol></div></details>
+   </div>
+  </div>
+  <div class="pblock" data-set="D"></div>
+ </div>
+</section>
+
+<section id="s5">
+ <div class="wrap">
+  <h2><span class="ln">5</span>Remainders<span class="tr">Sisa</span></h2>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card">
+    <h3>What is left over?<span class="tr">Apa yang tersisa?</span></h3>
+    <p>14 cookies are shared onto 4 plates. Each plate gets 3 cookies and 2 cookies are left over.<span class="tr">14 kue dibagikan ke 4 piring. Setiap piring mendapat 3 kue dan tersisa 2 kue.</span></p>
+    <svg viewBox="0 0 400 150" role="img" aria-label="4 plates with 3 cookies each and 2 cookies left over">
+     <defs><g id="ck2"><circle r="12" fill="#d99a4e" stroke="#a8692a" stroke-width="2"/><circle cx="-4" cy="-3" r="2.2" fill="#5a3315"/><circle cx="4" cy="2" r="2.2" fill="#5a3315"/></g><g id="pl2"><ellipse rx="40" ry="20" fill="#fff" stroke="#1b2a5e" stroke-width="2.5"/></g></defs>
+     <g transform="translate(46 50)"><use href="#pl2"/><use href="#ck2" x="-20"/><use href="#ck2"/><use href="#ck2" x="20"/></g>
+     <g transform="translate(140 50)"><use href="#pl2"/><use href="#ck2" x="-20"/><use href="#ck2"/><use href="#ck2" x="20"/></g>
+     <g transform="translate(234 50)"><use href="#pl2"/><use href="#ck2" x="-20"/><use href="#ck2"/><use href="#ck2" x="20"/></g>
+     <g transform="translate(328 50)"><use href="#pl2"/><use href="#ck2" x="-20"/><use href="#ck2"/><use href="#ck2" x="20"/></g>
+     <rect x="160" y="88" width="80" height="40" rx="10" fill="none" stroke="#e8484d" stroke-width="3" stroke-dasharray="6 4"/>
+     <use href="#ck2" x="185" y="108"/><use href="#ck2" x="215" y="108"/>
+     <text x="250" y="114" font-family="Baloo 2" font-weight="800" font-size="18" fill="#e8484d">left over</text>
+     <text x="80" y="114" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="currentColor">14 ÷ 4 = 3 r 2</text>
+    </svg>
+    <div class="key">The remainder must always be <span class="hl">smaller than the divisor</span>. If it is bigger, you can still share more!<span class="tr">Sisa harus selalu <b>lebih kecil dari pembagi</b>. Jika lebih besar, kamu masih bisa membagi lagi!</span></div>
+   </div>
+   <div class="card">
+    <h3>Check your answer<span class="tr">Periksa jawabanmu</span></h3>
+    <p>Use the inverse: multiply the quotient by the divisor, then add the remainder.<span class="tr">Gunakan operasi kebalikan: kalikan hasil bagi dengan pembagi, lalu tambahkan sisanya.</span></p>
+    <div class="flow"><span>quotient × divisor + remainder = dividend</span></div>
+    <div class="flow"><span>14 × 4 + 2 = 58</span>✓<span>58 ÷ 4 = 14 r 2</span></div>
+   </div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="card exm">
+    <h3><span class="num">Example 3</span><span>Work out 724 ÷ 7. Is there a remainder?<span class="tr">Hitung 724 ÷ 7. Apakah ada sisa?</span></span></h3>
+    <details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>
+     <li>Hundreds: 7 ÷ 7 = 1. Write 1 above.<span class="tr">Ratusan: 7 ÷ 7 = 1. Tulis 1 di atas.</span></li>
+     <li>Tens: 2 ÷ 7 = 0 remainder 2. Write <b>0</b> above (do not skip it!) and carry 2.<span class="tr">Puluhan: 2 ÷ 7 = 0 sisa 2. Tulis <b>0</b> di atas (jangan dilewati!) dan bawa 2.</span></li>
+     <li>Ones: 24 ÷ 7 = 3 remainder 3. Write 3 above. The last 3 is the remainder.<span class="tr">Satuan: 24 ÷ 7 = 3 sisa 3. Tulis 3 di atas. Angka 3 terakhir adalah sisa.</span></li>
+     <li>Check: 103 × 7 + 3 = 721 + 3 = 724 ✓<span class="tr">Periksa: 103 × 7 + 3 = 721 + 3 = 724 ✓</span></li>
+     <li class="ans">Answer: 724 ÷ 7 = 103 r 3<span class="tr">Jawaban: 724 ÷ 7 = 103 sisa 3</span></li></ol></div></details>
+   </div>
+  </div>
+  <div class="pblock" data-set="E"></div>
+ </div>
+</section>
+
+<section id="s6" class="alt">
+ <div class="wrap">
+  <h2><span class="ln">6</span>Missing Numbers<span class="tr">Bilangan yang Hilang</span></h2>
+  <div class="card" style="margin-top:20px">
+   <h3>Finding a missing number<span class="tr">Mencari bilangan yang hilang</span></h3>
+   <p>Use the inverse operation. Multiplication undoes division, and division undoes multiplication.<span class="tr">Gunakan operasi kebalikan. Perkalian membatalkan pembagian, dan pembagian membatalkan perkalian.</span></p>
+   <div class="flow"><span>☐ ÷ 4 = 23</span>→<span>23 × 4 = ☐</span>=<span class="hl">92</span></div>
+   <div class="flow"><span>516 ÷ ☐ = 86</span>→<span>86 × ☐ = 516</span>→<span class="hl">6</span></div>
+   <div class="flow"><span>☐ ÷ 5 = 40 r 3</span>→<span>40 × 5 + 3</span>=<span class="hl">203</span></div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="card exm">
+    <h3><span class="num">Example 4</span><span>Find the missing number: ☐ ÷ 8 = 47<span class="tr">Tentukan bilangan yang hilang: ☐ ÷ 8 = 47</span></span></h3>
+    <details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>
+     <li>The missing number is the dividend. Use the inverse: multiply.<span class="tr">Bilangan yang hilang adalah bilangan yang dibagi. Gunakan kebalikannya: kalikan.</span></li>
+     <li>47 × 8 = 40 × 8 + 7 × 8 = 320 + 56 = 376.<span class="tr">47 × 8 = 40 × 8 + 7 × 8 = 320 + 56 = 376.</span></li>
+     <li>Check: 376 ÷ 8 = 47 ✓<span class="tr">Periksa: 376 ÷ 8 = 47 ✓</span></li>
+     <li class="ans">Answer: 376<span class="tr">Jawaban: 376</span></li></ol></div></details>
+   </div>
+  </div>
+  <div class="pblock" data-set="F"></div>
+ </div>
+</section>
+
+<section id="s7">
+ <div class="wrap">
+  <h2><span class="ln">7</span>Word Problems<span class="tr">Soal Cerita</span></h2>
+  <div class="card" style="margin-top:20px">
+   <h3>Solving word problems<span class="tr">Menyelesaikan soal cerita</span></h3>
+   <p>Follow these steps every time:<span class="tr">Ikuti langkah-langkah ini setiap kali:</span></p>
+   <div class="steps4">
+    <div><b>1</b>Read: what do we know? What is the question?<span class="tr">Baca: apa yang diketahui? Apa yang ditanyakan?</span></div>
+    <div><b>2</b>Decide: sharing or grouping? Both use ÷.<span class="tr">Tentukan: berbagi atau mengelompokkan? Keduanya memakai ÷.</span></div>
+    <div><b>3</b>Write the number sentence and solve it.<span class="tr">Tulis kalimat matematika lalu selesaikan.</span></div>
+    <div><b>4</b>Answer with the unit (cm, boxes, pages…).<span class="tr">Jawab dengan satuannya (cm, kotak, halaman…).</span></div>
+   </div>
+   <div class="key">Clue words: <i>shared equally, each, per, in groups of, how many…?</i><span class="tr">Kata kunci: <i>dibagi rata, setiap, per, dalam kelompok berisi, berapa banyak…?</i></span></div>
+   <div class="flow"><span>96 stickers, 4 friends</span>→<span>96 ÷ 4 = 24</span>→<span class="hl">24 stickers each</span></div>
+  </div>
+  <div class="pblock" data-set="G"></div>
+ </div>
+</section>
+
+<section id="s8" class="alt">
+ <div class="wrap">
+  <h2><span class="ln">8</span>What Does the Remainder Mean?<span class="tr">Apa Arti Sisanya?</span></h2>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card">
+    <h3>Round up or round down?<span class="tr">Dibulatkan ke atas atau ke bawah?</span></h3>
+    <p>In a word problem, think about what the remainder means.<span class="tr">Pada soal cerita, pikirkan apa arti sisanya.</span></p>
+    <svg viewBox="0 0 400 110" role="img" aria-label="16 full minibuses and 1 more minibus for 2 children">
+     <defs><g id="bus"><rect width="40" height="24" rx="6" fill="#ffcf3f" stroke="#1b2a5e" stroke-width="2"/><rect x="5" y="4" width="9" height="8" fill="#bfe0ff"/><rect x="17" y="4" width="9" height="8" fill="#bfe0ff"/><rect x="29" y="4" width="7" height="8" fill="#bfe0ff"/><circle cx="10" cy="25" r="4" fill="#1b2a5e"/><circle cx="31" cy="25" r="4" fill="#1b2a5e"/></g></defs>
+     <g><use href="#bus" x="4" y="8"/><use href="#bus" x="50" y="8"/><use href="#bus" x="96" y="8"/><use href="#bus" x="142" y="8"/><use href="#bus" x="188" y="8"/><use href="#bus" x="234" y="8"/><use href="#bus" x="280" y="8"/><use href="#bus" x="326" y="8"/>
+     <use href="#bus" x="4" y="44"/><use href="#bus" x="50" y="44"/><use href="#bus" x="96" y="44"/><use href="#bus" x="142" y="44"/><use href="#bus" x="188" y="44"/><use href="#bus" x="234" y="44"/><use href="#bus" x="280" y="44"/><use href="#bus" x="326" y="44"/></g>
+     <g transform="translate(180 80)"><rect width="40" height="24" rx="6" fill="#e8484d" stroke="#1b2a5e" stroke-width="2"/><circle cx="10" cy="25" r="4" fill="#1b2a5e"/><circle cx="31" cy="25" r="4" fill="#1b2a5e"/></g>
+     <text x="230" y="98" font-family="Baloo 2" font-weight="800" font-size="16" fill="#e8484d">+1 bus for 2 children</text>
+    </svg>
+    <p><b>Round up:</b> 130 children, 8 in each minibus. 130 ÷ 8 = 16 r 2. The 2 children still need a bus, so we need <span class="hl">17 minibuses</span>.<span class="tr"><b>Bulatkan ke atas:</b> 130 anak, 8 anak di setiap minibus. 130 ÷ 8 = 16 sisa 2. Dua anak itu tetap perlu bus, jadi kita perlu <b>17 minibus</b>.</span></p>
+    <p><b>Round down:</b> 100 cm of ribbon, 7 cm for each bow. 100 ÷ 7 = 14 r 2. 2 cm is too short for a bow, so we can make <span class="hl">14 bows</span>.<span class="tr"><b>Bulatkan ke bawah:</b> pita 100 cm, setiap pita hias butuh 7 cm. 100 ÷ 7 = 14 sisa 2. 2 cm terlalu pendek, jadi kita bisa membuat <b>14 pita hias</b>.</span></p>
+   </div>
+  </div>
+  <div style="margin-top:20px">
+   <div class="card exm">
+    <h3><span class="num">Example 5</span><span>A farmer has 230 eggs. Each tray holds 6 eggs. How many trays does he need to pack all the eggs?<span class="tr">Seorang petani memiliki 230 butir telur. Setiap nampan memuat 6 butir. Berapa nampan yang ia perlukan untuk mengemas semua telur?</span></span></h3>
+    <details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>
+     <li>Number sentence: 230 ÷ 6.<span class="tr">Kalimat matematika: 230 ÷ 6.</span></li>
+     <li>2 ÷ 6 = 0 r 2 → 23 ÷ 6 = 3 r 5 → 50 ÷ 6 = 8 r 2. So 230 ÷ 6 = 38 r 2.<span class="tr">2 ÷ 6 = 0 sisa 2 → 23 ÷ 6 = 3 sisa 5 → 50 ÷ 6 = 8 sisa 2. Jadi 230 ÷ 6 = 38 sisa 2.</span></li>
+     <li>38 trays are full, but 2 eggs are left. They also need a tray, so we round up.<span class="tr">38 nampan penuh, tetapi tersisa 2 telur. Telur itu juga perlu nampan, jadi kita bulatkan ke atas.</span></li>
+     <li class="ans">Answer: 39 trays<span class="tr">Jawaban: 39 nampan</span></li></ol></div></details>
+   </div>
+  </div>
+  <div class="pblock" data-set="H"></div>
+ </div>
+</section>
+
+<section id="s9">
+ <div class="wrap">
+  <h2><span class="ln">9</span>Estimate and Reason<span class="tr">Memperkirakan dan Bernalar</span></h2>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card">
+    <h3>Estimate first<span class="tr">Perkirakan dulu</span></h3>
+    <p>Round the dividend to a friendly number to know roughly what the answer should be.<span class="tr">Bulatkan bilangan yang dibagi ke bilangan yang mudah untuk mengetahui kira-kira jawabannya.</span></p>
+    <div class="flow"><span>398 ÷ 4</span>≈<span>400 ÷ 4</span>=<span class="hl">100</span></div>
+    <p>So the exact answer should be close to 100.<span class="tr">Jadi jawaban tepatnya seharusnya mendekati 100.</span></p>
+   </div>
+   <div class="card">
+   <h3>Think like a mathematician<span class="tr">Berpikir seperti ahli matematika</span></h3>
+   <div class="key">The remainder is always <b>smaller than the divisor</b>.<span class="tr">Sisa selalu <b>lebih kecil dari pembagi</b>.</span></div>
+   <div class="key">Divisible by 3? Add the digits. 5 + 1 + 3 = 9, and 9 ÷ 3 = 3, so 513 ÷ 3 has no remainder.<span class="tr">Habis dibagi 3? Jumlahkan angka-angkanya. 5 + 1 + 3 = 9, dan 9 ÷ 3 = 3, jadi 513 ÷ 3 tidak bersisa.</span></div>
+   <div class="key">Do not forget the zero! 624 ÷ 6 = 1<b>0</b>4, not 14.<span class="tr">Jangan lupa angka nol! 624 ÷ 6 = 1<b>0</b>4, bukan 14.</span></div>
+  </div>
+  </div>
+  <div class="pblock" data-set="I"></div>
+ </div>
+</section>
+
+<section id="s10" class="alt">
+ <div class="wrap">
+  <h2><span class="ln">10</span>Challenge<span class="tr">Tantangan</span></h2>
+  <div class="card" style="margin-top:20px">
+   <h3>Multi-step problems<span class="tr">Soal beberapa langkah</span></h3>
+   <p>Some problems need two steps. Find the first answer, then use it in the second step.<span class="tr">Beberapa soal membutuhkan dua langkah. Cari jawaban pertama, lalu gunakan pada langkah kedua.</span></p>
+   <div class="flow"><span>8 books cost $96. 5 books?</span></div>
+   <div class="flow"><span>1 book: 96 ÷ 8 = $12</span>→<span>5 books: 12 × 5 = <b class="hl">$60</b></span></div>
+  </div>
+  <div class="pblock" data-set="J"></div>
+ </div>
+</section>
+
+<footer style="background:var(--ink);color:var(--bg);padding:24px 0;text-align:center;font-weight:700"><div class="wrap">Math Tutoring by Deni<span class="tr" style="color:inherit;opacity:.7">Teruslah berlatih, kamu pasti bisa!</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- translation + rules ---------- */
+const trBtn=$('#trBtn');
+function setTr(on){document.body.classList.toggle('notr',!on);trBtn.setAttribute('aria-pressed',on);trBtn.textContent='Translation: '+(on?'ON':'OFF');try{localStorage.setItem('divTr',on?'1':'0')}catch(e){}}
+let trOn=true;try{trOn=localStorage.getItem('divTr')!=='0'}catch(e){}
+setTr(trOn);
+trBtn.onclick=()=>{trOn=!trOn;setTr(trOn)};
+const rules=$('#rules');
+$('#agree').onclick=()=>rules.classList.remove('open');
+$('#rulesBtn').onclick=()=>rules.classList.add('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rules.classList.remove('open')});
+
+const T=(en,id)=>`${en}<span class="tr">${id}</span>`;
+
+/* ---------- short division steps ---------- */
+function steps(a,b){
+ const ds=String(a).split('').map(Number);let r=0;const out=[];
+ ds.forEach((d,i)=>{
+  const cur=r*10+d,q=Math.floor(cur/b),nr=cur%b,last=i===ds.length-1;
+  if(i===0&&q===0&&!last){out.push([`${d} is smaller than ${b}, so write 0 above (or leave it empty) and carry ${d} to the next digit.`,`${d} lebih kecil dari ${b}, jadi tulis 0 di atas (atau kosongkan) dan bawa ${d} ke angka berikutnya.`]);}
+  else if(nr===0){out.push([`${cur} ÷ ${b} = ${q}. Write ${q} above.`,`${cur} ÷ ${b} = ${q}. Tulis ${q} di atas.`]);}
+  else if(!last){out.push([`${cur} ÷ ${b} = ${q} remainder ${nr}. Write ${q} above and carry ${nr} to the next digit.`,`${cur} ÷ ${b} = ${q} sisa ${nr}. Tulis ${q} di atas dan bawa ${nr} ke angka berikutnya.`]);}
+  else{out.push([`${cur} ÷ ${b} = ${q} remainder ${nr}. Write ${q} above. ${nr} is the final remainder.`,`${cur} ÷ ${b} = ${q} sisa ${nr}. Tulis ${q} di atas. ${nr} adalah sisa akhir.`]);}
+  r=nr;});
+ const q=Math.floor(a/b),rem=a%b;
+ out.push(rem?[`Check: ${q} × ${b} + ${rem} = ${a} ✓`,`Periksa: ${q} × ${b} + ${rem} = ${a} ✓`]:[`Check: ${q} × ${b} = ${a} ✓`,`Periksa: ${q} × ${b} = ${a} ✓`]);
+ out.push(rem?[`Answer: ${a} ÷ ${b} = ${q} r ${rem}`,`Jawaban: ${a} ÷ ${b} = ${q} sisa ${rem}`]:[`Answer: ${a} ÷ ${b} = ${q}`,`Jawaban: ${a} ÷ ${b} = ${q}`]);
+ return out;
+}
+
+/* ---------- bus stop stepper ---------- */
+let A=756,B=6,k=0;
+function drawBus(){
+ const ds=String(A).split('').map(Number),n=ds.length;
+ const qd=[],carry=[];let r=0;
+ ds.forEach((d,i)=>{const cur=r*10+d;qd.push(Math.floor(cur/B));r=cur%B;carry.push(r)});
+ const st=steps(A,B);
+ let h='';
+ h+='<div></div>'+ds.map((d,i)=>`<div class="q ${qd[i]===0&&i===0?'z':''} ${i===k-1?'now':''}">${i<k?qd[i]:''}</div>`).join('');
+ h+=`<div class="dv">${B}</div>`+ds.map((d,i)=>`<div class="dd ${i===k-1?'now':''}">${i>0&&i<=k-1&&carry[i-1]?`<sup>${carry[i-1]}</sup>`:''}${d}</div>`).join('');
+ const g=$('#bg');g.style.gridTemplateColumns=`repeat(${n+1},auto)`;g.innerHTML=h;
+ let msg;
+ if(k===0)msg=[`Set up: write ${B} outside the bus stop and ${A} inside. Press "Next step".`,`Persiapan: tulis ${B} di luar halte bus dan ${A} di dalamnya. Tekan "Next step".`];
+ else if(k<=n)msg=st[k-1];
+ else msg=[st[n][0]+'<br><b>'+st[n+1][0]+'</b>',st[n][1]+'<br>'+st[n+1][1]];
+ const lbl=k===0?'Start':k<=n?`Step ${k} of ${n}`:'Done!';
+ $('#say').innerHTML=`<small>${lbl}</small>`+T(msg[0],msg[1]);
+ $('#prev').disabled=k===0;$('#next').disabled=k>n;
+}
+$('#pick').onchange=e=>{[A,B]=e.target.value.split(',').map(Number);k=0;drawBus()};
+$('#next').onclick=()=>{k++;drawBus()};
+$('#prev').onclick=()=>{if(k>0)k--;drawBus()};
+$('#again').onclick=()=>{k=0;drawBus()};
+drawBus();
+
+/* ---------- 100 questions ---------- */
+const SETS=[
+ ['A','Division facts','Fakta pembagian','Use your times tables and the inverse.','Gunakan perkalian dan operasi kebalikannya.'],
+ ['B','Multiples of 10 and 100','Kelipatan 10 dan 100','Use a fact you know, then make it 10 or 100 times bigger.','Gunakan fakta yang kamu ketahui, lalu jadikan 10 atau 100 kali lebih besar.'],
+ ['C','2-digit numbers','Bilangan 2 angka','Use partitioning or short division.','Gunakan partisi atau pembagian pendek.'],
+ ['D','3-digit numbers','Bilangan 3 angka','Use short division. Watch out for zeros in the answer!','Gunakan pembagian pendek. Hati-hati dengan angka nol pada jawaban!'],
+ ['E','Remainders','Sisa','Write the quotient and the remainder. If there is no remainder, write 0.','Tulis hasil bagi dan sisanya. Jika tidak ada sisa, tulis 0.'],
+ ['F','Missing numbers','Bilangan yang hilang','Find the number in the box. Use the inverse operation.','Tentukan bilangan di dalam kotak. Gunakan operasi kebalikan.'],
+ ['G','Word problems','Soal cerita','Read carefully. Is it sharing or grouping?','Baca dengan teliti. Apakah berbagi atau mengelompokkan?'],
+ ['H','What does the remainder mean?','Apa arti sisanya?','Decide: round up, round down, or give the remainder.','Tentukan: bulatkan ke atas, ke bawah, atau tuliskan sisanya.'],
+ ['I','Reasoning','Penalaran','Think, estimate and check.','Berpikir, memperkirakan, dan memeriksa.'],
+ ['J','Challenge','Tantangan','Multi-step problems. Plan your steps first!','Soal beberapa langkah. Rencanakan langkahmu dulu!']
+];
+const Q=[];
+const S=(...p)=>p;
+const D=(s,a,b,en,id)=>{const q=Math.floor(a/b),r=a%b;Q.push({s,t:s==='E'?'qr':'n',q:en||`${a} ÷ ${b} = ?`,qi:id||'',a:s==='E'?[q,r]:q,sol:steps(a,b)})};
+const N=(s,q,qi,a,sol)=>Q.push({s,t:'n',q,qi,a,sol});
+const M=(s,q,qi,o,a,sol)=>Q.push({s,t:'mc',q,qi,o,a,sol});
+
+/* A */
+D('A',56,7);D('A',72,9);
+N('A','6 × ☐ = 48, so 48 ÷ 6 = ☐. What is ☐?','6 × ☐ = 48, jadi 48 ÷ 6 = ☐. Berapakah ☐?',8,[S('6 × 8 = 48, so 48 ÷ 6 = 8.','6 × 8 = 48, jadi 48 ÷ 6 = 8.')]);
+M('A','Which multiplication fact helps you work out 63 ÷ 7?','Fakta perkalian mana yang membantumu menghitung 63 ÷ 7?',['7 × 8 = 56','7 × 9 = 63','6 × 3 = 18','9 × 9 = 81'],1,[S('63 ÷ 7 asks "7 times what is 63?" 7 × 9 = 63, so 63 ÷ 7 = 9.','63 ÷ 7 bertanya "7 kali berapa sama dengan 63?" 7 × 9 = 63, jadi 63 ÷ 7 = 9.')]);
+N('A','4 × 8 = 32. Use this fact: 32 ÷ 4 = ?','4 × 8 = 32. Gunakan fakta ini: 32 ÷ 4 = ?',8,[S('In the fact family of 4, 8 and 32: 32 ÷ 4 = 8.','Dalam keluarga fakta 4, 8, dan 32: 32 ÷ 4 = 8.')]);
+N('A','0 ÷ 5 = ?','0 ÷ 5 = ?',0,[S('If there is nothing to share, everyone gets 0.','Jika tidak ada yang dibagi, setiap orang mendapat 0.'),S('Answer: 0','Jawaban: 0')]);
+N('A','45 ÷ 1 = ?','45 ÷ 1 = ?',45,[S('Dividing by 1 does not change the number: one group gets everything.','Membagi dengan 1 tidak mengubah bilangan: satu kelompok mendapat semuanya.'),S('Answer: 45','Jawaban: 45')]);
+N('A','54 ÷ ☐ = 9','54 ÷ ☐ = 9',6,[S('Think: 9 × ☐ = 54. 9 × 6 = 54.','Pikirkan: 9 × ☐ = 54. 9 × 6 = 54.'),S('Answer: 6','Jawaban: 6')]);
+N('A','How many 8s are there in 64?','Ada berapa angka 8 dalam 64?',8,[S('64 ÷ 8 = 8 because 8 × 8 = 64.','64 ÷ 8 = 8 karena 8 × 8 = 64.')]);
+N('A','What is half of 90?','Berapakah setengah dari 90?',45,[S('Half means dividing by 2: 90 ÷ 2 = 45.','Setengah berarti dibagi 2: 90 ÷ 2 = 45.')]);
+/* B */
+D('B',80,4);D('B',150,5);D('B',240,6);D('B',630,7);D('B',800,2);D('B',900,3);D('B',560,8);
+N('B','36 ÷ 4 = 9. Use this to find 360 ÷ 4.','36 ÷ 4 = 9. Gunakan ini untuk menghitung 360 ÷ 4.',90,[S('360 is 10 times bigger than 36, so the answer is 10 times bigger: 9 × 10 = 90.','360 adalah 10 kali lebih besar dari 36, jadi jawabannya 10 kali lebih besar: 9 × 10 = 90.')]);
+N('B','480 ÷ ☐ = 60','480 ÷ ☐ = 60',8,[S('48 ÷ 8 = 6, so 480 ÷ 8 = 60.','48 ÷ 8 = 6, jadi 480 ÷ 8 = 60.'),S('Answer: 8','Jawaban: 8')]);
+M('B','Which has the bigger answer?','Mana yang hasilnya lebih besar?',['400 ÷ 5','270 ÷ 3','They are equal / Sama besar'],1,[S('400 ÷ 5 = 80 and 270 ÷ 3 = 90. 90 is bigger.','400 ÷ 5 = 80 dan 270 ÷ 3 = 90. 90 lebih besar.')]);
+/* C */
+D('C',84,4);D('C',96,3);D('C',75,5);D('C',92,4);D('C',98,7);D('C',81,3);D('C',96,8);
+N('C','68 ÷ 2 = (60 ÷ 2) + (8 ÷ 2) = ?','68 ÷ 2 = (60 ÷ 2) + (8 ÷ 2) = ?',34,[S('60 ÷ 2 = 30 and 8 ÷ 2 = 4.','60 ÷ 2 = 30 dan 8 ÷ 2 = 4.'),S('30 + 4 = 34','30 + 4 = 34')]);
+D('C',85,5);D('C',91,7);
+/* D */
+[[369,3],[484,4],[525,5],[636,6],[756,6],[912,8],[245,7],[384,6],[963,9],[832,8]].forEach(([a,b])=>D('D',a,b));
+/* E */
+[[47,5],[89,4],[100,7],[158,3],[275,4],[437,5],[619,6],[806,9],[999,8],[1000,7]].forEach(([a,b])=>D('E',a,b,`${a} ÷ ${b} = ? r ?`));
+/* F */
+N('F','☐ ÷ 4 = 23','☐ ÷ 4 = 23',92,[S('Use the inverse: 23 × 4 = 92.','Gunakan kebalikannya: 23 × 4 = 92.'),S('Check: 92 ÷ 4 = 23 ✓','Periksa: 92 ÷ 4 = 23 ✓')]);
+N('F','☐ ÷ 6 = 105','☐ ÷ 6 = 105',630,[S('105 × 6 = 600 + 30 = 630.','105 × 6 = 600 + 30 = 630.')]);
+N('F','516 ÷ ☐ = 86','516 ÷ ☐ = 86',6,[S('Try: 86 × 6 = 480 + 36 = 516 ✓','Coba: 86 × 6 = 480 + 36 = 516 ✓'),S('Answer: 6','Jawaban: 6')]);
+N('F','728 ÷ ☐ = 91','728 ÷ ☐ = 91',8,[S('91 × 8 = 720 + 8 = 728 ✓','91 × 8 = 720 + 8 = 728 ✓'),S('Answer: 8','Jawaban: 8')]);
+N('F','☐ ÷ 5 = 40 remainder 3','☐ ÷ 5 = 40 sisa 3',203,[S('quotient × divisor + remainder: 40 × 5 + 3 = 203.','hasil bagi × pembagi + sisa: 40 × 5 + 3 = 203.')]);
+N('F','7 × ☐ = 413','7 × ☐ = 413',59,...[[S('Divide: 413 ÷ 7.','Bagi: 413 ÷ 7.'),...steps(413,7)]]);
+N('F','348 ÷ 4 = 87, so 87 × 4 = ☐','348 ÷ 4 = 87, jadi 87 × 4 = ☐',348,[S('Multiplication undoes division, so 87 × 4 = 348.','Perkalian adalah kebalikan pembagian, jadi 87 × 4 = 348.')]);
+N('F','☐ ÷ 3 = 214','☐ ÷ 3 = 214',642,[S('214 × 3 = 600 + 30 + 12 = 642.','214 × 3 = 600 + 30 + 12 = 642.')]);
+N('F','600 ÷ ☐ = 75','600 ÷ ☐ = 75',8,[S('75 × 8 = 560 + 40 = 600 ✓','75 × 8 = 560 + 40 = 600 ✓'),S('Answer: 8','Jawaban: 8')]);
+N('F','☐ ÷ 9 = 37 remainder 8','☐ ÷ 9 = 37 sisa 8',341,[S('37 × 9 + 8 = 333 + 8 = 341.','37 × 9 + 8 = 333 + 8 = 341.')]);
+/* G */
+const W=(s,en,id,ans,a,b,extra)=>N(s,en,id,ans,[S(`Number sentence: ${a} ÷ ${b}`,`Kalimat matematika: ${a} ÷ ${b}`),...steps(a,b).slice(0,-1),...(extra||[])]);
+W('G','96 stickers are shared equally among 4 friends. How many stickers does each friend get?','96 stiker dibagi rata kepada 4 teman. Berapa stiker yang didapat setiap teman?',24,96,4,[S('Each friend gets 24 stickers.','Setiap teman mendapat 24 stiker.')]);
+W('G','A baker puts 6 cupcakes in each box. She has 222 cupcakes. How many boxes can she fill?','Seorang pembuat kue memasukkan 6 kue mangkuk ke setiap kotak. Ia punya 222 kue mangkuk. Berapa kotak yang dapat ia isi?',37,222,6,[S('She can fill 37 boxes.','Ia dapat mengisi 37 kotak.')]);
+W('G','455 chairs are arranged in 5 equal rows. How many chairs are in each row?','455 kursi disusun dalam 5 baris yang sama banyak. Ada berapa kursi di setiap baris?',91,455,5,[S('91 chairs in each row.','91 kursi di setiap baris.')]);
+W('G','A rope is 312 cm long. It is cut into 8 equal pieces. How long is each piece (in cm)?','Seutas tali panjangnya 312 cm. Tali dipotong menjadi 8 bagian sama panjang. Berapa panjang setiap potongan (dalam cm)?',39,312,8,[S('Each piece is 39 cm.','Setiap potongan 39 cm.')]);
+W('G','Grandma gives 735 marbles equally to her 3 grandchildren. How many marbles does each grandchild get?','Nenek memberikan 735 kelereng sama rata kepada 3 cucunya. Berapa kelereng yang didapat setiap cucu?',245,735,3,[S('Each grandchild gets 245 marbles.','Setiap cucu mendapat 245 kelereng.')]);
+W('G','A book has 252 pages. Lina reads the same number of pages every day and finishes in 9 days. How many pages does she read each day?','Sebuah buku tebalnya 252 halaman. Lina membaca jumlah halaman yang sama setiap hari dan selesai dalam 9 hari. Berapa halaman yang ia baca setiap hari?',28,252,9,[S('She reads 28 pages a day.','Ia membaca 28 halaman per hari.')]);
+W('G','There are 7 days in a week. How many weeks are there in 364 days?','Ada 7 hari dalam seminggu. Ada berapa minggu dalam 364 hari?',52,364,7,[S('364 days = 52 weeks.','364 hari = 52 minggu.')]);
+W('G','A farmer packs 184 eggs into trays of 8. How many trays does he use?','Seorang petani mengemas 184 telur ke dalam nampan berisi 8. Berapa nampan yang ia gunakan?',23,184,8,[S('He uses 23 trays.','Ia menggunakan 23 nampan.')]);
+W('G','Each car has 4 wheels. A car park has 336 wheels in total. How many cars are there?','Setiap mobil punya 4 roda. Di sebuah tempat parkir ada 336 roda. Ada berapa mobil?',84,336,4,[S('There are 84 cars.','Ada 84 mobil.')]);
+W('G','A teacher packs 819 pencils into boxes of 9. How many boxes does she need?','Seorang guru mengemas 819 pensil ke dalam kotak berisi 9. Berapa kotak yang ia perlukan?',91,819,9,[S('She needs 91 boxes.','Ia memerlukan 91 kotak.')]);
+/* H */
+const UP=['The leftover still needs a place, so round UP.','Sisanya tetap perlu tempat, jadi bulatkan ke ATAS.'],DOWN=['The leftover is not enough for one more, so round DOWN.','Sisanya tidak cukup untuk satu lagi, jadi bulatkan ke BAWAH.'];
+W('H','130 students go on a trip. Each minibus carries 8 students. How many minibuses are needed?','130 siswa pergi berwisata. Setiap minibus memuat 8 siswa. Berapa minibus yang diperlukan?',17,130,8,[UP,S('Answer: 17 minibuses','Jawaban: 17 minibus')]);
+W('H','A ribbon is 100 cm long. Each bow needs 7 cm. How many bows can be made?','Sebuah pita panjangnya 100 cm. Setiap pita hias butuh 7 cm. Berapa pita hias yang dapat dibuat?',14,100,7,[DOWN,S('Answer: 14 bows','Jawaban: 14 pita hias')]);
+W('H','There are 250 books. Each shelf holds 6 books. How many shelves are needed for all the books?','Ada 250 buku. Setiap rak memuat 6 buku. Berapa rak yang diperlukan untuk semua buku?',42,250,6,[UP,S('Answer: 42 shelves','Jawaban: 42 rak')]);
+W('H','59 apples are put into bags of 5. How many bags are completely full?','59 apel dimasukkan ke kantong berisi 5. Berapa kantong yang terisi penuh?',11,59,5,[DOWN,S('Answer: 11 full bags','Jawaban: 11 kantong penuh')]);
+W('H','59 apples are put into bags of 5. How many apples are left over?','59 apel dimasukkan ke kantong berisi 5. Berapa apel yang tersisa?',4,59,5,[S('The question asks for the remainder: 4 apples.','Soal menanyakan sisanya: 4 apel.')]);
+W('H','A year has 365 days. How many full weeks are there in a year?','Satu tahun ada 365 hari. Ada berapa minggu penuh dalam setahun?',52,365,7,[DOWN,S('Answer: 52 full weeks','Jawaban: 52 minggu penuh')]);
+W('H','97 people come to a party. Each table seats 4 people. How many tables are needed?','97 orang datang ke pesta. Setiap meja untuk 4 orang. Berapa meja yang diperlukan?',25,97,4,[UP,S('Answer: 25 tables','Jawaban: 25 meja')]);
+W('H','Each muffin needs 9 g of sugar. Mum has 200 g of sugar. How many muffins can she make?','Setiap muffin butuh 9 g gula. Ibu punya 200 g gula. Berapa muffin yang dapat ia buat?',22,200,9,[DOWN,S('Answer: 22 muffins','Jawaban: 22 muffin')]);
+W('H','Pens are sold in packs of 6. Ms Lee needs 75 pens. How many packs must she buy?','Pena dijual dalam bungkus berisi 6. Bu Lee butuh 75 pena. Berapa bungkus yang harus ia beli?',13,75,6,[UP,S('Answer: 13 packs','Jawaban: 13 bungkus')]);
+W('H','845 cards are shared equally among 7 players. The cards left over go back in the box. How many cards go back in the box?','845 kartu dibagi rata kepada 7 pemain. Kartu yang tersisa dikembalikan ke kotak. Berapa kartu yang dikembalikan ke kotak?',5,845,7,[S('The leftover cards are the remainder: 5 cards.','Kartu yang tersisa adalah sisanya: 5 kartu.')]);
+/* I */
+const TF=['True / Benar','False / Salah'];
+M('I','True or false? 456 ÷ 3 = 152','Benar atau salah? 456 ÷ 3 = 152',TF,0,[S('Check: 152 × 3 = 456 ✓ So it is true.','Periksa: 152 × 3 = 456 ✓ Jadi benar.')]);
+M('I','True or false? 729 ÷ 9 = 18','Benar atau salah? 729 ÷ 9 = 18',TF,1,[S('18 × 9 = 162, not 729. The correct answer is 81 (81 × 9 = 729).','18 × 9 = 162, bukan 729. Jawaban yang benar 81 (81 × 9 = 729).')]);
+N('I','Sam wrote 624 ÷ 6 = 14. He forgot something! What is the correct answer?','Sam menulis 624 ÷ 6 = 14. Ia lupa sesuatu! Berapa jawaban yang benar?',104,[S('6 ÷ 6 = 1. Then 2 ÷ 6 = 0 r 2: Sam forgot to write the 0. Then 24 ÷ 6 = 4.','6 ÷ 6 = 1. Lalu 2 ÷ 6 = 0 sisa 2: Sam lupa menulis 0. Lalu 24 ÷ 6 = 4.'),S('Answer: 104','Jawaban: 104')]);
+M('I','Estimate: 398 ÷ 4 is closest to…','Perkirakan: 398 ÷ 4 paling dekat dengan…',['10','50','100','1000'],2,[S('398 ≈ 400, and 400 ÷ 4 = 100.','398 ≈ 400, dan 400 ÷ 4 = 100.')]);
+M('I','Choose the sign: 819 ÷ 9 ☐ 546 ÷ 6','Pilih tanda: 819 ÷ 9 ☐ 546 ÷ 6',['<','>','='],2,[S('819 ÷ 9 = 91 and 546 ÷ 6 = 91. They are equal.','819 ÷ 9 = 91 dan 546 ÷ 6 = 91. Keduanya sama.')]);
+M('I','Which division has a remainder?','Pembagian mana yang memiliki sisa?',['432 ÷ 4','515 ÷ 5','623 ÷ 6','728 ÷ 8'],2,[S('432 ÷ 4 = 108, 515 ÷ 5 = 103, 728 ÷ 8 = 91, but 623 ÷ 6 = 103 r 5.','432 ÷ 4 = 108, 515 ÷ 5 = 103, 728 ÷ 8 = 91, tetapi 623 ÷ 6 = 103 sisa 5.')]);
+M('I','Which number can be divided by 3 with no remainder?','Bilangan mana yang dapat dibagi 3 tanpa sisa?',['412','513','704','820'],1,[S('Tip: add the digits. If the total can be divided by 3, so can the number. 5 + 1 + 3 = 9 ✓','Tips: jumlahkan angka-angkanya. Jika jumlahnya habis dibagi 3, bilangan itu juga habis dibagi 3. 5 + 1 + 3 = 9 ✓'),S('513 ÷ 3 = 171','513 ÷ 3 = 171')]);
+M('I','When you divide by 7, the remainder can NOT be…','Jika dibagi 7, sisanya TIDAK mungkin…',['0','3','6','7'],3,[S('The remainder must be smaller than the divisor. 7 is not smaller than 7.','Sisa harus lebih kecil dari pembagi. 7 tidak lebih kecil dari 7.')]);
+N('I','Tom says 342 ÷ 5 = 68 r 2. To check, work out 68 × 5 + 2.','Tom berkata 342 ÷ 5 = 68 sisa 2. Untuk memeriksa, hitung 68 × 5 + 2.',342,[S('68 × 5 = 340, and 340 + 2 = 342. Tom is correct!','68 × 5 = 340, dan 340 + 2 = 342. Tom benar!')]);
+M('I','Which division has the largest quotient?','Pembagian mana yang hasil baginya paling besar?',['640 ÷ 8','490 ÷ 7','540 ÷ 6','350 ÷ 5'],2,[S('640 ÷ 8 = 80, 490 ÷ 7 = 70, 540 ÷ 6 = 90, 350 ÷ 5 = 70. The largest is 90.','640 ÷ 8 = 80, 490 ÷ 7 = 70, 540 ÷ 6 = 90, 350 ÷ 5 = 70. Yang terbesar 90.')]);
+/* J */
+N('J','Ani has 125 beads and Budi has 127 beads. They put them together and share them equally among 4 children. How many beads does each child get?','Ani punya 125 manik-manik dan Budi punya 127. Mereka menggabungkannya lalu membagikannya sama rata kepada 4 anak. Berapa manik-manik yang didapat setiap anak?',63,[S('Step 1: 125 + 127 = 252','Langkah 1: 125 + 127 = 252'),S('Step 2: 252 ÷ 4 = 63','Langkah 2: 252 ÷ 4 = 63'),S('Answer: 63 beads','Jawaban: 63 manik-manik')]);
+N('J','8 notebooks cost $96. How much do 5 notebooks cost (in $)?','8 buku tulis harganya $96. Berapa harga 5 buku tulis (dalam $)?',60,[S('Step 1: one notebook: 96 ÷ 8 = $12','Langkah 1: satu buku: 96 ÷ 8 = $12'),S('Step 2: 5 notebooks: 12 × 5 = $60','Langkah 2: 5 buku: 12 × 5 = $60')]);
+N('J','Halve 864, then divide the answer by 4. What do you get?','Bagi 864 menjadi dua (setengahnya), lalu bagi hasilnya dengan 4. Berapa hasilnya?',108,[S('864 ÷ 2 = 432','864 ÷ 2 = 432'),S('432 ÷ 4 = 108','432 ÷ 4 = 108')]);
+N('J','I think of a number. I multiply it by 6 and get 714. What is my number?','Aku memikirkan sebuah bilangan. Aku mengalikannya dengan 6 dan hasilnya 714. Berapa bilanganku?',119,[S('Work backwards: 714 ÷ 6.','Kerjakan mundur: 714 ÷ 6.'),...steps(714,6)]);
+N('J','A class has 3 boxes with 128 crayons in each box. The crayons are shared equally among 8 tables. How many crayons does each table get?','Sebuah kelas punya 3 kotak, masing-masing berisi 128 krayon. Krayon dibagi rata ke 8 meja. Berapa krayon yang didapat setiap meja?',48,[S('Step 1: 128 × 3 = 384','Langkah 1: 128 × 3 = 384'),S('Step 2: 384 ÷ 8 = 48','Langkah 2: 384 ÷ 8 = 48')]);
+N('J','What is the smallest 3-digit number that can be divided by 7 with no remainder?','Berapakah bilangan 3 angka terkecil yang habis dibagi 7?',105,[S('100 ÷ 7 = 14 r 2, so 100 is not a multiple of 7.','100 ÷ 7 = 14 sisa 2, jadi 100 bukan kelipatan 7.'),S('The next multiple: 7 × 15 = 105.','Kelipatan berikutnya: 7 × 15 = 105.')]);
+N('J','What is the largest 3-digit number that can be divided by 8 with no remainder?','Berapakah bilangan 3 angka terbesar yang habis dibagi 8?',992,[S('999 ÷ 8 = 124 r 7.','999 ÷ 8 = 124 sisa 7.'),S('Take away the remainder: 999 − 7 = 992 (8 × 124 = 992).','Kurangi sisanya: 999 − 7 = 992 (8 × 124 = 992).')]);
+N('J','912 students are put into 8 equal groups. Then each group is split into 3 equal teams. How many students are in each team?','912 siswa dibagi menjadi 8 kelompok sama besar. Lalu setiap kelompok dibagi menjadi 3 tim sama besar. Ada berapa siswa di setiap tim?',38,[S('Step 1: 912 ÷ 8 = 114','Langkah 1: 912 ÷ 8 = 114'),S('Step 2: 114 ÷ 3 = 38','Langkah 2: 114 ÷ 3 = 38')]);
+N('J','A water tank holds 945 litres. A pump takes out 7 litres every minute. How many minutes does it take to empty the tank?','Sebuah tangki berisi 945 liter air. Sebuah pompa mengeluarkan 7 liter setiap menit. Berapa menit yang dibutuhkan untuk mengosongkan tangki?',135,[S('945 ÷ 7','945 ÷ 7'),...steps(945,7)]);
+N('J','Rina reads 7 pages every day. Her book has 200 pages. On which day does she finish the book?','Rina membaca 7 halaman setiap hari. Bukunya 200 halaman. Pada hari ke berapa ia selesai membaca buku itu?',29,[S('200 ÷ 7 = 28 r 4.','200 ÷ 7 = 28 sisa 4.'),S('After 28 days, 4 pages are still left, so she finishes on the next day: day 29.','Setelah 28 hari, masih ada 4 halaman, jadi ia selesai pada hari berikutnya: hari ke-29.')]);
+
+Q.forEach((x,i)=>x.i=i);
+/* ---------- render practice (one block per section) ---------- */
+const done={};
+function score(){const c=Object.values(done).filter(Boolean).length;$('#sc').textContent=`${c} / 100`;
+ SETS.forEach(s=>{const n=Q.filter(q=>q.s===s[0]&&done[q.i]).length;const el=document.getElementById('pc'+s[0]);if(el)el.textContent=`${n} / 10 correct`});}
+function solHTML(q){return `<details><summary>Show solution / Lihat penyelesaian</summary><div class="sol"><ol>${q.sol.map(l=>`<li>${T(l[0],l[1])}</li>`).join('')}</ol></div></details>`}
+function qHTML(q){
+ const head=`<h4><span class="n">${q.i+1}</span><span>${q.qi?T(q.q,q.qi):q.q}</span></h4>`;
+ let body;
+ if(q.t==='mc')body=`<div class="row">${q.o.map((o,k)=>`<button class="opt" data-q="${q.i}" data-k="${k}">${o}</button>`).join('')}</div>`;
+ else if(q.t==='qr')body=`<div class="row"><label>Quotient <input inputmode="numeric" id="a${q.i}" aria-label="quotient"></label><label>r <input inputmode="numeric" id="r${q.i}" aria-label="remainder"></label><button class="btn chk" data-q="${q.i}">Check</button></div>`;
+ else body=`<div class="row"><input inputmode="numeric" id="a${q.i}" aria-label="answer"><button class="btn chk" data-q="${q.i}">Check</button></div>`;
+ return `<div class="qc" id="q${q.i}">${head}${body}<div class="fb" id="f${q.i}"></div>${solHTML(q)}</div>`;
+}
+document.querySelectorAll('.pblock').forEach(el=>{
+ const s=SETS.find(x=>x[0]===el.dataset.set),qs=Q.filter(q=>q.s===s[0]);
+ el.innerHTML=`<div class="phead"><h3>Practice ${s[0]}: ${s[1]}<span class="tr">Latihan ${s[0]}: ${s[2]}</span></h3><span class="pcount" id="pc${s[0]}">0 / 10 correct</span></div>
+ <div class="intro">${T(s[3],s[4])}</div><div class="qs">${qs.map(qHTML).join('')}</div>`;
+});
+function mark(q,ok){
+ const box=$('#q'+q.i),fb=$('#f'+q.i);box.className='qc '+(ok?'ok':'no');
+ fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?T('Correct! Well done!','Benar! Hebat!'):T('Not yet. Try again or look at the solution.','Belum tepat. Coba lagi atau lihat penyelesaiannya.');
+}
+const num=v=>v.trim()===''?NaN:Number(v.replace(/[^\d.-]/g,''));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.qc button');if(!b)return;const q=Q[+b.dataset.q];if(!q)return;
+ let ok;
+ if(b.classList.contains('opt')){ok=+b.dataset.k===q.a;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');}
+ else if(q.t==='qr'){ok=num($('#a'+q.i).value)===q.a[0]&&num($('#r'+q.i).value)===q.a[1];}
+ else ok=num($('#a'+q.i).value)===q.a;
+ if(!done[q.i])done[q.i]=ok;
+ mark(q,ok);score();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.qc input')){const b=e.target.closest('.qc').querySelector('.chk');b&&b.click()}});
+$('#reset').onclick=()=>{for(const k in done)delete done[k];
+ document.querySelectorAll('.qc').forEach(c=>{c.className='qc';c.querySelector('.fb').innerHTML='';c.querySelectorAll('input').forEach(i=>i.value='');c.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'))});score()};
+score();
+}
+</script>
+</body>
+</html>
