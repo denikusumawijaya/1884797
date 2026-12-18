@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiply and divide by 10, 100 and 1000</title>
+<meta name="claude:search" content="An interactive bilingual maths lesson (English with small Indonesian translations) on multiplying and dividing whole numbers by 10, 100 and 1000 and decimals by 10 and 100. Students slide digits on a place value chart, read simple theory with pictures, follow worked examples and try 100 varied practice questions with collapsible solutions. It opens with a class rules pop-up and has a switch to show or hide translations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#1b1f33,#eef1ff);--mut:light-dark(#5b6280,#a8b0d4);--card:light-dark(#f4f6ff,#182040);--line:light-dark(#dde2f5,#2a345c);--blue:#2457ff;--blueink:light-dark(#1638b8,#9db4ff);--sun:#ffcc33;--coral:#ff5d5d;--soft:light-dark(#fff6d6,#2c2a1a);--pink:light-dark(#ffe4e4,#3a1f2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+.id{display:block;font-size:.82em;font-style:italic;color:var(--mut);font-weight:400;line-height:1.4;margin-top:1px}
+body.noid .id{display:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:22px 0 34px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{font-weight:800;letter-spacing:.2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700}
+.pill input{width:20px;height:20px;accent-color:var(--sun)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin-bottom:6px}
+.hero .id{color:#dbe4ff}
+.hero p{max-width:640px;margin:0 0 18px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}
+@media(max-width:820px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.rule2{display:grid;gap:10px}
+.rule2 div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-weight:700}
+.rule2 b{color:var(--sun);font-size:1.15em}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Math Tutoring by Deni</div>
+      <div class="tools">
+        <label class="pill"><input type="checkbox" id="tgl" checked> Indonesian translation</label>
+        <button class="pill" id="openRules" type="button">Class rules</button>
+      </div>
+    </div>
+    <div class="heroGrid">
+      <div>
+        <h1>Multiply and divide by 10, 100 and 1000<span class="id">Perkalian dan pembagian dengan 10, 100 dan 1000</span></h1>
+        <p>Digits slide, the decimal point stays still. Type a number and press a button to watch it happen.<span class="id">Angka-angkanya bergeser, tanda desimal tetap diam. Ketik sebuah bilangan dan tekan tombol untuk melihatnya.</span></p>
+        <div class="rule2">
+          <div><b>× → LEFT</b> the number gets bigger<span class="id">× → bergeser ke KIRI, bilangan menjadi lebih besar</span></div>
+          <div><b>÷ → RIGHT</b> the number gets smaller<span class="id">÷ → bergeser ke KANAN, bilangan menjadi lebih kecil</span></div>
+          <div><b>10 → 1 place · 100 → 2 places · 1000 → 3 places</b><span class="id">10 → 1 tempat · 100 → 2 tempat · 1000 → 3 tempat</span></div>
+        </div>
+      </div>
+      <div class="pv" data-start="345" data-ops="1,2,3,-1,-2,-3" data-id="h"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.pv{background:var(--bg);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(10,20,80,.18)}
+.pvh,.pvb{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.pvh span{font-size:13px;font-weight:800;text-align:center;padding:6px 0;border-radius:8px 8px 0 0}
+.pvh span:nth-child(-n+6){background:light-dark(#dfe6ff,#24326a);color:var(--blueink)}
+.pvh span:nth-child(n+7){background:var(--pink);color:light-dark(#b52a2a,#ffb3b3)}
+.pvb{position:relative;height:66px;border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+.pvb>i{border-right:1px dashed var(--line)}
+.pvb>i:last-of-type{border:0}
+.dot{position:absolute;left:calc(600%/9);bottom:8px;width:12px;height:12px;border-radius:50%;background:var(--coral);transform:translateX(-50%);z-index:2}
+.tk{position:absolute;top:0;height:100%;width:calc(100%/9);left:calc(var(--i)*100%/9);display:grid;place-items:center;font:800 clamp(24px,4.5vw,36px) "Baloo 2",sans-serif;transition:left .7s cubic-bezier(.5,.1,.2,1);color:var(--ink)}
+.tk.z{color:var(--coral);animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.pvc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.pvc input{width:130px;font:700 16px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.pvc button{min-height:44px;min-width:58px;padding:6px 12px;border-radius:12px;border:0;font-weight:800;background:var(--card);color:var(--ink)}
+.pvc button.m{background:var(--blue);color:#fff}
+.pvc button.d{background:var(--coral);color:#fff}
+.pvc button.s{background:var(--sun);color:#2a2200}
+.pvo{margin-top:10px;font-weight:700;min-height:3em}
+.pvo b{font-size:1.15em;color:var(--blueink)}
+.pvo .err{color:var(--coral)}
+</style>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.sec .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.sec a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:999px;background:var(--card);min-height:44px;display:flex;align-items:center}
+nav.sec a:hover{background:var(--sun);color:#2a2200}
+</style>
+<nav class="sec"><div class="wrap">
+  <a href="#t1">Topic 1</a><a href="#s11">1.1 Multiply</a><a href="#s12">1.2 Divide</a>
+  <a href="#t2">Topic 2</a><a href="#s21">2.1 Decimals ×</a><a href="#s22">2.2 Decimals ÷</a>
+</div></nav>
+
+<style>
+.band{padding:40px 0 10px}
+.tband{background:var(--sun);color:#2a2200;padding:30px 0}
+.tband h2{font-size:clamp(30px,4.6vw,46px);margin:0}
+.tband .id{color:#5a4a10}
+.tband p{margin:.3em 0 0;max-width:720px;font-weight:600}
+.sub h3{font-size:clamp(26px,3.6vw,36px);color:var(--blueink)}
+.theory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:14px 0 22px}
+@media(max-width:820px){.theory{grid-template-columns:minmax(0,1fr)}}
+.theory ul{margin:0;padding-left:1.2em}
+.theory li{margin-bottom:12px}
+.key{background:var(--blue);color:#fff;border-radius:16px;padding:14px 18px;margin-top:6px;font-weight:700}
+.key .id{color:#dbe4ff}
+.fig{background:var(--card);border-radius:18px;padding:14px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption,.cap{font-size:15px;font-weight:700;margin-top:8px}
+.try{margin:6px 0 26px}
+.try h4,.ex h4,.ps h4{font-size:24px}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:28px}
+@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}}
+.exc{border:2px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.exc .tag{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.exc ol{padding-left:1.2em;margin:.4em 0}
+.ans{display:inline-block;background:var(--soft);border-left:5px solid var(--sun);padding:6px 12px;border-radius:8px;font-weight:800;margin-top:6px}
+.g{border-collapse:collapse;margin:10px 0;font-weight:800;width:100%;max-width:460px}
+.g th{font-size:13px;padding:4px;background:light-dark(#dfe6ff,#24326a);color:var(--blueink)}
+.g th.f{background:var(--pink);color:light-dark(#b52a2a,#ffb3b3)}
+.g td{border:1px solid var(--line);text-align:center;padding:6px 2px;font:800 20px "Baloo 2",sans-serif}
+.g td.l{font:700 13px Nunito,sans-serif;text-align:left;padding:4px 6px;color:var(--mut);white-space:nowrap}
+.g td.z{color:var(--coral)}
+.g th.pt,.g td.pt{width:10px;padding:0;border:0;background:none;color:var(--coral)}
+</style>
+<section id="t1" class="tband"><div class="wrap">
+  <h2>Topic 1 · Multiply and divide by 10, 100 and 1000<span class="id">Topik 1 · Perkalian dan pembagian dengan 10, 100 dan 1000</span></h2>
+  <p>Whole numbers only. Look at how each digit changes its place value.<span class="id">Hanya bilangan cacah. Perhatikan bagaimana setiap angka berpindah nilai tempatnya.</span></p>
+</div></section>
+
+<section id="s11" class="band sub"><div class="wrap">
+  <h3>1.1 Multiplying by 10, 100 and 1000<span class="id">1.1 Mengalikan dengan 10, 100 dan 1000</span></h3>
+  <div class="theory">
+    <div>
+      <ul>
+        <li>When we multiply by <b>10</b>, every digit moves <b>1 place to the left</b>. The number becomes 10 times bigger.<span class="id">Saat dikali 10, setiap angka bergeser 1 tempat ke kiri. Bilangannya menjadi 10 kali lebih besar.</span></li>
+        <li>Multiply by <b>100</b> → digits move <b>2 places</b> left. Multiply by <b>1000</b> → digits move <b>3 places</b> left.<span class="id">Dikali 100 → angka bergeser 2 tempat ke kiri. Dikali 1000 → angka bergeser 3 tempat ke kiri.</span></li>
+        <li>Empty places are filled with <b>0</b>. This zero is a <b>placeholder</b>: it keeps the other digits in the right place.<span class="id">Tempat yang kosong diisi 0. Nol ini adalah penjaga tempat: ia menjaga angka lain tetap di tempat yang benar.</span></li>
+        <li>Tip: count the zeros. 10 has one zero → 1 place. 100 has two zeros → 2 places. 1000 has three zeros → 3 places.<span class="id">Tips: hitung nolnya. 10 punya satu nol → 1 tempat. 100 punya dua nol → 2 tempat. 1000 punya tiga nol → 3 tempat.</span></li>
+      </ul>
+      <div class="key">36 × 10 = 360 &nbsp;·&nbsp; 36 × 100 = 3600 &nbsp;·&nbsp; 36 × 1000 = 36 000<span class="id">Setiap langkah ×10 membuat bilangan 10 kali lebih besar.</span></div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Base ten blocks: 1 cube, a rod of 10, a flat of 100 and a big cube of 1000, joined by times 10 arrows">
+        <defs><pattern id="c14" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ffcc33" stroke="#b8860b" stroke-width="1"/></pattern></defs>
+        <rect x="30" y="166" width="14" height="14" fill="url(#c14)"/>
+        <rect x="128" y="40" width="14" height="140" fill="url(#c14)"/>
+        <rect x="236" y="40" width="140" height="140" fill="url(#c14)"/>
+        <polygon points="470,70 495,45 615,45 590,70" fill="#e0a800"/>
+        <polygon points="590,70 615,45 615,155 590,180" fill="#c48f00"/>
+        <rect x="470" y="70" width="120" height="110" fill="url(#c14)"/>
+        <g fill="none" stroke="#2457ff" stroke-width="3" stroke-linecap="round"><path d="M55 150 Q85 110 118 120"/><path d="M152 100 Q190 70 228 90"/><path d="M386 100 Q425 70 462 90"/></g>
+        <g fill="#2457ff" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20"><text x="62" y="112">×10</text><text x="168" y="72">×10</text><text x="404" y="72">×10</text></g>
+        <g fill="currentColor" font-family="Baloo 2,sans-serif" font-weight="800" font-size="24" text-anchor="middle"><text x="37" y="214">1</text><text x="135" y="214">10</text><text x="306" y="214">100</text><text x="540" y="214">1000</text></g>
+      </svg>
+      <figcaption>Each block is 10 times bigger than the one before.<span class="id">Setiap balok 10 kali lebih besar dari balok sebelumnya.</span></figcaption>
+    </figure>
+  </div>
+  <div class="try"><h4>Try it! · Slide the digits<span class="id">Ayo coba! · Geser angka-angkanya</span></h4><div class="pv" data-start="47" data-ops="1,2,3" data-id="a"></div></div>
+  <h4>Worked examples<span class="id">Contoh soal dan penyelesaian</span></h4>
+  <div class="ex">
+    <div class="exc"><span class="tag">Example 1</span>
+      <p><b>Work out 36 × 100.</b><span class="id">Hitunglah 36 × 100.</span></p>
+      <ol><li>100 has two zeros, so every digit moves 2 places to the left.<span class="id">100 punya dua nol, jadi setiap angka bergeser 2 tempat ke kiri.</span></li>
+      <li>3 tens → 3 thousands, 6 ones → 6 hundreds. Put 0 in the tens and ones places.<span class="id">3 puluhan → 3 ribuan, 6 satuan → 6 ratusan. Tulis 0 di tempat puluhan dan satuan.</span></li></ol>
+      <div class="gr" data-n="36,3600"></div>
+      <div class="ans">36 × 100 = 3600</div>
+    </div>
+    <div class="exc"><span class="tag">Example 2</span>
+      <p><b>One crate holds 120 bottles. How many bottles are in 100 crates?</b><span class="id">Satu peti berisi 120 botol. Berapa banyak botol dalam 100 peti?</span></p>
+      <ol><li>Same number in each crate → multiply: 120 × 100.<span class="id">Isi tiap peti sama → kalikan: 120 × 100.</span></li>
+      <li>Move each digit 2 places left: 1 hundred → 1 ten thousand, 2 tens → 2 thousands.<span class="id">Geser setiap angka 2 tempat ke kiri: 1 ratusan → 1 puluh ribuan, 2 puluhan → 2 ribuan.</span></li></ol>
+      <div class="gr" data-n="120,12000"></div>
+      <div class="ans">12 000 bottles<span class="id">12 000 botol</span></div>
+    </div>
+  </div>
+  <div class="ps" data-set="A11" data-head="Practice A · Topic 1|Latihan A · Topik 1" data-start="1" data-total="25"></div>
+  <div class="ps" data-set="B11" data-head="Cambridge challenge|Tantangan Cambridge" data-start="1" data-total="50"></div>
+</div></section>
+
+<section id="s12" class="band sub"><div class="wrap">
+  <h3>1.2 Dividing by 10, 100 and 1000<span class="id">1.2 Membagi dengan 10, 100 dan 1000</span></h3>
+  <div class="theory">
+    <div>
+      <ul>
+        <li>When we divide by <b>10</b>, every digit moves <b>1 place to the right</b>. The number becomes 10 times smaller.<span class="id">Saat dibagi 10, setiap angka bergeser 1 tempat ke kanan. Bilangannya menjadi 10 kali lebih kecil.</span></li>
+        <li>Divide by <b>100</b> → <b>2 places</b> right. Divide by <b>1000</b> → <b>3 places</b> right.<span class="id">Dibagi 100 → 2 tempat ke kanan. Dibagi 1000 → 3 tempat ke kanan.</span></li>
+        <li>Dividing is the <b>inverse</b> (opposite) of multiplying: 4500 ÷ 100 = 45 because 45 × 100 = 4500.<span class="id">Pembagian adalah kebalikan dari perkalian: 4500 ÷ 100 = 45 karena 45 × 100 = 4500.</span></li>
+        <li>Units of measure: 1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g, 1 l = 1000 ml. Big unit → small unit: <b>multiply</b>. Small unit → big unit: <b>divide</b>.<span class="id">Satuan ukur: satuan besar → kecil: kalikan. Satuan kecil → besar: bagi.</span></li>
+      </ul>
+      <div class="key">7000 ÷ 10 = 700 &nbsp;·&nbsp; 7000 ÷ 100 = 70 &nbsp;·&nbsp; 7000 ÷ 1000 = 7<span class="id">Setiap langkah ÷10 membuat bilangan 10 kali lebih kecil.</span></div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <svg viewBox="0 0 640 240" role="img" aria-label="Staircase going down: 7000, 700, 70, 7, each step divided by 10">
+        <g fill="#2457ff"><rect x="20" y="70" width="140" height="160" rx="8"/><rect x="170" y="120" width="140" height="110" rx="8" opacity=".85"/><rect x="320" y="165" width="140" height="65" rx="8" opacity=".7"/><rect x="470" y="200" width="140" height="30" rx="8" opacity=".55"/></g>
+        <g font-family="Baloo 2,sans-serif" font-weight="800" text-anchor="middle" fill="currentColor"><text x="90" y="58" font-size="34">7000</text><text x="240" y="108" font-size="32">700</text><text x="390" y="153" font-size="30">70</text><text x="540" y="188" font-size="30">7</text></g>
+        <g fill="none" stroke="#ff5d5d" stroke-width="3" stroke-linecap="round"><path d="M140 22 Q190 10 215 70"/><path d="M285 72 Q340 60 368 118"/><path d="M425 118 Q490 110 520 160"/></g>
+        <g fill="#ff5d5d" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20"><text x="190" y="26">÷10</text><text x="336" y="72">÷10</text><text x="484" y="118">÷10</text></g>
+      </svg>
+      <figcaption>Every step down is ÷ 10. Three steps down is ÷ 1000.<span class="id">Setiap turun satu anak tangga = ÷ 10. Turun tiga anak tangga = ÷ 1000.</span></figcaption>
+    </figure>
+  </div>
+  <div class="try"><h4>Try it! · Slide the digits<span class="id">Ayo coba! · Geser angka-angkanya</span></h4><div class="pv" data-start="45000" data-ops="-1,-2,-3,1,2,3" data-id="b"></div></div>
+  <h4>Worked examples<span class="id">Contoh soal dan penyelesaian</span></h4>
+  <div class="ex">
+    <div class="exc"><span class="tag">Example 1</span>
+      <p><b>Work out 6400 ÷ 100.</b><span class="id">Hitunglah 6400 ÷ 100.</span></p>
+      <ol><li>÷ 100 → every digit moves 2 places to the right.<span class="id">÷ 100 → setiap angka bergeser 2 tempat ke kanan.</span></li>
+      <li>6 thousands → 6 tens, 4 hundreds → 4 ones. The two zeros are no longer needed.<span class="id">6 ribuan → 6 puluhan, 4 ratusan → 4 satuan. Dua nol tidak diperlukan lagi.</span></li></ol>
+      <div class="gr" data-n="6400,64"></div>
+      <div class="ans">6400 ÷ 100 = 64</div>
+    </div>
+    <div class="exc"><span class="tag">Example 2</span>
+      <p><b>A bag of flour has a mass of 9000 g. What is its mass in kilograms?</b><span class="id">Sekantong tepung bermassa 9000 g. Berapa massanya dalam kilogram?</span></p>
+      <ol><li>1 kg = 1000 g. Grams → kilograms is small unit → big unit, so divide by 1000.<span class="id">1 kg = 1000 g. Gram → kilogram adalah satuan kecil → besar, jadi bagi dengan 1000.</span></li>
+      <li>9000 ÷ 1000: the 9 moves 3 places right, from thousands to ones.<span class="id">9000 ÷ 1000: angka 9 bergeser 3 tempat ke kanan, dari ribuan ke satuan.</span></li></ol>
+      <div class="gr" data-n="9000,9"></div>
+      <div class="ans">9 kg</div>
+    </div>
+  </div>
+  <div class="ps" data-set="A12" data-head="Practice A · Topic 1|Latihan A · Topik 1" data-start="14" data-total="25"></div>
+  <div class="ps" data-set="B12" data-head="Cambridge challenge|Tantangan Cambridge" data-start="13" data-total="50"></div>
+</div></section>
+
+<section id="t2" class="tband"><div class="wrap">
+  <h2>Topic 2 · Multiply and divide decimals by 10 and 100<span class="id">Topik 2 · Perkalian dan pembagian desimal dengan 10 dan 100</span></h2>
+  <p>The same rule works for decimals. The digits move; the decimal point never moves.<span class="id">Aturan yang sama berlaku untuk desimal. Angkanya bergeser; tanda desimal tidak pernah bergeser.</span></p>
+</div></section>
+
+<section id="s21" class="band sub"><div class="wrap">
+  <h3>2.1 Multiplying decimals by 10 and 100<span class="id">2.1 Mengalikan desimal dengan 10 dan 100</span></h3>
+  <div class="theory">
+    <div>
+      <ul>
+        <li>× 10 → digits move <b>1 place left</b>. × 100 → digits move <b>2 places left</b>. The decimal point stays still.<span class="id">× 10 → angka bergeser 1 tempat ke kiri. × 100 → 2 tempat ke kiri. Tanda desimal tetap diam.</span></li>
+        <li>2.35 × 10 = 23.5 &nbsp;and&nbsp; 2.35 × 100 = 235.<span class="id">2,35 × 10 = 23,5 dan 2,35 × 100 = 235.</span></li>
+        <li>Careful! Do not just "add a zero". 2.5 × 10 is <b>not</b> 2.50, because 2.50 has the same value as 2.5. The answer is 25.<span class="id">Hati-hati! Jangan hanya "menambah nol". 2,5 × 10 bukan 2,50, karena 2,50 nilainya sama dengan 2,5. Jawabannya 25.</span></li>
+        <li>Use 0 as a placeholder when a place is empty: 0.7 × 100 = 70.<span class="id">Gunakan 0 sebagai penjaga tempat jika ada tempat yang kosong: 0,7 × 100 = 70.</span></li>
+        <li>Metres to centimetres: × 100. Centimetres to millimetres: × 10.<span class="id">Meter ke sentimeter: × 100. Sentimeter ke milimeter: × 10.</span></li>
+      </ul>
+      <div class="key">0.4 m × 100 = 40 cm<span class="id">Dalam buku Cambridge, tanda desimal ditulis dengan titik (.)</span></div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <svg id="ruler" viewBox="0 0 640 170" role="img" aria-label="A metre stick of 100 centimetres with 0.4 metres shaded, showing 40 centimetres"></svg>
+      <figcaption>A metre stick has 100 cm. 0.4 of it is 40 cm.<span class="id">Satu meter berisi 100 cm. 0,4 bagiannya adalah 40 cm.</span></figcaption>
+    </figure>
+  </div>
+  <div class="try"><h4>Try it! · Slide the digits<span class="id">Ayo coba! · Geser angka-angkanya</span></h4><div class="pv" data-start="2.35" data-ops="1,2" data-id="c"></div></div>
+  <h4>Worked examples<span class="id">Contoh soal dan penyelesaian</span></h4>
+  <div class="ex">
+    <div class="exc"><span class="tag">Example 1</span>
+      <p><b>Work out 4.3 × 10.</b><span class="id">Hitunglah 4,3 × 10.</span></p>
+      <ol><li>× 10 → every digit moves 1 place left.<span class="id">× 10 → setiap angka bergeser 1 tempat ke kiri.</span></li>
+      <li>4 ones → 4 tens, 3 tenths → 3 ones. Nothing is left after the decimal point.<span class="id">4 satuan → 4 puluhan, 3 persepuluhan → 3 satuan. Tidak ada angka lagi di belakang koma.</span></li></ol>
+      <div class="gr" data-n="4.3,43"></div>
+      <div class="ans">4.3 × 10 = 43</div>
+    </div>
+    <div class="exc"><span class="tag">Example 2</span>
+      <p><b>A pencil is 0.15 m long. How long is it in centimetres?</b><span class="id">Panjang sebuah pensil 0,15 m. Berapa panjangnya dalam sentimeter?</span></p>
+      <ol><li>1 m = 100 cm, so multiply by 100.<span class="id">1 m = 100 cm, jadi kalikan dengan 100.</span></li>
+      <li>1 tenth → 1 ten, 5 hundredths → 5 ones. The 0 at the front is not needed.<span class="id">1 persepuluhan → 1 puluhan, 5 perseratusan → 5 satuan. Angka 0 di depan tidak diperlukan.</span></li></ol>
+      <div class="gr" data-n="0.15,15"></div>
+      <div class="ans">15 cm</div>
+    </div>
+  </div>
+  <div class="ps" data-set="A21" data-head="Practice A · Topic 2|Latihan A · Topik 2" data-start="1" data-total="25"></div>
+  <div class="ps" data-set="B21" data-head="Cambridge challenge|Tantangan Cambridge" data-start="26" data-total="50"></div>
+</div></section>
+
+<section id="s22" class="band sub"><div class="wrap">
+  <h3>2.2 Dividing by 10 and 100 (decimal answers)<span class="id">2.2 Membagi dengan 10 dan 100 (hasil desimal)</span></h3>
+  <div class="theory">
+    <div>
+      <ul>
+        <li>÷ 10 → digits move <b>1 place right</b>. ÷ 100 → digits move <b>2 places right</b>. Digits can move past the decimal point.<span class="id">÷ 10 → angka bergeser 1 tempat ke kanan. ÷ 100 → 2 tempat ke kanan. Angka boleh melewati tanda desimal.</span></li>
+        <li>47 ÷ 10 = 4.7 &nbsp;and&nbsp; 47 ÷ 100 = 0.47.<span class="id">47 ÷ 10 = 4,7 dan 47 ÷ 100 = 0,47.</span></li>
+        <li>If the ones place is empty, write 0 there: 0.47. If the tenths place is empty, write 0 there too: 6 ÷ 100 = 0.06.<span class="id">Jika tempat satuan kosong, tulis 0: 0,47. Jika tempat persepuluhan kosong, tulis 0 juga: 6 ÷ 100 = 0,06.</span></li>
+        <li>Centimetres to metres: ÷ 100. Millimetres to centimetres: ÷ 10. Sharing money between 10 or 100 people: ÷ 10 or ÷ 100.<span class="id">Sentimeter ke meter: ÷ 100. Milimeter ke sentimeter: ÷ 10. Membagi uang untuk 10 atau 100 orang: ÷ 10 atau ÷ 100.</span></li>
+      </ul>
+      <div class="key">1 ÷ 10 = 0.1 &nbsp;·&nbsp; 1 ÷ 100 = 0.01<span class="id">Satu dibagi 10 adalah satu persepuluh; dibagi 100 adalah satu perseratus.</span></div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <svg id="hsq" viewBox="0 0 640 260" role="img" aria-label="A hundred square as one whole: one column shaded is 0.1, one small square shaded is 0.01"></svg>
+      <figcaption>The whole square is 1. One column is 1 ÷ 10 = 0.1. One small square is 1 ÷ 100 = 0.01.<span class="id">Seluruh persegi bernilai 1. Satu kolom = 1 ÷ 10 = 0,1. Satu kotak kecil = 1 ÷ 100 = 0,01.</span></figcaption>
+    </figure>
+  </div>
+  <div class="try"><h4>Try it! · Slide the digits<span class="id">Ayo coba! · Geser angka-angkanya</span></h4><div class="pv" data-start="47" data-ops="-1,-2,1,2" data-id="d"></div></div>
+  <h4>Worked examples<span class="id">Contoh soal dan penyelesaian</span></h4>
+  <div class="ex">
+    <div class="exc"><span class="tag">Example 1</span>
+      <p><b>Work out 8.5 ÷ 10.</b><span class="id">Hitunglah 8,5 ÷ 10.</span></p>
+      <ol><li>÷ 10 → every digit moves 1 place right.<span class="id">÷ 10 → setiap angka bergeser 1 tempat ke kanan.</span></li>
+      <li>8 ones → 8 tenths, 5 tenths → 5 hundredths. The ones place is empty, so write 0.<span class="id">8 satuan → 8 persepuluhan, 5 persepuluhan → 5 perseratusan. Tempat satuan kosong, jadi tulis 0.</span></li></ol>
+      <div class="gr" data-n="8.5,0.85"></div>
+      <div class="ans">8.5 ÷ 10 = 0.85</div>
+    </div>
+    <div class="exc"><span class="tag">Example 2</span>
+      <p><b>A ribbon is 325 cm long. How long is it in metres?</b><span class="id">Sebuah pita panjangnya 325 cm. Berapa panjangnya dalam meter?</span></p>
+      <ol><li>100 cm = 1 m. Centimetres → metres: divide by 100.<span class="id">100 cm = 1 m. Sentimeter → meter: bagi dengan 100.</span></li>
+      <li>3 hundreds → 3 ones, 2 tens → 2 tenths, 5 ones → 5 hundredths.<span class="id">3 ratusan → 3 satuan, 2 puluhan → 2 persepuluhan, 5 satuan → 5 perseratusan.</span></li></ol>
+      <div class="gr" data-n="325,3.25"></div>
+      <div class="ans">3.25 m</div>
+    </div>
+  </div>
+  <div class="ps" data-set="A22" data-head="Practice A · Topic 2|Latihan A · Topik 2" data-start="13" data-total="25"></div>
+  <div class="ps" data-set="B22" data-head="Cambridge challenge|Tantangan Cambridge" data-start="38" data-total="50"></div>
+</div></section>
+
+<style>
+.ps{margin:10px 0 34px}
+.ps>h4{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;border-bottom:3px solid var(--sun);padding-bottom:6px}
+.ps>h4 small{font:700 14px Nunito,sans-serif;color:var(--mut)}
+.ps.b>h4{border-color:var(--coral)}
+.ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+@media(max-width:760px){.ql{grid-template-columns:minmax(0,1fr)}}
+.q{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.qn{background:var(--blue);color:#fff;font:800 16px "Baloo 2",sans-serif;border-radius:10px;min-width:38px;height:32px;display:grid;place-items:center;padding:0 6px}
+.ps.b .qn{background:var(--coral)}
+.qt{font-size:13px;font-weight:800;color:var(--mut)}
+.q p{margin:0 0 8px;font-weight:700}
+.q details{margin-top:auto}
+.q summary{cursor:pointer;font-weight:800;color:var(--blueink);min-height:44px;display:flex;align-items:center;list-style:none}
+.q summary::before{content:"▸";margin-right:8px;transition:transform .2s}
+.q details[open] summary::before{transform:rotate(90deg)}
+.q ol{margin:4px 0 6px;padding-left:1.2em}
+.q li{margin-bottom:6px}
+.box{display:inline-block;min-width:34px;height:28px;border:2px dashed var(--coral);border-radius:6px;vertical-align:middle;text-align:center;line-height:24px;color:var(--coral)}
+.fm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;font-weight:800}
+.fm span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px}
+.fm span.op{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.opts span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:3px 10px;font-weight:700}
+</style>
+
+<style>
+footer{background:var(--blue);color:#fff;padding:26px 0;margin-top:20px}
+footer .id{color:#dbe4ff}
+</style>
+<footer><div class="wrap">
+  <b>Well done! You have finished the lesson.</b><span class="id">Hebat! Kamu sudah menyelesaikan pelajaran ini.</span>
+  <div style="margin-top:6px;font-size:15px">Math Tutoring by Deni</div>
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(8,14,40,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.mbox{background:var(--bg);color:var(--ink);border-radius:24px;max-width:560px;width:100%;padding:24px;max-height:92vh;overflow:auto;animation:pop .35s both}
+.mbox h2{font-size:clamp(28px,4vw,38px);color:var(--blueink)}
+.rl{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:12px}
+.rl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px;font-weight:800}
+.rl svg{width:56px;height:56px}
+.mbtn{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--sun);color:#2a2200;font:800 18px Nunito,sans-serif}
+</style>
+<div class="modal on" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="mbox">
+    <h2 id="rt">Class rules<span class="id">Aturan kelas</span></h2>
+    <ol class="rl">
+      <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="8" width="30" height="22" rx="8" fill="#2457ff"/><path d="M12 30 l-2 8 l8 -8z" fill="#2457ff"/><rect x="22" y="22" width="30" height="22" rx="8" fill="#ff5d5d"/><path d="M44 44 l2 8 l-8 -8z" fill="#ff5d5d"/></svg>
+        <div>1. Speak one at a time.<span class="id">Berbicara secara bergantian.</span></div></li>
+      <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="28" height="44" rx="3" fill="#2457ff"/><circle cx="32" cy="29" r="2.6" fill="#ffcc33"/><path d="M40 28 h12 m-5 -5 l5 5 l-5 5" stroke="#ff5d5d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>2. Ask permission if you want to leave the class.<span class="id">Meminta izin jika ingin meninggalkan kelas.</span></div></li>
+      <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="16" width="32" height="24" rx="5" fill="#2457ff"/><path d="M36 24 l12 -7 v22 l-12 -7z" fill="#2457ff"/><circle cx="20" cy="28" r="6" fill="#ffcc33"/><rect x="40" y="40" width="8" height="13" rx="4" fill="#ff5d5d"/></svg>
+        <div>3. Turn on your camera and microphone when needed.<span class="id">Menyalakan kamera dan mikrofon jika diperlukan.</span></div></li>
+    </ol>
+    <button class="mbtn" id="agree" type="button">I understand! <span style="font-weight:600;font-style:italic">· Saya mengerti!</span></button>
+  </div>
+</div>
+
+<script>
+{
+const T=(e,i)=>(e+(i?`<span class="id">${i}</span>`:'')).replace(/(\d) (\d{3})/g,'$1&nbsp;$2');
+const B='<span class="box">?</span>';
+const fm=(...a)=>`<div class="fm">${a.map(x=>x[0]==='×'||x[0]==='÷'?`<span class="op">${x}</span>`:`<span>${x}</span>`).join('→')}</div>`;
+const op=(...a)=>`<div class="opts">${a.map((x,i)=>`<span>${'ABCD'[i]}. ${x}</span>`).join('')}</div>`;
+
+/* ---------- PRACTICE A: TOPIC 1 (25) ---------- */
+const A11=[
+{g:'Calculate',q:T(`Work out 245 × 10.`,`Hitunglah 245 × 10.`),s:[T(`× 10 → every digit moves 1 place to the left.`,`× 10 → setiap angka bergeser 1 tempat ke kiri.`),T(`2 hundreds → 2 thousands, 4 tens → 4 hundreds, 5 ones → 5 tens. Write 0 in the ones place.`,`2 ratusan → 2 ribuan, 4 puluhan → 4 ratusan, 5 satuan → 5 puluhan. Tulis 0 di tempat satuan.`)],gr:'245,2450',a:`2450`},
+{g:'Calculate',q:T(`Work out 407 × 100.`,`Hitunglah 407 × 100.`),s:[T(`× 100 → every digit moves 2 places left.`,`× 100 → setiap angka bergeser 2 tempat ke kiri.`),T(`The 0 in the middle moves too! It keeps its job as a placeholder.`,`Angka 0 di tengah juga ikut bergeser! Ia tetap menjadi penjaga tempat.`)],gr:'407,40700',a:`40 700`},
+{g:'Missing number',q:T(`Find the missing number: ${B} × 100 = 6800`,`Tentukan bilangan yang hilang: ${B} × 100 = 6800`),s:[T(`Use the inverse: ${B} = 6800 ÷ 100.`,`Gunakan operasi kebalikan: ${B} = 6800 ÷ 100.`),T(`÷ 100 → digits move 2 places right → 68.`,`÷ 100 → angka bergeser 2 tempat ke kanan → 68.`),T(`Check: 68 × 100 = 6800 ✓`,`Cek: 68 × 100 = 6800 ✓`)],a:`68`},
+{g:'Missing number',q:T(`Find the missing number: 72 × ${B} = 72 000`,`Tentukan bilangan yang hilang: 72 × ${B} = 72 000`),s:[T(`The 7 moved from tens to ten thousands: that is 3 places left.`,`Angka 7 berpindah dari puluhan ke puluh ribuan: itu 3 tempat ke kiri.`),T(`3 places left means × 1000.`,`3 tempat ke kiri artinya × 1000.`)],a:`1000`},
+{g:'Function machine',q:T(`Look at the function machine.${fm('26','× 100','a')}${fm('b','× 100','9100')}Find a and b.`,`Perhatikan mesin fungsi. Tentukan a dan b.`),s:[T(`a = 26 × 100 = 2600.`,`a = 26 × 100 = 2600.`),T(`For b, work backwards: 9100 ÷ 100 = 91.`,`Untuk b, kerjakan mundur: 9100 ÷ 100 = 91.`)],a:`a = 2600, b = 91`},
+{g:'Reasoning',q:T(`37 goes into a machine that does × 10, then × 10 again.${fm('37','× 10','× 10','?')}What is the output? Which single step does the same job?`,`37 masuk ke mesin × 10, lalu × 10 lagi. Berapa hasilnya? Satu langkah apa yang hasilnya sama?`),s:[T(`37 × 10 = 370, then 370 × 10 = 3700.`,`37 × 10 = 370, lalu 370 × 10 = 3700.`),T(`10 × 10 = 100, so the single step is × 100.`,`10 × 10 = 100, jadi satu langkahnya adalah × 100.`)],a:T(`3700; × 100`)},
+{g:'Place value',q:T(`In 52, the digit 5 is worth 50. What is the 5 worth in 52 × 100?`,`Pada 52, angka 5 bernilai 50. Berapa nilai angka 5 pada 52 × 100?`),s:[T(`52 × 100 = 5200.`,`52 × 100 = 5200.`),T(`The 5 is now in the thousands place.`,`Angka 5 sekarang di tempat ribuan.`)],a:`5000`},
+{g:'True or false',q:T(`Mia says 30 × 100 = 300. Is she right? Explain.`,`Mia berkata 30 × 100 = 300. Apakah dia benar? Jelaskan.`),s:[T(`× 100 moves the digits 2 places left. The 3 tens become 3 thousands.`,`× 100 menggeser angka 2 tempat ke kiri. 3 puluhan menjadi 3 ribuan.`),T(`Mia only moved the digits 1 place (she did × 10).`,`Mia hanya menggeser 1 tempat (dia mengerjakan × 10).`)],a:T(`False. 30 × 100 = 3000`,`Salah. 30 × 100 = 3000`)},
+{g:'Word problem',q:T(`A concert ticket costs $35. How much do 100 tickets cost?`,`Harga satu tiket konser $35. Berapa harga 100 tiket?`),s:[T(`Same price for each ticket → multiply: 35 × 100.`,`Harga tiap tiket sama → kalikan: 35 × 100.`),T(`Digits move 2 places left → 3500.`,`Angka bergeser 2 tempat ke kiri → 3500.`)],a:`$3500`},
+{g:'Measurement',q:T(`a) A rope is 7 m long. How many centimetres is that?<br>b) A walk is 12 km. How many metres is that?`,`a) Tali panjangnya 7 m. Berapa sentimeter? b) Jarak jalan kaki 12 km. Berapa meter?`),s:[T(`a) 1 m = 100 cm → 7 × 100 = 700 cm.`,`a) 1 m = 100 cm → 7 × 100 = 700 cm.`),T(`b) 1 km = 1000 m → 12 × 1000 = 12 000 m.`,`b) 1 km = 1000 m → 12 × 1000 = 12 000 m.`)],a:`a) 700 cm &nbsp; b) 12&nbsp;000 m`},
+{g:'Pattern',q:T(`Find the missing number in the pattern: 4, 40, 400, ${B}, 40 000. What is the rule?`,`Tentukan bilangan yang hilang pada pola. Apa aturannya?`),s:[T(`Each number is 10 times the one before.`,`Setiap bilangan adalah 10 kali bilangan sebelumnya.`),T(`400 × 10 = 4000, and 4000 × 10 = 40 000 ✓`,`400 × 10 = 4000, dan 4000 × 10 = 40 000 ✓`)],a:T(`4000; rule: × 10`,`4000; aturan: × 10`)},
+{g:'Word problem',q:T(`A box holds 10 packs. Each pack has 100 pencils. How many pencils are in 25 boxes?`,`Satu kotak berisi 10 pak. Setiap pak berisi 100 pensil. Berapa pensil dalam 25 kotak?`),s:[T(`Pencils in 1 box: 10 × 100 = 1000.`,`Pensil dalam 1 kotak: 10 × 100 = 1000.`),T(`Pencils in 25 boxes: 25 × 1000 = 25 000.`,`Pensil dalam 25 kotak: 25 × 1000 = 25 000.`)],a:T(`25 000 pencils`,`25 000 pensil`)},
+{g:'Digit cards',q:T(`Use the digit cards 3, 0 and 7 to make the largest 3-digit number. Multiply it by 100.`,`Gunakan kartu angka 3, 0 dan 7 untuk membuat bilangan 3 angka terbesar. Kalikan dengan 100.`),s:[T(`Largest number: put the biggest digit first → 730.`,`Bilangan terbesar: angka terbesar di depan → 730.`),T(`730 × 100: digits move 2 places left → 73 000.`,`730 × 100: angka bergeser 2 tempat ke kiri → 73 000.`)],a:`730 × 100 = 73&nbsp;000`}
+];
+const A12=[
+{g:'Calculate',q:T(`Work out 5300 ÷ 100.`,`Hitunglah 5300 ÷ 100.`),s:[T(`÷ 100 → every digit moves 2 places right.`,`÷ 100 → setiap angka bergeser 2 tempat ke kanan.`),T(`5 thousands → 5 tens, 3 hundreds → 3 ones.`,`5 ribuan → 5 puluhan, 3 ratusan → 3 satuan.`)],gr:'5300,53',a:`53`},
+{g:'Missing number',q:T(`Find the missing number: ${B} ÷ 10 = 309`,`Tentukan bilangan yang hilang: ${B} ÷ 10 = 309`),s:[T(`Inverse of ÷ 10 is × 10: 309 × 10.`,`Kebalikan dari ÷ 10 adalah × 10: 309 × 10.`),T(`Digits move 1 place left → 3090.`,`Angka bergeser 1 tempat ke kiri → 3090.`)],a:`3090`},
+{g:'Missing number',q:T(`Find the missing number: 45 000 ÷ ${B} = 45`,`Tentukan bilangan yang hilang: 45 000 ÷ ${B} = 45`),s:[T(`The 4 moved from ten thousands to tens: 3 places right.`,`Angka 4 berpindah dari puluh ribuan ke puluhan: 3 tempat ke kanan.`),T(`3 places right means ÷ 1000.`,`3 tempat ke kanan artinya ÷ 1000.`)],a:`1000`},
+{g:'Spot the mistake',q:T(`Leo wrote 8040 ÷ 10 = 84. What mistake did he make? Write the correct answer.`,`Leo menulis 8040 ÷ 10 = 84. Apa kesalahannya? Tulis jawaban yang benar.`),s:[T(`÷ 10 moves each digit 1 place right: 8 thousands → 8 hundreds, 0 hundreds → 0 tens, 4 tens → 4 ones.`,`÷ 10 menggeser setiap angka 1 tempat ke kanan: 8 ribuan → 8 ratusan, 0 ratusan → 0 puluhan, 4 puluhan → 4 satuan.`),T(`Leo removed the 0 in the middle, but that 0 is a placeholder. Only the 0 at the end goes.`,`Leo menghapus 0 di tengah, padahal 0 itu penjaga tempat. Hanya 0 di akhir yang hilang.`)],gr:'8040,804',a:`8040 ÷ 10 = 804`},
+{g:'Measurement',q:T(`A bag of rice has a mass of 5000 g. What is its mass in kilograms?`,`Sekarung beras bermassa 5000 g. Berapa massanya dalam kilogram?`),s:[T(`1 kg = 1000 g. Grams → kilograms: ÷ 1000.`,`1 kg = 1000 g. Gram → kilogram: ÷ 1000.`),T(`5000 ÷ 1000 = 5.`,`5000 ÷ 1000 = 5.`)],a:`5 kg`},
+{g:'Word problem',q:T(`2400 stickers are shared equally into 100 packs. How many stickers are in each pack?`,`2400 stiker dibagi rata ke dalam 100 pak. Berapa stiker di setiap pak?`),s:[T(`Share equally → divide: 2400 ÷ 100.`,`Dibagi rata → bagi: 2400 ÷ 100.`),T(`Digits move 2 places right → 24.`,`Angka bergeser 2 tempat ke kanan → 24.`)],a:T(`24 stickers`,`24 stiker`)},
+{g:'Compare',q:T(`Which is bigger: 47 × 100 or 4700 ÷ 10?`,`Mana yang lebih besar: 47 × 100 atau 4700 ÷ 10?`),s:[T(`47 × 100 = 4700.`,`47 × 100 = 4700.`),T(`4700 ÷ 10 = 470.`,`4700 ÷ 10 = 470.`),T(`4700 > 470.`,`4700 > 470.`)],a:T(`47 × 100 is bigger`,`47 × 100 lebih besar`)},
+{g:'Compare',q:T(`Write &lt;, &gt; or = in the box: 360 × 10 ${B} 36 000 ÷ 10`,`Tulis &lt;, &gt; atau = di dalam kotak.`),s:[T(`360 × 10 = 3600.`,`360 × 10 = 3600.`),T(`36 000 ÷ 10 = 3600.`,`36 000 ÷ 10 = 3600.`)],a:`360 × 10 = 36&nbsp;000 ÷ 10`},
+{g:'Reasoning',q:T(`6000 is how many times as big as 6?`,`6000 berapa kali lebih besar dari 6?`),s:[T(`The 6 moved from ones to thousands: 3 places left.`,`Angka 6 berpindah dari satuan ke ribuan: 3 tempat ke kiri.`),T(`3 places left = × 1000. So 6 × 1000 = 6000.`,`3 tempat ke kiri = × 1000. Jadi 6 × 1000 = 6000.`)],a:T(`1000 times`,`1000 kali`)},
+{g:'Function machine',q:T(`Start with 9. Follow the steps.${fm('9','× 1000','÷ 10','÷ 10','?')}`,`Mulai dari 9. Ikuti langkah-langkahnya.`),s:[T(`9 × 1000 = 9000.`,`9 × 1000 = 9000.`),T(`9000 ÷ 10 = 900, then 900 ÷ 10 = 90.`,`9000 ÷ 10 = 900, lalu 900 ÷ 10 = 90.`),T(`Shortcut: × 1000 then ÷ 100 is the same as × 10.`,`Jalan pintas: × 1000 lalu ÷ 100 sama dengan × 10.`)],a:`90`},
+{g:'Multiple choice',q:T(`Which calculation has the answer 2500?${op('25 × 10','250 × 10','2500 ÷ 10','25 000 ÷ 100')}`,`Perhitungan mana yang hasilnya 2500?`),s:[T(`A: 25 × 10 = 250. B: 250 × 10 = 2500 ✓`,`A: 25 × 10 = 250. B: 250 × 10 = 2500 ✓`),T(`C: 2500 ÷ 10 = 250. D: 25 000 ÷ 100 = 250.`,`C: 2500 ÷ 10 = 250. D: 25 000 ÷ 100 = 250.`)],a:`B. 250 × 10`},
+{g:'Think of a number',q:T(`I think of a number. I multiply it by 100 and get 30 500. What is my number?`,`Aku memikirkan sebuah bilangan. Aku kalikan dengan 100 dan hasilnya 30 500. Berapa bilanganku?`),s:[T(`Work backwards with the inverse: 30 500 ÷ 100.`,`Kerjakan mundur dengan operasi kebalikan: 30 500 ÷ 100.`),T(`Digits move 2 places right → 305.`,`Angka bergeser 2 tempat ke kanan → 305.`),T(`Check: 305 × 100 = 30 500 ✓`,`Cek: 305 × 100 = 30 500 ✓`)],a:`305`}
+];
+/* ---------- PRACTICE A: TOPIC 2 (25) ---------- */
+const A21=[
+{g:'Calculate',q:T(`Work out 4.6 × 10.`,`Hitunglah 4,6 × 10.`),s:[T(`× 10 → digits move 1 place left.`,`× 10 → angka bergeser 1 tempat ke kiri.`),T(`4 ones → 4 tens, 6 tenths → 6 ones.`,`4 satuan → 4 puluhan, 6 persepuluhan → 6 satuan.`)],gr:'4.6,46',a:`46`},
+{g:'Calculate',q:T(`Work out 0.73 × 100.`,`Hitunglah 0,73 × 100.`),s:[T(`× 100 → digits move 2 places left.`,`× 100 → angka bergeser 2 tempat ke kiri.`),T(`7 tenths → 7 tens, 3 hundredths → 3 ones.`,`7 persepuluhan → 7 puluhan, 3 perseratusan → 3 satuan.`)],gr:'0.73,73',a:`73`},
+{g:'Calculate',q:T(`Work out 5.2 × 100.`,`Hitunglah 5,2 × 100.`),s:[T(`Digits move 2 places left: 5 ones → 5 hundreds, 2 tenths → 2 tens.`,`Angka bergeser 2 tempat ke kiri: 5 satuan → 5 ratusan, 2 persepuluhan → 2 puluhan.`),T(`The ones place is empty, so write a 0 placeholder.`,`Tempat satuan kosong, jadi tulis 0 sebagai penjaga tempat.`)],gr:'5.2,520',a:`520`},
+{g:'Missing number',q:T(`Find the missing number: ${B} × 10 = 23`,`Tentukan bilangan yang hilang: ${B} × 10 = 23`),s:[T(`Inverse: 23 ÷ 10.`,`Kebalikannya: 23 ÷ 10.`),T(`Digits move 1 place right → 2.3.`,`Angka bergeser 1 tempat ke kanan → 2,3.`)],a:`2.3`},
+{g:'Missing number',q:T(`Find the missing number: 0.9 × ${B} = 90`,`Tentukan bilangan yang hilang: 0,9 × ${B} = 90`),s:[T(`The 9 moved from tenths to tens.`,`Angka 9 berpindah dari persepuluhan ke puluhan.`),T(`tenths → ones → tens is 2 places left, so × 100.`,`persepuluhan → satuan → puluhan adalah 2 tempat ke kiri, jadi × 100.`)],a:`100`},
+{g:'Spot the mistake',q:T(`Aisha says 2.5 × 10 = 2.50. Is she correct? Explain.`,`Aisha berkata 2,5 × 10 = 2,50. Apakah dia benar? Jelaskan.`),s:[T(`2.50 has the same value as 2.5, so nothing changed. That cannot be right.`,`2,50 nilainya sama dengan 2,5, jadi tidak ada yang berubah. Itu tidak mungkin benar.`),T(`× 10 moves the digits 1 place left: 2 ones → 2 tens, 5 tenths → 5 ones.`,`× 10 menggeser angka 1 tempat ke kiri: 2 satuan → 2 puluhan, 5 persepuluhan → 5 satuan.`)],a:T(`Not correct. 2.5 × 10 = 25`,`Tidak benar. 2,5 × 10 = 25`)},
+{g:'True or false',q:T(`True or false? 8.07 × 10 = 80.7`,`Benar atau salah? 8,07 × 10 = 80,7`),s:[T(`8 ones → 8 tens, 0 tenths → 0 ones, 7 hundredths → 7 tenths.`,`8 satuan → 8 puluhan, 0 persepuluhan → 0 satuan, 7 perseratusan → 7 persepuluhan.`),T(`So 8.07 × 10 = 80.7.`,`Jadi 8,07 × 10 = 80,7.`)],a:T(`True`,`Benar`)},
+{g:'Money',q:T(`A pen costs $1.25. How much do 10 pens cost?`,`Harga satu pulpen $1,25. Berapa harga 10 pulpen?`),s:[T(`1.25 × 10: digits move 1 place left → 12.5.`,`1,25 × 10: angka bergeser 1 tempat ke kiri → 12,5.`),T(`Money is written with 2 decimal places: $12.50.`,`Uang ditulis dengan 2 angka desimal: $12,50.`)],a:`$12.50`},
+{g:'Measurement',q:T(`A table is 3.4 m long. How long is it in centimetres?`,`Panjang meja 3,4 m. Berapa panjangnya dalam sentimeter?`),s:[T(`1 m = 100 cm → 3.4 × 100.`,`1 m = 100 cm → 3,4 × 100.`),T(`3 ones → 3 hundreds, 4 tenths → 4 tens, 0 in the ones place.`,`3 satuan → 3 ratusan, 4 persepuluhan → 4 puluhan, 0 di tempat satuan.`)],gr:'3.4,340',a:`340 cm`},
+{g:'Measurement',q:T(`An eraser is 6.5 cm long. How long is it in millimetres?`,`Panjang penghapus 6,5 cm. Berapa panjangnya dalam milimeter?`),s:[T(`1 cm = 10 mm → 6.5 × 10.`,`1 cm = 10 mm → 6,5 × 10.`),T(`Digits move 1 place left → 65.`,`Angka bergeser 1 tempat ke kiri → 65.`)],a:`65 mm`},
+{g:'Place value',q:T(`In 3.58 the digit 5 is worth 0.5 (5 tenths). What is the 5 worth in 3.58 × 100?`,`Pada 3,58 angka 5 bernilai 0,5 (5 persepuluhan). Berapa nilai angka 5 pada 3,58 × 100?`),s:[T(`3.58 × 100 = 358.`,`3,58 × 100 = 358.`),T(`The 5 moved 2 places left: from tenths to tens.`,`Angka 5 bergeser 2 tempat ke kiri: dari persepuluhan ke puluhan.`)],a:T(`50 (5 tens)`,`50 (5 puluhan)`)},
+{g:'Word problem',q:T(`One of Leo's steps is 0.65 m long. He takes 100 steps. How far does he walk in metres?`,`Satu langkah Leo panjangnya 0,65 m. Dia melangkah 100 kali. Berapa meter jarak yang ditempuhnya?`),s:[T(`100 equal steps → 0.65 × 100.`,`100 langkah yang sama → 0,65 × 100.`),T(`6 tenths → 6 tens, 5 hundredths → 5 ones → 65.`,`6 persepuluhan → 6 puluhan, 5 perseratusan → 5 satuan → 65.`)],a:`65 m`}
+];
+const A22=[
+{g:'Calculate',q:T(`Work out 38 ÷ 10.`,`Hitunglah 38 ÷ 10.`),s:[T(`÷ 10 → digits move 1 place right.`,`÷ 10 → angka bergeser 1 tempat ke kanan.`),T(`3 tens → 3 ones, 8 ones → 8 tenths.`,`3 puluhan → 3 satuan, 8 satuan → 8 persepuluhan.`)],gr:'38,3.8',a:`3.8`},
+{g:'Calculate',q:T(`Work out 6 ÷ 100.`,`Hitunglah 6 ÷ 100.`),s:[T(`÷ 100 → the 6 moves 2 places right: from ones to hundredths.`,`÷ 100 → angka 6 bergeser 2 tempat ke kanan: dari satuan ke perseratusan.`),T(`Write 0 in the ones and the tenths places.`,`Tulis 0 di tempat satuan dan persepuluhan.`)],gr:'6,0.06',a:`0.06`},
+{g:'Calculate',q:T(`Work out 47.5 ÷ 10.`,`Hitunglah 47,5 ÷ 10.`),s:[T(`Each digit moves 1 place right.`,`Setiap angka bergeser 1 tempat ke kanan.`),T(`4 tens → 4 ones, 7 ones → 7 tenths, 5 tenths → 5 hundredths.`,`4 puluhan → 4 satuan, 7 satuan → 7 persepuluhan, 5 persepuluhan → 5 perseratusan.`)],gr:'47.5,4.75',a:`4.75`},
+{g:'Missing number',q:T(`Find the missing number: ${B} ÷ 100 = 0.45`,`Tentukan bilangan yang hilang: ${B} ÷ 100 = 0,45`),s:[T(`Inverse: 0.45 × 100.`,`Kebalikannya: 0,45 × 100.`),T(`Digits move 2 places left → 45.`,`Angka bergeser 2 tempat ke kiri → 45.`)],a:`45`},
+{g:'Function machine',q:T(`Complete the outputs.${fm('72','÷ 10','a')}${fm('7.2','÷ 10','b')}`,`Lengkapi hasil keluarannya.`),s:[T(`a: 72 ÷ 10 = 7.2.`,`a: 72 ÷ 10 = 7,2.`),T(`b: 7.2 ÷ 10 = 0.72. Notice: each time the number becomes 10 times smaller.`,`b: 7,2 ÷ 10 = 0,72. Perhatikan: setiap kali bilangan menjadi 10 kali lebih kecil.`)],a:`a = 7.2, b = 0.72`},
+{g:'Money',q:T(`10 friends share $45 equally. How much does each friend get?`,`10 teman membagi $45 sama rata. Berapa yang didapat setiap teman?`),s:[T(`45 ÷ 10 = 4.5.`,`45 ÷ 10 = 4,5.`),T(`Write money with 2 decimal places: $4.50.`,`Tulis uang dengan 2 angka desimal: $4,50.`)],a:`$4.50`},
+{g:'Measurement',q:T(`A plant is 85 cm tall. How tall is it in metres?`,`Tinggi tanaman 85 cm. Berapa tingginya dalam meter?`),s:[T(`Centimetres → metres: ÷ 100.`,`Sentimeter → meter: ÷ 100.`),T(`85 ÷ 100: 8 tens → 8 tenths, 5 ones → 5 hundredths → 0.85.`,`85 ÷ 100: 8 puluhan → 8 persepuluhan, 5 satuan → 5 perseratusan → 0,85.`)],a:`0.85 m`},
+{g:'Compare',q:T(`Write &lt;, &gt; or =: 0.5 × 100 ${B} 500 ÷ 10`,`Tulis &lt;, &gt; atau =.`),s:[T(`0.5 × 100 = 50.`,`0,5 × 100 = 50.`),T(`500 ÷ 10 = 50.`,`500 ÷ 10 = 50.`)],a:`0.5 × 100 = 500 ÷ 10`},
+{g:'Order',q:T(`Work out each one, then order them from smallest to largest:<br>7.1 × 10 &nbsp;&nbsp; 71 ÷ 100 &nbsp;&nbsp; 0.17 × 100`,`Hitung masing-masing, lalu urutkan dari yang terkecil ke terbesar.`),s:[T(`7.1 × 10 = 71; 71 ÷ 100 = 0.71; 0.17 × 100 = 17.`,`7,1 × 10 = 71; 71 ÷ 100 = 0,71; 0,17 × 100 = 17.`),T(`0.71 < 17 < 71.`,`0,71 < 17 < 71.`)],a:`71 ÷ 100, 0.17 × 100, 7.1 × 10`},
+{g:'Function machine',q:T(`Start with 2.4.${fm('2.4','÷ 10','× 100','?')}`,`Mulai dari 2,4.`),s:[T(`2.4 ÷ 10 = 0.24.`,`2,4 ÷ 10 = 0,24.`),T(`0.24 × 100 = 24.`,`0,24 × 100 = 24.`),T(`Shortcut: ÷ 10 then × 100 is the same as × 10.`,`Jalan pintas: ÷ 10 lalu × 100 sama dengan × 10.`)],a:`24`},
+{g:'Think of a number',q:T(`I divided a number by 100 and got 0.3. What was my number?`,`Aku membagi sebuah bilangan dengan 100 dan hasilnya 0,3. Berapa bilanganku?`),s:[T(`Inverse: 0.3 × 100.`,`Kebalikannya: 0,3 × 100.`),T(`3 tenths → 3 tens → 30.`,`3 persepuluhan → 3 puluhan → 30.`)],a:`30`},
+{g:'Multiple choice',q:T(`Which calculation has the answer 4.2?${op('42 ÷ 100','42 ÷ 10','420 ÷ 10','4.2 ÷ 10')}`,`Perhitungan mana yang hasilnya 4,2?`),s:[T(`A = 0.42, B = 4.2 ✓, C = 42, D = 0.42.`,`A = 0,42, B = 4,2 ✓, C = 42, D = 0,42.`)],a:`B. 42 ÷ 10`},
+{g:'Word problem',q:T(`A bag of 100 identical marbles has a mass of 450 g. What is the mass of one marble?`,`Sekantong 100 kelereng yang sama bermassa 450 g. Berapa massa satu kelereng?`),s:[T(`One of 100 equal parts → 450 ÷ 100.`,`Satu dari 100 bagian sama → 450 ÷ 100.`),T(`4 hundreds → 4 ones, 5 tens → 5 tenths → 4.5.`,`4 ratusan → 4 satuan, 5 puluhan → 5 persepuluhan → 4,5.`)],a:`4.5 g`}
+];
+
+/* ---------- PRACTICE B: CAMBRIDGE CHALLENGE (50) ---------- */
+const B11=[
+{g:'Complete',q:T(`Complete:<br>63 × 10 = ${B} &nbsp; 63 × 100 = ${B} &nbsp; 63 × 1000 = ${B}`,`Lengkapi.`),s:[T(`Move the digits 1, 2, then 3 places left.`,`Geser angka 1, 2, lalu 3 tempat ke kiri.`)],a:`630, 6300, 63&nbsp;000`},
+{g:'Reasoning',q:T(`Is 6 × 1000 the same as 6 × 10 × 10 × 10? Explain.`,`Apakah 6 × 1000 sama dengan 6 × 10 × 10 × 10? Jelaskan.`),s:[T(`6 × 10 = 60, × 10 = 600, × 10 = 6000.`,`6 × 10 = 60, × 10 = 600, × 10 = 6000.`),T(`10 × 10 × 10 = 1000, so both move the digits 3 places left.`,`10 × 10 × 10 = 1000, jadi keduanya menggeser angka 3 tempat ke kiri.`)],a:T(`Yes, both equal 6000`,`Ya, keduanya 6000`)},
+{g:'Compare',q:T(`Which is greater: 38 × 100 or 400 × 10?`,`Mana yang lebih besar: 38 × 100 atau 400 × 10?`),s:[T(`38 × 100 = 3800; 400 × 10 = 4000.`,`38 × 100 = 3800; 400 × 10 = 4000.`),T(`4000 > 3800.`,`4000 > 3800.`)],a:T(`400 × 10 is greater`,`400 × 10 lebih besar`)},
+{g:'Missing digit',q:T(`Find the missing digit: 3${B} × 100 = 3700`,`Tentukan angka yang hilang: 3${B} × 100 = 3700`),s:[T(`3700 ÷ 100 = 37.`,`3700 ÷ 100 = 37.`),T(`So the number is 37 and the missing digit is 7.`,`Jadi bilangannya 37 dan angka yang hilang adalah 7.`)],a:`7`},
+{g:'Balance',q:T(`Find the missing number: 46 × 100 = ${B} × 10`,`Tentukan bilangan yang hilang: 46 × 100 = ${B} × 10`),s:[T(`Left side: 46 × 100 = 4600.`,`Ruas kiri: 46 × 100 = 4600.`),T(`${B} × 10 = 4600 → ${B} = 4600 ÷ 10 = 460.`,`${B} × 10 = 4600 → ${B} = 4600 ÷ 10 = 460.`)],a:`460`},
+{g:'Measurement',q:T(`Convert: a) 3 kg = ${B} g &nbsp; b) 2 l = ${B} ml`,`Ubah satuannya.`),s:[T(`1 kg = 1000 g → 3 × 1000 = 3000 g.`,`1 kg = 1000 g → 3 × 1000 = 3000 g.`),T(`1 l = 1000 ml → 2 × 1000 = 2000 ml.`,`1 l = 1000 ml → 2 × 1000 = 2000 ml.`)],a:`a) 3000 g &nbsp; b) 2000 ml`},
+{g:'Word problem',q:T(`A factory makes 1000 toy cars every day. Each car has 4 wheels. How many wheels does the factory need each day?`,`Sebuah pabrik membuat 1000 mobil mainan setiap hari. Setiap mobil punya 4 roda. Berapa roda yang dibutuhkan setiap hari?`),s:[T(`4 × 1000: the 4 moves 3 places left.`,`4 × 1000: angka 4 bergeser 3 tempat ke kiri.`)],a:T(`4000 wheels`,`4000 roda`)},
+{g:'Word problem',q:T(`One cake needs 250 g of flour. How much flour is needed for 10 cakes?`,`Satu kue membutuhkan 250 g tepung. Berapa tepung untuk 10 kue?`),s:[T(`250 × 10 = 2500 g.`,`250 × 10 = 2500 g.`),T(`Extra: 2500 g is 2.5 kg.`,`Tambahan: 2500 g sama dengan 2,5 kg.`)],a:`2500 g`},
+{g:'Think of a number',q:T(`I multiply a number by 10, then by 100. The answer is 52 000. What was the number?`,`Aku mengalikan sebuah bilangan dengan 10, lalu dengan 100. Hasilnya 52 000. Berapa bilangan awalnya?`),s:[T(`× 10 then × 100 is the same as × 1000.`,`× 10 lalu × 100 sama dengan × 1000.`),T(`Work backwards: 52 000 ÷ 1000 = 52.`,`Kerjakan mundur: 52 000 ÷ 1000 = 52.`)],a:`52`},
+{g:'Place value',q:T(`Work out 1205 × 10. Which digit is now in the hundreds place?`,`Hitunglah 1205 × 10. Angka apa yang sekarang di tempat ratusan?`),s:[T(`1205 × 10 = 12 050.`,`1205 × 10 = 12 050.`),T(`12 050 → ten thousands 1, thousands 2, hundreds 0, tens 5, ones 0.`,`12 050 → puluh ribuan 1, ribuan 2, ratusan 0, puluhan 5, satuan 0.`)],gr:'1205,12050',a:T(`12 050; the digit 0`,`12 050; angka 0`)},
+{g:'Matching',q:T(`Match the calculations that have the same answer:<br>15 × 100 &nbsp; 150 × 10 &nbsp; 15 × 1000 &nbsp; 1500 × 10`,`Pasangkan perhitungan yang hasilnya sama.`),s:[T(`15 × 100 = 1500 and 150 × 10 = 1500.`,`15 × 100 = 1500 dan 150 × 10 = 1500.`),T(`15 × 1000 = 15 000 and 1500 × 10 = 15 000.`,`15 × 1000 = 15 000 dan 1500 × 10 = 15 000.`)],a:`15 × 100 ↔ 150 × 10; &nbsp;15 × 1000 ↔ 1500 × 10`},
+{g:'Word problem',q:T(`A school orders 10 boxes of exercise books. Each box holds 144 books. How many books is that?`,`Sekolah memesan 10 kotak buku tulis. Setiap kotak berisi 144 buku. Berapa jumlah bukunya?`),s:[T(`144 × 10: digits move 1 place left.`,`144 × 10: angka bergeser 1 tempat ke kiri.`)],a:T(`1440 books`,`1440 buku`)}
+];
+const B12=[
+{g:'Complete',q:T(`Complete:<br>8000 ÷ 10 = ${B} &nbsp; 8000 ÷ 100 = ${B} &nbsp; 8000 ÷ 1000 = ${B}`,`Lengkapi.`),s:[T(`Move the 8 one, two, then three places right.`,`Geser angka 8 satu, dua, lalu tiga tempat ke kanan.`)],a:`800, 80, 8`},
+{g:'Inverse',q:T(`450 ÷ 10 = 45. What do you do to 45 to get back to 450?`,`450 ÷ 10 = 45. Apa yang harus dilakukan pada 45 agar kembali menjadi 450?`),s:[T(`Multiplying is the inverse of dividing.`,`Perkalian adalah kebalikan dari pembagian.`),T(`45 × 10 = 450.`,`45 × 10 = 450.`)],a:T(`Multiply by 10`,`Kalikan dengan 10`)},
+{g:'Missing number',q:T(`Find the missing number: ${B} ÷ 1000 = 17`,`Tentukan bilangan yang hilang: ${B} ÷ 1000 = 17`),s:[T(`Inverse: 17 × 1000 = 17 000.`,`Kebalikannya: 17 × 1000 = 17 000.`)],a:`17&nbsp;000`},
+{g:'Odd one out',q:T(`Which is the odd one out? Explain.${op('3600 ÷ 10','36 000 ÷ 100','360 000 ÷ 1000','36 000 ÷ 10')}`,`Mana yang berbeda sendiri? Jelaskan.`),s:[T(`A = 360, B = 360, C = 360.`,`A = 360, B = 360, C = 360.`),T(`D = 3600, which is different.`,`D = 3600, yang berbeda.`)],a:`D. 36&nbsp;000 ÷ 10`},
+{g:'Measurement',q:T(`A water tank holds 15 000 ml. How many litres is that?`,`Sebuah tangki air berisi 15 000 ml. Berapa liter itu?`),s:[T(`1 l = 1000 ml. ml → l: ÷ 1000.`,`1 l = 1000 ml. ml → l: ÷ 1000.`),T(`15 000 ÷ 1000 = 15.`,`15 000 ÷ 1000 = 15.`)],a:`15 l`},
+{g:'Word problem',q:T(`A factory packs 36 000 sweets into bags of 100. How many bags does it fill?`,`Pabrik mengemas 36 000 permen ke dalam kantong berisi 100. Berapa kantong yang terisi?`),s:[T(`How many groups of 100 → 36 000 ÷ 100.`,`Berapa kelompok berisi 100 → 36 000 ÷ 100.`),T(`Digits move 2 places right → 360.`,`Angka bergeser 2 tempat ke kanan → 360.`)],a:T(`360 bags`,`360 kantong`)},
+{g:'Measurement',q:T(`Ana runs 10 laps of a 400 m track. How far does she run in metres? In kilometres?`,`Ana berlari 10 putaran di lintasan 400 m. Berapa meter jaraknya? Berapa kilometer?`),s:[T(`400 × 10 = 4000 m.`,`400 × 10 = 4000 m.`),T(`m → km: 4000 ÷ 1000 = 4 km.`,`m → km: 4000 ÷ 1000 = 4 km.`)],a:`4000 m = 4 km`},
+{g:'Missing number',q:T(`Find the missing number: 72 000 ÷ ${B} = 720`,`Tentukan bilangan yang hilang: 72 000 ÷ ${B} = 720`),s:[T(`The 7 moved from ten thousands to hundreds: 2 places right.`,`Angka 7 berpindah dari puluh ribuan ke ratusan: 2 tempat ke kanan.`),T(`2 places right = ÷ 100.`,`2 tempat ke kanan = ÷ 100.`)],a:`100`},
+{g:'Function machine',q:T(`Find the rule of the machine.${fm('5600','?','56')}${fm('900','?','9')}`,`Tentukan aturan mesin ini.`),s:[T(`5600 → 56: digits moved 2 places right.`,`5600 → 56: angka bergeser 2 tempat ke kanan.`),T(`Check: 900 ÷ 100 = 9 ✓`,`Cek: 900 ÷ 100 = 9 ✓`)],a:`÷ 100`},
+{g:'Pattern',q:T(`Continue the pattern: 250 000, 25 000, 2500, ${B}, ${B}`,`Lanjutkan polanya.`),s:[T(`Each number is the one before ÷ 10.`,`Setiap bilangan adalah bilangan sebelumnya ÷ 10.`),T(`2500 ÷ 10 = 250; 250 ÷ 10 = 25.`,`2500 ÷ 10 = 250; 250 ÷ 10 = 25.`)],a:`250, 25`},
+{g:'Spot the mistake',q:T(`Ravi says 7000 ÷ 100 = 7. Is he right? Explain.`,`Ravi berkata 7000 ÷ 100 = 7. Apakah dia benar? Jelaskan.`),s:[T(`÷ 100 moves the 7 two places right: thousands → tens.`,`÷ 100 menggeser angka 7 dua tempat ke kanan: ribuan → puluhan.`),T(`Ravi moved it 3 places (that is ÷ 1000).`,`Ravi menggesernya 3 tempat (itu ÷ 1000).`)],a:T(`No. 7000 ÷ 100 = 70`,`Tidak. 7000 ÷ 100 = 70`)},
+{g:'Two steps',q:T(`Divide 90 000 by 1000, then multiply the answer by 10.`,`Bagi 90 000 dengan 1000, lalu kalikan hasilnya dengan 10.`),s:[T(`90 000 ÷ 1000 = 90.`,`90 000 ÷ 1000 = 90.`),T(`90 × 10 = 900.`,`90 × 10 = 900.`)],a:`900`},
+{g:'Money',q:T(`A school trip costs $2300 in total. 100 children share the cost equally. How much does each child pay?`,`Biaya karyawisata sekolah $2300. 100 anak membagi biayanya sama rata. Berapa yang dibayar setiap anak?`),s:[T(`2300 ÷ 100: digits move 2 places right → 23.`,`2300 ÷ 100: angka bergeser 2 tempat ke kanan → 23.`)],a:`$23`}
+];
+const B21=[
+{g:'Table',q:T(`Complete the table for 0.7:<br>0.7 × 10 = ${B} &nbsp; 0.7 × 100 = ${B}`,`Lengkapi tabel untuk 0,7.`),s:[T(`7 tenths × 10 → 7 ones = 7.`,`7 persepuluhan × 10 → 7 satuan = 7.`),T(`7 tenths × 100 → 7 tens = 70.`,`7 persepuluhan × 100 → 7 puluhan = 70.`)],a:`7, 70`},
+{g:'Function machine',q:T(`Complete the chain.${fm('2.9','× 10','a','× 10','b')}`,`Lengkapi rantainya.`),s:[T(`a = 2.9 × 10 = 29.`,`a = 2,9 × 10 = 29.`),T(`b = 29 × 10 = 290.`,`b = 29 × 10 = 290.`)],a:`a = 29, b = 290`},
+{g:'Missing number',q:T(`Find the missing number: 5.3 × ${B} = 530`,`Tentukan bilangan yang hilang: 5,3 × ${B} = 530`),s:[T(`The 5 moved from ones to hundreds: 2 places left.`,`Angka 5 berpindah dari satuan ke ratusan: 2 tempat ke kiri.`)],a:`100`},
+{g:'Calculate',q:T(`Work out 0.08 × 100.`,`Hitunglah 0,08 × 100.`),s:[T(`8 hundredths move 2 places left → 8 ones.`,`8 perseratusan bergeser 2 tempat ke kiri → 8 satuan.`)],gr:'0.08,8',a:`8`},
+{g:'Money',q:T(`A bus ticket costs $2.75. How much do 10 tickets cost?`,`Tiket bus harganya $2,75. Berapa harga 10 tiket?`),s:[T(`2.75 × 10 = 27.5.`,`2,75 × 10 = 27,5.`),T(`Write as money: $27.50.`,`Tulis sebagai uang: $27,50.`)],a:`$27.50`},
+{g:'Money',q:T(`A school buys 100 boxes of chalk. Each box costs $3.15. What is the total cost?`,`Sekolah membeli 100 kotak kapur. Harga per kotak $3,15. Berapa total harganya?`),s:[T(`3.15 × 100: digits move 2 places left → 315.`,`3,15 × 100: angka bergeser 2 tempat ke kiri → 315.`)],a:`$315`},
+{g:'Measurement',q:T(`Sara is 1.38 m tall. How tall is she in centimetres?`,`Tinggi Sara 1,38 m. Berapa tingginya dalam sentimeter?`),s:[T(`m → cm: × 100.`,`m → cm: × 100.`),T(`1.38 × 100 = 138.`,`1,38 × 100 = 138.`)],a:`138 cm`},
+{g:'Missing digits',q:T(`Find the missing digits: ${B}.${B} × 10 = 58`,`Tentukan angka-angka yang hilang.`),s:[T(`58 ÷ 10 = 5.8.`,`58 ÷ 10 = 5,8.`)],a:`5.8`},
+{g:'Multiple choice',q:T(`Which number is 100 times bigger than 0.6?${op('6','60','600','0.06')}`,`Bilangan mana yang 100 kali lebih besar dari 0,6?`),s:[T(`0.6 × 100: 6 tenths → 6 tens = 60.`,`0,6 × 100: 6 persepuluhan → 6 puluhan = 60.`)],a:`B. 60`},
+{g:'Function machine',q:T(`Find the rule.${fm('4.7','?','470')}${fm('0.3','?','30')}`,`Tentukan aturannya.`),s:[T(`4.7 → 470: the 4 moved from ones to hundreds, 2 places left.`,`4,7 → 470: angka 4 berpindah dari satuan ke ratusan, 2 tempat ke kiri.`),T(`Check: 0.3 × 100 = 30 ✓`,`Cek: 0,3 × 100 = 30 ✓`)],a:`× 100`},
+{g:'Estimate',q:T(`Which answer is sensible for 0.62 × 100? Explain.${op('6.2','62','620')}`,`Jawaban mana yang masuk akal untuk 0,62 × 100? Jelaskan.`),s:[T(`0.62 is a bit more than half. Half of 100 is 50, so the answer is a bit more than 50.`,`0,62 sedikit lebih dari setengah. Setengah dari 100 adalah 50, jadi jawabannya sedikit lebih dari 50.`)],a:`B. 62`},
+{g:'Word problem',q:T(`A recipe for 10 people uses 2.5 kg of rice. How much rice is needed for 100 people?`,`Resep untuk 10 orang memakai 2,5 kg beras. Berapa beras untuk 100 orang?`),s:[T(`100 people is 10 times as many as 10 people.`,`100 orang adalah 10 kali lipat dari 10 orang.`),T(`2.5 × 10 = 25 kg.`,`2,5 × 10 = 25 kg.`)],a:`25 kg`}
+];
+const B22=[
+{g:'Calculate',q:T(`Work out 90 ÷ 100.`,`Hitunglah 90 ÷ 100.`),s:[T(`9 tens move 2 places right → 9 tenths.`,`9 puluhan bergeser 2 tempat ke kanan → 9 persepuluhan.`),T(`We do not need to write 0.90; 0.9 is enough.`,`Tidak perlu menulis 0,90; cukup 0,9.`)],gr:'90,0.9',a:`0.9`},
+{g:'Money',q:T(`Laura pays $64 for 10 identical books. How much does one book cost?`,`Laura membayar $64 untuk 10 buku yang sama. Berapa harga satu buku?`),s:[T(`64 ÷ 10 = 6.4 → $6.40.`,`64 ÷ 10 = 6,4 → $6,40.`)],a:`$6.40`},
+{g:'Measurement',q:T(`A beetle is 7 cm long. Write its length in metres.`,`Seekor kumbang panjangnya 7 cm. Tulis panjangnya dalam meter.`),s:[T(`cm → m: ÷ 100.`,`cm → m: ÷ 100.`),T(`7 ÷ 100 = 0.07 (placeholder 0 in the tenths).`,`7 ÷ 100 = 0,07 (0 sebagai penjaga tempat di persepuluhan).`)],a:`0.07 m`},
+{g:'Measurement',q:T(`A key is 45 mm long. How long is it in centimetres?`,`Panjang sebuah kunci 45 mm. Berapa panjangnya dalam sentimeter?`),s:[T(`10 mm = 1 cm → 45 ÷ 10.`,`10 mm = 1 cm → 45 ÷ 10.`),T(`45 ÷ 10 = 4.5.`,`45 ÷ 10 = 4,5.`)],a:`4.5 cm`},
+{g:'Multiple choice',q:T(`What is 3.4 ÷ 10?${op('34','0.34','3.04','0.034')}`,`Berapa 3,4 ÷ 10?`),s:[T(`3 ones → 3 tenths, 4 tenths → 4 hundredths.`,`3 satuan → 3 persepuluhan, 4 persepuluhan → 4 perseratusan.`)],a:`B. 0.34`},
+{g:'Odd one out',q:T(`Three of these equal 25. Which one does not?${op('2.5 × 10','250 ÷ 10','0.25 × 100','2500 ÷ 10')}`,`Tiga di antaranya bernilai 25. Mana yang tidak?`),s:[T(`A = 25, B = 25, C = 25.`,`A = 25, B = 25, C = 25.`),T(`D = 250.`,`D = 250.`)],a:`D. 2500 ÷ 10`},
+{g:'Compare',q:T(`Write &lt;, &gt; or =: 6.3 × 10 ${B} 630 ÷ 100`,`Tulis &lt;, &gt; atau =.`),s:[T(`6.3 × 10 = 63; 630 ÷ 100 = 6.3.`,`6,3 × 10 = 63; 630 ÷ 100 = 6,3.`)],a:`6.3 × 10 &gt; 630 ÷ 100`},
+{g:'Function machine',q:T(`What number went into the machine?${fm('?','÷ 10','0.6')}`,`Bilangan berapa yang dimasukkan ke mesin?`),s:[T(`Work backwards: 0.6 × 10 = 6.`,`Kerjakan mundur: 0,6 × 10 = 6.`)],a:`6`},
+{g:'Two steps',q:T(`Find the output. Which single step does the same job?${fm('0.25','× 100','÷ 10','?')}`,`Tentukan hasilnya. Satu langkah apa yang hasilnya sama?`),s:[T(`0.25 × 100 = 25; 25 ÷ 10 = 2.5.`,`0,25 × 100 = 25; 25 ÷ 10 = 2,5.`),T(`Moving 2 places left then 1 place right = 1 place left = × 10.`,`Bergeser 2 tempat ke kiri lalu 1 tempat ke kanan = 1 tempat ke kiri = × 10.`)],a:T(`2.5; × 10`)},
+{g:'Word problem',q:T(`A pile of 100 identical coins is 18 cm high. How thick is one coin?`,`Tumpukan 100 koin yang sama tingginya 18 cm. Berapa tebal satu koin?`),s:[T(`18 ÷ 100 = 0.18.`,`18 ÷ 100 = 0,18.`),T(`Extra: 0.18 cm = 1.8 mm.`,`Tambahan: 0,18 cm = 1,8 mm.`)],a:`0.18 cm`},
+{g:'Word problem',q:T(`A box of 10 identical tiles has a mass of 3.5 kg. What is the mass of one tile?`,`Sekotak 10 ubin yang sama bermassa 3,5 kg. Berapa massa satu ubin?`),s:[T(`3.5 ÷ 10: 3 ones → 3 tenths, 5 tenths → 5 hundredths.`,`3,5 ÷ 10: 3 satuan → 3 persepuluhan, 5 persepuluhan → 5 perseratusan.`)],a:`0.35 kg`},
+{g:'Think of a number',q:T(`I am a number. Multiply me by 10, then divide by 100, and you get 0.4. What number am I?`,`Aku sebuah bilangan. Kalikan aku dengan 10, lalu bagi dengan 100, hasilnya 0,4. Bilangan berapakah aku?`),s:[T(`Work backwards: 0.4 × 100 = 40.`,`Kerjakan mundur: 0,4 × 100 = 40.`),T(`Then 40 ÷ 10 = 4.`,`Lalu 40 ÷ 10 = 4.`),T(`Check: 4 × 10 = 40; 40 ÷ 100 = 0.4 ✓`,`Cek: 4 × 10 = 40; 40 ÷ 100 = 0,4 ✓`)],a:`4`},
+{g:'Choose the operation',q:T(`Fill in each box with × 10, × 100, ÷ 10 or ÷ 100.${fm('0.07',B,'7',B,'0.7')}`,`Isi setiap kotak dengan × 10, × 100, ÷ 10 atau ÷ 100.`),s:[T(`0.07 → 7: the 7 moved from hundredths to ones, 2 places left → × 100.`,`0,07 → 7: angka 7 berpindah dari perseratusan ke satuan, 2 tempat ke kiri → × 100.`),T(`7 → 0.7: 1 place right → ÷ 10.`,`7 → 0,7: 1 tempat ke kanan → ÷ 10.`)],a:`× 100, then ÷ 10`}
+];
+const SETS={A11,A12,A21,A22,B11,B12,B21,B22};
+
+/* ---------- static place value grids ---------- */
+const NAMES={5:'HTh',4:'TTh',3:'Th',2:'H',1:'T',0:'O','-1':'t','-2':'h','-3':'th'};
+const places=s=>{const[i,f='']=s.split('.');const m={};[...i].forEach((d,k)=>m[i.length-1-k]=d);[...f].forEach((d,k)=>m[-(k+1)]=d);return m};
+function grid(nums){
+  const ps=nums.map(places);let hi=0,lo=0;
+  ps.forEach(p=>Object.keys(p).forEach(k=>{k=+k;hi=Math.max(hi,k);lo=Math.min(lo,k)}));
+  const ex=[];for(let e=hi;e>=lo;e--)ex.push(e);
+  const head=ex.map(e=>`<th class="${e<0?'f':''}">${NAMES[e]}</th>${e===0&&lo<0?'<th class="pt"></th>':''}`).join('');
+  const row=(p,lab)=>`<tr><td class="l">${lab}</td>${ex.map(e=>{const d=p[e]??'';const lead=Object.keys(p).some(k=>+k>e)||e<=0&&e>=Math.min(...Object.keys(p).map(Number));return `<td>${d}</td>${e===0&&lo<0?`<td class="pt">${Object.keys(p).some(k=>+k<0)?'•':''}</td>`:''}`}).join('')}</tr>`;
+  return `<table class="g"><tr><th style="background:none"></th>${head}</tr>${row(ps[0],'Before')}${row(ps[1],'After')}</table>`;
+}
+document.querySelectorAll('.gr').forEach(el=>el.innerHTML=grid(el.dataset.n.split(',')));
+
+/* ---------- render practice ---------- */
+document.querySelectorAll('.ps').forEach(el=>{
+  const key=el.dataset.set,list=SETS[key],st=+el.dataset.start,tot=+el.dataset.total;
+  const[he,hi]=el.dataset.head.split('|');const isB=key[0]==='B';
+  if(isB)el.classList.add('b');
+  el.innerHTML=`<h4>${he} <small>Questions ${st}–${st+list.length-1} of ${tot}</small><span class="id" style="width:100%">${hi} · Soal ${st}–${st+list.length-1} dari ${tot}</span></h4>
+  <div class="ql">${list.map((x,i)=>`<article class="q"><div class="qh"><span class="qn">${isB?'C':''}${st+i}</span><span class="qt">${x.g}</span></div><p>${x.q}</p>
+  <details><summary>Show solution · <i style="font-weight:600">&nbsp;Lihat pembahasan</i></summary><ol>${x.s.map(s=>`<li>${s}</li>`).join('')}</ol>${x.gr?grid(x.gr.split(',')):''}<div class="ans">${x.a}</div></details></article>`).join('')}</div>`;
+});
+
+/* ---------- interactive place value ---------- */
+const LAB=['HTh','TTh','Th','H','T','O','t','h','th'];
+const fmt=s=>{let[i,f]=s.split('.');if(i.length>=5)i=i.replace(/\B(?=(\d{3})+$)/g,' ');return f?i+'.'+f:i};
+document.querySelectorAll('.pv').forEach(el=>{
+  const id=el.dataset.id,ops=el.dataset.ops.split(',').map(Number);
+  el.innerHTML=`<div class="pvh">${LAB.map(l=>`<span>${l}</span>`).join('')}</div><div class="pvb">${'<i></i>'.repeat(9)}<span class="dot"></span></div>
+  <div class="pvc"><input id="pv-${id}" inputmode="decimal" aria-label="Start number" value="${el.dataset.start}"><button class="s" data-set>Set</button>${ops.map(k=>`<button class="${k>0?'m':'d'}" data-k="${k}">${k>0?'×':'÷'} ${10**Math.abs(k)}</button>`).join('')}</div>
+  <div class="pvo" aria-live="polite"></div>`;
+  const board=el.querySelector('.pvb'),inp=el.querySelector('input'),out=el.querySelector('.pvo');
+  let toks=[],zs=[],busy=0;
+  const pos=(n,e)=>n.style.setProperty('--i',5-e);
+  const val=()=>{const m={};toks.forEach(t=>m[t.e]=t.d);const ks=toks.map(t=>t.e);const hi=Math.max(0,...ks),lo=Math.min(0,...ks);let s='';for(let e=hi;e>=lo;e--){s+=m[e]??'0';if(e===0&&lo<0)s+='.'}return s};
+  const zeros=()=>{zs.forEach(z=>z.remove());zs=[];const ks=toks.map(t=>t.e),hi=Math.max(0,...ks),lo=Math.min(0,...ks);for(let e=hi;e>=lo;e--)if(!ks.includes(e)){const z=document.createElement('span');z.className='tk z';z.textContent='0';pos(z,e);board.appendChild(z);zs.push(z)}};
+  function set(){
+    const s=inp.value.replace(/[\s\u00a0,]/g,m=>m===','?'.':'');
+    if(!/^\d{1,6}(\.\d{1,3})?$/.test(s)){out.innerHTML=`<span class="err">Type a number with up to 6 digits before the point and 3 after.<span class="id">Ketik bilangan dengan maksimal 6 angka sebelum koma dan 3 angka sesudahnya.</span></span>`;return}
+    let[i,f='']=s.split('.');i=i.replace(/^0+(?=\d)/,'');f=f.replace(/0+$/,'');
+    toks.forEach(t=>t.n.remove());toks=[];
+    const add=(d,e)=>{const n=document.createElement('span');n.className='tk';n.textContent=d;pos(n,e);board.appendChild(n);toks.push({d,e,n})};
+    [...i].forEach((d,k)=>add(d,i.length-1-k));[...f].forEach((d,k)=>add(d,-(k+1)));
+    if(i==='0'&&f){toks=toks.filter(t=>{if(t.e===0&&t.d==='0'){t.n.remove();return false}return true})}
+    const ks=toks.map(t=>t.e);
+    while(toks.length>1){const lo=Math.min(...toks.map(t=>t.e)),t=toks.find(x=>x.e===lo);if(t.d==='0'&&lo>=0){t.n.remove();toks=toks.filter(x=>x!==t)}else break}
+    zeros();inp.value=fmt(s.replace(/^0+(?=\d)/,''));
+    out.innerHTML=`Number: <b>${fmt(val())}</b><span class="id">Bilangan: ${fmt(val())}</span>`;
+  }
+  function go(k){
+    if(busy||!toks.length)return;const ks=toks.map(t=>t.e);
+    if(Math.max(...ks)+k>5||Math.min(...ks)+k<-3){out.innerHTML=`<span class="err">The digits would fall off the chart! Try a different number.<span class="id">Angkanya akan keluar dari tabel! Coba bilangan lain.</span></span>`;return}
+    const before=val();zs.forEach(z=>z.remove());zs=[];
+    toks.forEach(t=>{t.e+=k;pos(t.n,t.e)});busy=1;
+    setTimeout(()=>{busy=0;zeros();const a=val(),n=Math.abs(k),dir=k>0;
+      out.innerHTML=`${fmt(before)} ${dir?'×':'÷'} ${10**n} = <b>${fmt(a)}</b><br>Every digit moved ${n} place${n>1?'s':''} to the ${dir?'LEFT':'RIGHT'}.<span class="id">Setiap angka bergeser ${n} tempat ke ${dir?'KIRI':'KANAN'}.</span>`;
+      inp.value=fmt(a)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:720);
+  }
+  el.querySelector('[data-set]').addEventListener('click',set);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')set()});
+  el.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.k)));
+  set();
+});
+
+/* ---------- drawn illustrations ---------- */
+const ns='http://www.w3.org/2000/svg';
+const r=document.getElementById('ruler');
+let h=`<rect x="20" y="50" width="600" height="46" rx="6" fill="#ffcc33"/><rect x="20" y="50" width="240" height="46" rx="6" fill="#ff5d5d" opacity=".85"/>`;
+for(let c=0;c<=100;c++){const x=20+c*6,L=c%10===0?26:c%5===0?18:10;h+=`<line x1="${x}" y1="50" x2="${x}" y2="${50+L}" stroke="#2a2200" stroke-width="${c%10?1:2}"/>`;if(c%10===0)h+=`<text x="${x}" y="118" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" font-family="Nunito,sans-serif">${c}</text>`}
+h+=`<text x="20" y="36" font-size="20" font-weight="800" fill="currentColor" font-family="Baloo 2,sans-serif">0 m</text><text x="620" y="36" text-anchor="end" font-size="20" font-weight="800" fill="currentColor" font-family="Baloo 2,sans-serif">1 m = 100 cm</text>`;
+h+=`<path d="M20 132 v10 h240 v-10" fill="none" stroke="#ff5d5d" stroke-width="3"/><text x="140" y="164" text-anchor="middle" font-size="20" font-weight="800" fill="#ff5d5d" font-family="Baloo 2,sans-serif">0.4 m × 100 = 40 cm</text><text x="620" y="148" text-anchor="end" font-size="14" font-weight="700" fill="currentColor" font-family="Nunito,sans-serif">cm</text>`;
+r.innerHTML=h;
+const q=document.getElementById('hsq');
+let g='';const S=22,X=30,Y=15;
+for(let i=0;i<10;i++)for(let j=0;j<10;j++){const col=i===0?'#2457ff':(i===2&&j===0?'#ff5d5d':'#ffcc33');g+=`<rect x="${X+i*S}" y="${Y+j*S}" width="${S}" height="${S}" fill="${col}" stroke="#b8860b" stroke-width="1"/>`}
+g+=`<rect x="${X}" y="${Y}" width="${S*10}" height="${S*10}" fill="none" stroke="#2a2200" stroke-width="3"/>`;
+g+=`<g font-family="Baloo 2,sans-serif" font-weight="800" fill="currentColor"><text x="300" y="50" font-size="26">Whole square = 1</text>
+<rect x="300" y="80" width="22" height="22" fill="#2457ff"/><text x="334" y="100" font-size="24">1 column = 1 ÷ 10 = 0.1</text>
+<rect x="300" y="130" width="22" height="22" fill="#ff5d5d"/><text x="334" y="150" font-size="24">1 small square</text><text x="334" y="180" font-size="24">= 1 ÷ 100 = 0.01</text></g>`;
+q.innerHTML=g;
+
+/* ---------- translation toggle + rules ---------- */
+const tg=document.getElementById('tgl');
+try{if(localStorage.getItem('idOff')==='1')tg.checked=false}catch(e){}
+const ap=()=>{document.body.classList.toggle('noid',!tg.checked);try{localStorage.setItem('idOff',tg.checked?'0':'1')}catch(e){}};
+tg.addEventListener('change',ap);ap();
+const md=document.getElementById('rules');
+document.getElementById('agree').addEventListener('click',()=>md.classList.remove('on'));
+document.getElementById('openRules').addEventListener('click',()=>md.classList.add('on'));
+md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
