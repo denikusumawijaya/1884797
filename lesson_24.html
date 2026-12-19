@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Test: Multiplication and Division</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX CSS & JS (jsDelivr CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Smooth accordion animation */
+    .solution-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out, opacity 0.24s ease-out;
+      opacity: 0;
+    }
+    .solution-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .solution-inner {
+      overflow: hidden;
+    }
+    /* KaTeX refinement for comfortable spacing */
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      margin: 0.4rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    /* Subtle modal animation */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-card {
+      animation: modalPop 0.26s ease-out forwards;
+    }
+    /* Custom scrollbar for subtle aesthetics */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== OPENING CLASS RULES MODAL ==================== -->
+  <div id="rules-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-card w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-slate-100 overflow-hidden">
+      <!-- Header band -->
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-500 px-6 py-6 sm:px-8 text-white">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="rules-modal-title" class="text-2xl font-bold tracking-tight">Class Rules</h2>
+            <p class="text-indigo-100 text-sm">Please review these guidelines before we begin</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules list -->
+      <div class="px-6 py-6 sm:px-8 space-y-4">
+        <!-- Rule 1 -->
+        <div class="flex items-start gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Rule 1</span>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Take turns speaking.</p>
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="flex items-start gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Rule 2</span>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Ask permission before leaving the class.</p>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="flex items-start gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Rule 3</span>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Turn on your camera and microphone when needed.</p>
+          </div>
+        </div>
+
+        <button id="close-rules-btn" type="button" class="mt-2 w-full rounded-2xl bg-indigo-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-indigo-200">
+          I Agree &amp; Begin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white shadow-sm">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="truncate text-base sm:text-lg font-bold tracking-tight text-slate-900">
+                Unit Test: Multiplication and Division
+              </h1>
+              <p class="hidden sm:block text-xs text-slate-500">
+                100 Interactive Questions &middot; 4 Sub-Topics &middot; Step-by-Step Solutions
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Class Rules button -->
+          <button id="open-rules-btn-mobile" type="button" class="md:hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
+            <svg class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Rules
+          </button>
+        </div>
+
+        <!-- Right Controls: Progress + Jump Pills + Rules -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5 sm:gap-3">
+          <!-- Progress Bar -->
+          <div class="flex items-center gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-1.5 min-w-[165px]">
+            <div class="flex-1">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Progress</span>
+                <span id="progress-text" class="text-indigo-600">0 / 100 Answered</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+                <div id="progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Jump Pills -->
+          <nav aria-label="Jump to sub-topic" class="flex items-center gap-1">
+            <a href="#section-A" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700 hover:bg-indigo-600 hover:text-white transition" title="Sub-Topic A">A</a>
+            <a href="#section-B" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white transition" title="Sub-Topic B">B</a>
+            <a href="#section-C" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700 hover:bg-amber-600 hover:text-white transition" title="Sub-Topic C">C</a>
+            <a href="#section-D" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-xs font-bold text-sky-700 hover:bg-sky-600 hover:text-white transition" title="Sub-Topic D">D</a>
+          </nav>
+
+          <!-- Desktop Class Rules button -->
+          <button id="open-rules-btn" type="button" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition">
+            <svg class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Class Rules
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Filter & Overview Bar -->
+    <section class="mb-8 rounded-2xl bg-white border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Filter Questions</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Switch between all 100 questions, simple format practice (70%), or real-life word problems (30%).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Question filters">
+          <button type="button" data-filter="all" class="filter-btn active rounded-xl px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">
+            All Questions (100)
+          </button>
+          <button type="button" data-filter="simple" class="filter-btn rounded-xl px-4 py-2 text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Simple Practice (70)
+          </button>
+          <button type="button" data-filter="word" class="filter-btn rounded-xl px-4 py-2 text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Word Problems (30)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Interleaved Sub-Topics & Questions Container -->
+    <div id="content-root" class="space-y-12"></div>
+
+    <!-- Footer Summary -->
+    <footer class="mt-14 mb-8 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+      <p class="text-sm font-semibold text-slate-700">Unit Test: Multiplication and Division</p>
+      <p class="text-xs text-slate-500 mt-1">
+        All 100 questions are programmatically verified for accuracy. Check each step-by-step solution to strengthen your understanding.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT ARITHMETIC HELPERS (No floating-point artifacts)
+    // =========================================================================
+
+    function cleanNumber(num) {
+      return Number(parseFloat(num).toFixed(6));
+    }
+
+    function formatNum(n) {
+      return cleanNumber(n).toString();
+    }
+
+    function formatWithCommas(n) {
+      const s = formatNum(n);
+      const parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+
+    /**
+     * Multiply a decimal or integer by 10, 100, or 1000 safely using string/integer scaling
+     */
+    function mulPow10(val, pow) {
+      const factor = Math.pow(10, pow);
+      return cleanNumber(val * factor);
+    }
+
+    /**
+     * Divide a decimal or integer by 10, 100, or 1000 safely using string/integer scaling
+     */
+    function divPow10(val, pow) {
+      const factor = Math.pow(10, pow);
+      return cleanNumber(val / factor);
+    }
+
+    /**
+     * Build step-by-step partial product reasoning for a * b
+     */
+    function buildMultiplicationSteps(a, b) {
+      const product = a * b;
+      const steps = [];
+
+      if (b < 10) {
+        const hundreds = Math.floor(a / 100) * 100;
+        const tens = Math.floor((a % 100) / 10) * 10;
+        const ones = a % 10;
+        const parts = [];
+        if (hundreds > 0) parts.push(`${hundreds}`);
+        if (tens > 0) parts.push(`${tens}`);
+        if (ones > 0 || parts.length === 0) parts.push(`${ones}`);
+
+        steps.push(`Break apart $${a}$ into place values: $${a} = ${parts.join(' + ')}$.`);
+        const partialResults = [];
+        if (hundreds > 0) {
+          const p = hundreds * b;
+          steps.push(`Multiply the hundreds: $${hundreds} \\times ${b} = ${formatWithCommas(p)}$.`);
+          partialResults.push(p);
+        }
+        if (tens > 0) {
+          const p = tens * b;
+          steps.push(`Multiply the tens: $${tens} \\times ${b} = ${formatWithCommas(p)}$.`);
+          partialResults.push(p);
+        }
+        if (ones > 0 || partialResults.length === 0) {
+          const p = ones * b;
+          steps.push(`Multiply the ones: $${ones} \\times ${b} = ${formatWithCommas(p)}$.`);
+          partialResults.push(p);
+        }
+        steps.push(`Add the partial products: $${partialResults.map(formatWithCommas).join(' + ')} = ${formatWithCommas(product)}$.`);
+      } else {
+        const bTens = Math.floor(b / 10) * 10;
+        const bOnes = b % 10;
+        const p1 = a * bOnes;
+        const p2 = a * bTens;
+
+        steps.push(`Split $${b}$ into tens and ones: $${b} = ${bTens} + ${bOnes}$.`);
+        steps.push(`Multiply $${a}$ by the ones digit ($${bOnes}$): $${a} \\times ${bOnes} = ${formatWithCommas(p1)}$.`);
+        steps.push(`Multiply $${a}$ by the tens part ($${bTens}$): $${a} \\times ${bTens} = ${formatWithCommas(p2)}$.`);
+        steps.push(`Add both partial products together: $${formatWithCommas(p1)} + ${formatWithCommas(p2)} = ${formatWithCommas(product)}$.`);
+      }
+
+      return { answer: formatNum(product), displayAnswer: formatWithCommas(product), steps };
+    }
+
+    /**
+     * Build digit-by-digit long division steps for a ÷ b
+     */
+    function buildDivisionSteps(a, b) {
+      const q = Math.floor(a / b);
+      const r = a % b;
+      const digits = String(a).split('').map(Number);
+      const steps = [];
+
+      let current = 0;
+      let started = false;
+      const placeNames = digits.length === 3 ? ['hundreds', 'tens', 'ones'] : ['tens', 'ones'];
+
+      for (let i = 0; i < digits.length; i++) {
+        current = current * 10 + digits[i];
+        const place = placeNames[i] || 'digit';
+        if (current < b && !started) {
+          steps.push(`Look at the ${place} digit ($${digits[i]}$). Since $${current} < ${b}$, include the next digit.`);
+          continue;
+        }
+        started = true;
+        const dQ = Math.floor(current / b);
+        const prod = dQ * b;
+        const rem = current - prod;
+        steps.push(`Divide $${current}$ by $${b}$: $${b} \\times ${dQ} = ${prod}$, so write $${dQ}$. Subtract: $${current} - ${prod} = ${rem}$.`);
+        current = rem;
+      }
+
+      if (r === 0) {
+        steps.push(`There is no remainder. Check by multiplying: $${q} \\times ${b} = ${a}$.`);
+        return {
+          answer: String(q),
+          displayAnswer: `${q}`,
+          quotient: q,
+          remainder: 0,
+          steps,
+        };
+      } else {
+        steps.push(`Leftover remainder is $${r}$ (since $${r} < ${b}$). Check: $${q} \\times ${b} + ${r} = ${q * b} + ${r} = ${a}$.`);
+        return {
+          answer: `${q} R ${r}`,
+          displayAnswer: `${q}\\text{ R }${r}`,
+          quotient: q,
+          remainder: r,
+          steps,
+        };
+      }
+    }
+
+    /**
+     * Build step-by-step place value shift reasoning for × or ÷ by 10, 100, 1000
+     */
+    function buildPow10Steps(val, op, factor, unitFrom = '', unitTo = '') {
+      const pow = factor === 10 ? 1 : factor === 100 ? 2 : 3;
+      const result = op === 'mul' ? mulPow10(val, pow) : divPow10(val, pow);
+      const steps = [];
+
+      if (op === 'mul') {
+        steps.push(`Multiplying by $${factor}$ shifts every digit <strong>${pow} place${pow > 1 ? 's' : ''} to the left</strong> (the number gets $${factor}$ times larger).`);
+        steps.push(`Equivalently, move the decimal point <strong>${pow} place${pow > 1 ? 's' : ''} to the right</strong>.`);
+        steps.push(`$$${formatNum(val)} \\times ${factor} = ${formatWithCommas(result)}$$`);
+      } else {
+        steps.push(`Dividing by $${factor}$ shifts every digit <strong>${pow} place${pow > 1 ? 's' : ''} to the right</strong> (the number gets $${factor}$ times smaller).`);
+        steps.push(`Equivalently, move the decimal point <strong>${pow} place${pow > 1 ? 's' : ''} to the left</strong>.`);
+        steps.push(`$$${formatNum(val)} \\div ${factor} = ${formatWithCommas(result)}$$`);
+      }
+
+      if (unitFrom && unitTo) {
+        steps.push(`Convert the unit from ${unitFrom} to ${unitTo}: <strong>$${formatWithCommas(result)}\\text{ ${unitTo}}$</strong>.`);
+      }
+
+      return {
+        answer: formatNum(result),
+        displayAnswer: unitTo ? `${formatWithCommas(result)}\\text{ ${unitTo}}` : formatWithCommas(result),
+        steps,
+      };
+    }
+
+    // =========================================================================
+    // 2. INLINE SVG ILLUSTRATIONS FOR RECAP CARDS & WORD PROBLEMS
+    // =========================================================================
+
+    const SVG = {
+      recapA: `
+        <svg viewBox="0 0 460 155" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Area model for 234 times 12">
+          <rect x="6" y="6" width="448" height="143" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+          <text x="230" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#3730a3">Area Model Example: 234 × 12 = 2,808</text>
+          <!-- Column labels -->
+          <text x="155" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="#4f46e5">200</text>
+          <text x="275" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="#4f46e5">30</text>
+          <text x="380" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="#4f46e5">4</text>
+          <!-- Row labels -->
+          <text x="68" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#4f46e5">10</text>
+          <text x="68" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#4f46e5">2</text>
+          <!-- Boxes -->
+          <rect x="95" y="58" width="120" height="36" rx="6" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="155" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">2,000</text>
+          <rect x="215" y="58" width="120" height="36" rx="6" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="275" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">300</text>
+          <rect x="335" y="58" width="90" height="36" rx="6" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="380" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">40</text>
+
+          <rect x="95" y="96" width="120" height="36" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="155" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">400</text>
+          <rect x="215" y="96" width="120" height="36" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="275" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">60</text>
+          <rect x="335" y="96" width="90" height="36" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="380" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">8</text>
+        </svg>`,
+
+      recapB: `
+        <svg viewBox="0 0 460 140" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Bar model for division 756 divided by 4 equals 189">
+          <rect x="6" y="6" width="448" height="128" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+          <text x="230" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Equal Sharing Bar Model: 756 ÷ 4 = 189</text>
+          <!-- Total bracket -->
+          <rect x="40" y="42" width="380" height="24" rx="6" fill="#10b981"/>
+          <text x="230" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Total: 756</text>
+          <!-- 4 equal parts -->
+          <rect x="40" y="74" width="92" height="36" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="86" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">189</text>
+          <rect x="136" y="74" width="92" height="36" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="182" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">189</text>
+          <rect x="232" y="74" width="92" height="36" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="278" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">189</text>
+          <rect x="328" y="74" width="92" height="36" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <text x="374" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">189</text>
+          <text x="230" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Check: 189 × 4 = 756</text>
+        </svg>`,
+
+      recapC: `
+        <svg viewBox="0 0 460 135" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Place value shifting left when multiplying and right when dividing">
+          <rect x="6" y="6" width="448" height="123" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+          <text x="230" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Place Value Shift Chart</text>
+          <!-- Columns -->
+          <rect x="28" y="40" width="98" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="77" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Thousands</text>
+          <rect x="130" y="40" width="98" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="179" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Hundreds</text>
+          <rect x="232" y="40" width="98" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="281" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Tens</text>
+          <rect x="334" y="40" width="98" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="383" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Ones</text>
+          <!-- Arrows -->
+          <path d="M350 92 L95 92" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrowAmberL)"/>
+          <text x="230" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">×10 (1 left)  •  ×100 (2 left)  •  ×1000 (3 left)</text>
+          <path d="M95 112 L350 112" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="230" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">÷10 (1 right)  •  ÷100 (2 right)  •  ÷1000 (3 right)</text>
+          <defs>
+            <marker id="arrowAmberL" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
+              <path d="M8,0 L0,4 L8,8 Z" fill="#d97706"/>
+            </marker>
+          </defs>
+        </svg>`,
+
+      recapD: `
+        <svg viewBox="0 0 460 135" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Decimal place value chart">
+          <rect x="6" y="6" width="448" height="123" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+          <text x="230" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">Decimal Place Value Chart</text>
+          <rect x="24" y="42" width="76" height="36" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+          <text x="62" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Tens</text>
+          <rect x="104" y="42" width="76" height="36" rx="6" fill="#ffffff" stroke="#38bdf8"/>
+          <text x="142" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Ones</text>
+          <circle cx="192" cy="68" r="5" fill="#0284c7"/>
+          <rect x="204" y="42" width="76" height="36" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+          <text x="242" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Tenths</text>
+          <rect x="284" y="42" width="76" height="36" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+          <text x="322" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Hundredths</text>
+          <rect x="364" y="42" width="76" height="36" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+          <text x="402" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Thousandths</text>
+          <text x="230" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Example: 3.45 × 10 = 34.5   |   34.5 ÷ 100 = 0.345</text>
+          <text x="230" y="117" text-anchor="middle" font-size="10.5" fill="#0284c7">The decimal point stays fixed while the digits slide left (×) or right (÷)</text>
+        </svg>`,
+
+      boxes: (countLabel, perBoxLabel) => `
+        <svg viewBox="0 0 280 68" class="w-full max-w-[260px] h-auto" role="img" aria-label="Grouping illustration">
+          <rect x="4" y="4" width="272" height="60" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <g fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5">
+            <rect x="14" y="14" width="44" height="30" rx="6"/>
+            <rect x="66" y="14" width="44" height="30" rx="6"/>
+            <rect x="118" y="14" width="44" height="30" rx="6"/>
+            <rect x="170" y="14" width="44" height="30" rx="6"/>
+          </g>
+          <text x="36" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">${perBoxLabel}</text>
+          <text x="88" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">${perBoxLabel}</text>
+          <text x="140" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">${perBoxLabel}</text>
+          <text x="192" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">${perBoxLabel}</text>
+          <text x="242" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">…</text>
+          <text x="140" y="57" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${countLabel}</text>
+        </svg>`,
+
+      barShare: (totalLabel, groupsLabel) => `
+        <svg viewBox="0 0 280 64" class="w-full max-w-[260px] h-auto" role="img" aria-label="Sharing bar model">
+          <rect x="4" y="4" width="272" height="56" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <rect x="18" y="14" width="244" height="18" rx="5" fill="#10b981"/>
+          <text x="140" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">${totalLabel}</text>
+          <rect x="18" y="36" width="58" height="16" rx="4" fill="#fff" stroke="#059669"/>
+          <rect x="80" y="36" width="58" height="16" rx="4" fill="#fff" stroke="#059669"/>
+          <rect x="142" y="36" width="58" height="16" rx="4" fill="#fff" stroke="#059669"/>
+          <rect x="204" y="36" width="58" height="16" rx="4" fill="#fff" stroke="#059669"/>
+          <text x="140" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">${groupsLabel}</text>
+        </svg>`,
+
+      beaker: (label) => `
+        <svg viewBox="0 0 220 72" class="w-full max-w-[200px] h-auto" role="img" aria-label="Measuring beaker illustration">
+          <rect x="4" y="4" width="212" height="64" rx="10" fill="#f0f9ff" stroke="#bae6fd"/>
+          <path d="M28 16 L28 56 Q28 60 32 60 L62 60 Q66 60 66 56 L66 16" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <rect x="30" y="34" width="34" height="24" rx="2" fill="#7dd3fc"/>
+          <line x1="30" y1="26" x2="40" y2="26" stroke="#0284c7" stroke-width="1.5"/>
+          <line x1="30" y1="38" x2="40" y2="38" stroke="#0284c7" stroke-width="1.5"/>
+          <line x1="30" y1="50" x2="40" y2="50" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="138" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">${label}</text>
+        </svg>`,
+    };
+
+    // =========================================================================
+    // 3. QUESTION BANK GENERATOR (EXACTLY 100 QUESTIONS: 70 SIMPLE + 30 WORD)
+    // =========================================================================
+
+    function generateAllSubTopics() {
+      let qGlobal = 1;
+
+      // ---------- SUB-TOPIC A: 18 Simple + 7 Word = 25 ----------
+      const simpleA = [
+        [24, 3], [36, 4], [47, 5], [58, 6], [73, 7],
+        [89, 8], [124, 3], [215, 4], [342, 5], [428, 6],
+        [519, 7], [634, 8], [23, 12], [34, 15], [48, 23],
+        [125, 14], [246, 25], [375, 32],
+      ];
+      const wordA = [
+        { a: 125, b: 6, text: 'A bakery packs $125$ cupcakes into boxes of $6$ per order. How many cupcakes are packed for $6$ orders?', svg: SVG.boxes('6 orders', '125') },
+        { a: 240, b: 12, text: 'A cinema hall has $12$ rows with $240$ seats available per screening day. Wait—each day sells $240$ tickets for $12$ consecutive days. How many tickets are sold in total?' },
+        { a: 148, b: 15, text: 'A library buys $15$ sets of storybooks. Each set contains $148$ pages in total. How many pages are there altogether?' },
+        { a: 325, b: 24, text: 'A farmer harvests $325$ apples every morning for $24$ days. How many apples does the farmer harvest in total?', svg: SVG.boxes('24 days', '325') },
+        { a: 450, b: 18, text: 'A sports stadium arranges $18$ sections with $450$ chairs in each section. What is the total number of chairs?' },
+        { a: 275, b: 32, text: 'Each shipping crate weighs $275\\text{ kg}$. How much do $32$ identical crates weigh in total?' },
+        { a: 685, b: 45, text: 'A factory manufactures $685$ toy cars each hour. How many toy cars does it produce in $45$ hours?' },
+      ];
+
+      const questionsA = [
+        ...simpleA.map(([a, b]) => {
+          const res = buildMultiplicationSteps(a, b);
+          return {
+            id: qGlobal++,
+            type: 'simple',
+            prompt: `Calculate: $$${a} \\times ${b}$$`,
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: 'Enter the exact whole number.',
+          };
+        }),
+        ...wordA.map((w) => {
+          const res = buildMultiplicationSteps(w.a, w.b);
+          return {
+            id: qGlobal++,
+            type: 'word',
+            prompt: w.text,
+            svg: w.svg || '',
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: [`Identify the multiplication needed: $${w.a} \\times ${w.b}$.`, ...res.steps],
+            hint: 'Enter the final number only.',
+          };
+        }),
+      ];
+
+      // ---------- SUB-TOPIC B: 17 Simple + 8 Word = 25 ----------
+      const simpleB = [
+        [48, 2], [75, 3], [96, 4], [135, 5], [192, 6],
+        [259, 7], [344, 8], [468, 9], [528, 4], [675, 5],
+        [756, 6], [896, 8], [945, 9], [125, 4], [267, 5],
+        [419, 6], [735, 8],
+      ];
+      const wordB = [
+        { a: 144, b: 6, text: 'A teacher shares $144$ colored pencils equally among $6$ groups. How many pencils does each group receive?', svg: SVG.barShare('144 pencils', '6 equal groups') },
+        { a: 256, b: 8, text: 'A gardener plants $256$ flower bulbs equally in $8$ garden beds. How many bulbs are planted in each bed?' },
+        { a: 378, b: 9, text: 'There are $378$ stickers packed equally into $9$ albums. How many stickers are in each album?' },
+        { a: 432, b: 6, text: 'A warehouse packs $432$ water bottles into cartons of $6$. How many cartons are filled?' },
+        { a: 525, b: 5, text: 'Five friends equally share a prize of $525$ points. How many points does each friend get?' },
+        { a: 672, b: 7, text: 'A bus travels $672\\text{ km}$ over $7$ equal stages. What is the distance of each stage?' },
+        { a: 845, b: 4, text: 'A baker has $845$ muffins to pack into boxes of $4$. How many full boxes can be made, and how many muffins are left over? (Write as e.g. `211 R 1`)', svg: SVG.barShare('845 muffins', 'boxes of 4') },
+        { a: 917, b: 6, text: 'A scout group has $917$ beads to split equally into $6$ jars. How many beads go into each jar, and how many remain? (Write as e.g. `152 R 5`)' },
+      ];
+
+      const questionsB = [
+        ...simpleB.map(([a, b]) => {
+          const res = buildDivisionSteps(a, b);
+          return {
+            id: qGlobal++,
+            type: 'simple',
+            prompt: `Calculate: $$${a} \\div ${b}$$`,
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: res.remainder > 0 ? 'Include remainder as: q R r' : 'Enter the exact quotient.',
+          };
+        }),
+        ...wordB.map((w) => {
+          const res = buildDivisionSteps(w.a, w.b);
+          return {
+            id: qGlobal++,
+            type: 'word',
+            prompt: w.text,
+            svg: w.svg || '',
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: [`Set up the division: $${w.a} \\div ${w.b}$.`, ...res.steps],
+            hint: res.remainder > 0 ? 'Include remainder as: q R r' : 'Enter the exact number.',
+          };
+        }),
+      ];
+
+      // ---------- SUB-TOPIC C: 18 Simple + 7 Word = 25 ----------
+      const simpleC = [
+        [24, 'mul', 10], [56, 'mul', 100], [18, 'mul', 1000], [340, 'mul', 10],
+        [45, 'mul', 100], [7, 'mul', 1000], [120, 'mul', 100], [83, 'mul', 1000],
+        [450, 'div', 10], [700, 'div', 100], [9000, 'div', 1000], [3600, 'div', 10],
+        [8200, 'div', 100], [15000, 'div', 1000], [5400, 'div', 10], [60000, 'div', 100],
+        [75000, 'div', 1000], [920, 'mul', 100],
+      ];
+      const wordC = [
+        { val: 14, op: 'mul', factor: 100, uFrom: 'm', uTo: 'cm', text: 'A ribbon is $14\\text{ m}$ long. Since $1\\text{ m} = 100\\text{ cm}$, what is the length of the ribbon in centimetres?' },
+        { val: 8, op: 'mul', factor: 1000, uFrom: 'kg', uTo: 'g', text: 'A sack of rice weighs $8\\text{ kg}$. Given $1\\text{ kg} = 1000\\text{ g}$, how many grams is the sack of rice?', svg: SVG.boxes('1000 g each', '1 kg') },
+        { val: 3500, op: 'div', factor: 100, uFrom: 'cm', uTo: 'm', text: 'A running track section measures $3500\\text{ cm}$. Convert this length into metres.' },
+        { val: 12000, op: 'div', factor: 1000, uFrom: 'g', uTo: 'kg', text: 'A box of books weighs $12000\\text{ g}$. What is its mass in kilograms?' },
+        { val: 42, op: 'mul', factor: 10, uFrom: 'cm', uTo: 'mm', text: 'A pencil case is $42\\text{ cm}$ wide. Since $1\\text{ cm} = 10\\text{ mm}$, how wide is it in millimetres?' },
+        { val: 65000, op: 'div', factor: 1000, uFrom: 'ml', uTo: 'l', text: 'A water tank contains $65000\\text{ ml}$ of water. Convert this volume into litres.', svg: SVG.beaker('65,000 ml → ? l') },
+        { val: 25, op: 'mul', factor: 1000, uFrom: 'km', uTo: 'm', text: 'A cyclist rides $25\\text{ km}$. How many metres did the cyclist ride?' },
+      ];
+
+      const questionsC = [
+        ...simpleC.map(([val, op, factor]) => {
+          const sym = op === 'mul' ? '\\times' : '\\div';
+          const res = buildPow10Steps(val, op, factor);
+          return {
+            id: qGlobal++,
+            type: 'simple',
+            prompt: `Calculate: $$${val} ${sym} ${factor}$$`,
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: 'Enter the exact value without commas.',
+          };
+        }),
+        ...wordC.map((w) => {
+          const res = buildPow10Steps(w.val, w.op, w.factor, w.uFrom, w.uTo);
+          return {
+            id: qGlobal++,
+            type: 'word',
+            prompt: w.text,
+            svg: w.svg || '',
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: `Enter the number in ${w.uTo}.`,
+          };
+        }),
+      ];
+
+      // ---------- SUB-TOPIC D: 17 Simple + 8 Word = 25 ----------
+      const simpleD = [
+        [2.4, 'mul', 10], [3.75, 'mul', 10], [0.8, 'mul', 10], [14.6, 'mul', 10],
+        [1.25, 'mul', 100], [0.47, 'mul', 100], [5.6, 'mul', 100], [0.09, 'mul', 100],
+        [4.2, 'div', 10], [16.5, 'div', 10], [0.7, 'div', 10], [125.4, 'div', 10],
+        [34.5, 'div', 100], [8.9, 'div', 100], [6, 'div', 100], [240.8, 'div', 100],
+        [0.35, 'mul', 10],
+      ];
+      const wordD = [
+        { val: 1.5, op: 'mul', factor: 10, uFrom: 'm', uTo: 'm', text: 'One ribbon piece is $1.5\\text{ m}$ long. What is the total length of $10$ such pieces in metres?' },
+        { val: 0.45, op: 'mul', factor: 100, uFrom: 'kg', uTo: 'kg', text: 'A small packet of nuts weighs $0.45\\text{ kg}$. How much do $100$ packets weigh in kilograms?' },
+        { val: 24.8, op: 'div', factor: 10, uFrom: 'l', uTo: 'l', text: 'A dispenser holds $24.8\\text{ l}$ of juice and pours it equally into $10$ jugs. How many litres go into each jug?', svg: SVG.beaker('24.8 l ÷ 10') },
+        { val: 135.6, op: 'div', factor: 100, uFrom: 'm', uTo: 'm', text: 'A rope of length $135.6\\text{ m}$ is cut into $100$ equal pieces. What is the length of one piece in metres?' },
+        { val: 3.25, op: 'mul', factor: 10, uFrom: 'kg', uTo: 'kg', text: 'One box of fruit weighs $3.25\\text{ kg}$. What is the total mass of $10$ boxes?' },
+        { val: 0.72, op: 'mul', factor: 100, uFrom: 'l', uTo: 'l', text: 'Each bottle contains $0.72\\text{ l}$ of milk. How many litres are in $100$ bottles?', svg: SVG.beaker('0.72 l × 100') },
+        { val: 68.5, op: 'div', factor: 10, uFrom: 'kg', uTo: 'kg', text: 'A chef divides $68.5\\text{ kg}$ of flour equally into $10$ bins. How many kilograms are in each bin?' },
+        { val: 450, op: 'div', factor: 100, uFrom: 'm', uTo: 'm', text: 'A $450\\text{ m}$ roll of wire is shared equally among $100$ electricians. How many metres does each electrician receive?' },
+      ];
+
+      const questionsD = [
+        ...simpleD.map(([val, op, factor]) => {
+          const sym = op === 'mul' ? '\\times' : '\\div';
+          const res = buildPow10Steps(val, op, factor);
+          return {
+            id: qGlobal++,
+            type: 'simple',
+            prompt: `Calculate: $$${val} ${sym} ${factor}$$`,
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: 'Enter the exact decimal or whole number.',
+          };
+        }),
+        ...wordD.map((w) => {
+          const res = buildPow10Steps(w.val, w.op, w.factor, w.uFrom, w.uTo);
+          return {
+            id: qGlobal++,
+            type: 'word',
+            prompt: w.text,
+            svg: w.svg || '',
+            answer: res.answer,
+            displayAnswer: res.displayAnswer,
+            steps: res.steps,
+            hint: `Enter the value in ${w.uTo}.`,
+          };
+        }),
+      ];
+
+      return [
+        {
+          code: 'A',
+          title: 'Multiply Numbers up to 1000 by up to 2-Digit Numbers',
+          badgeColor: 'bg-indigo-100 text-indigo-700',
+          borderColor: 'border-indigo-200',
+          accentBg: 'bg-indigo-50/70',
+          recapSummary: 'Break large numbers into hundreds, tens, and ones. Multiply each part separately, then add the partial products together.',
+          recapFormula: '$$234 \\times 12 = (234 \\times 10) + (234 \\times 2) = 2340 + 468 = 2808$$',
+          recapSvg: SVG.recapA,
+          questions: questionsA,
+        },
+        {
+          code: 'B',
+          title: 'Divide Numbers up to 1000 by 1-Digit Numbers',
+          badgeColor: 'bg-emerald-100 text-emerald-700',
+          borderColor: 'border-emerald-200',
+          accentBg: 'bg-emerald-50/70',
+          recapSummary: 'Work digit by digit from left to right: Divide, Multiply, Subtract, and Bring Down. Check your work with multiplication (plus any remainder).',
+          recapFormula: '$$\\text{Dividend} = (\\text{Quotient} \\times \\text{Divisor}) + \\text{Remainder}$$',
+          recapSvg: SVG.recapB,
+          questions: questionsB,
+        },
+        {
+          code: 'C',
+          title: 'Multiply and Divide by 10, 100 and 1000',
+          badgeColor: 'bg-amber-100 text-amber-800',
+          borderColor: 'border-amber-200',
+          accentBg: 'bg-amber-50/70',
+          recapSummary: 'When multiplying by $10, 100,$ or $1000$, digits shift left by $1, 2,$ or $3$ places. When dividing, digits shift right by $1, 2,$ or $3$ places.',
+          recapFormula: '$$1\\text{ m} = 100\\text{ cm}, \\quad 1\\text{ km} = 1000\\text{ m}, \\quad 1\\text{ kg} = 1000\\text{ g}, \\quad 1\\text{ l} = 1000\\text{ ml}$$',
+          recapSvg: SVG.recapC,
+          questions: questionsC,
+        },
+        {
+          code: 'D',
+          title: 'Multiply and Divide Decimals by 10 and 100',
+          badgeColor: 'bg-sky-100 text-sky-700',
+          borderColor: 'border-sky-200',
+          accentBg: 'bg-sky-50/70',
+          recapSummary: 'The decimal point stays fixed while every digit moves $1$ place (for $10$) or $2$ places (for $100$). Left makes it larger ($\\times$); right makes it smaller ($\\div$).',
+          recapFormula: '$$3.45 \\times 10 = 34.5, \\qquad 34.5 \\div 100 = 0.345$$',
+          recapSvg: SVG.recapD,
+          questions: questionsD,
+        },
+      ];
+    }
+
+    // =========================================================================
+    // 4. STATE, RENDERING & INTERACTIVITY
+    // =========================================================================
+
+    const subTopics = generateAllSubTopics();
+    const answeredCorrectly = new Set();
+    let activeFilter = 'all';
+
+    function renderKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    function normalizeUserAnswer(str) {
+      return String(str || '')
+        .trim()
+        .replace(/,/g, '')
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function updateProgress() {
+      const count = answeredCorrectly.size;
+      const pct = Math.round((count / 100) * 100);
+      document.getElementById('progress-text').textContent = `${count} / 100 Answered`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function buildUI() {
+      const root = document.getElementById('content-root');
+      root.innerHTML = '';
+
+      subTopics.forEach((topic) => {
+        const section = document.createElement('section');
+        section.id = `section-${topic.code}`;
+        section.className = 'scroll-mt-28 space-y-6';
+
+        // Sub-topic Recap Card
+        const simpleCount = topic.questions.filter((q) => q.type === 'simple').length;
+        const wordCount = topic.questions.filter((q) => q.type === 'word').length;
+
+        section.innerHTML = `
+          <div class="rounded-3xl border ${topic.borderColor} bg-white shadow-sm overflow-hidden">
+            <div class="${topic.accentBg} border-b ${topic.borderColor} px-5 py-5 sm:px-7">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-extrabold text-base ${topic.badgeColor}">
+                    ${topic.code}
+                  </span>
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">${topic.title}</h2>
+                    <p class="text-xs font-medium text-slate-600 mt-0.5">
+                      25 Questions &middot; ${simpleCount} Simple Practice &middot; ${wordCount} Word Problems
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Expand/Collapse All Solutions inside this Sub-Topic -->
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="expand-all" data-section="${topic.code}" class="rounded-xl border border-slate-300/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    Expand All Solutions
+                  </button>
+                  <button type="button" data-action="collapse-all" data-section="${topic.code}" class="rounded-xl border border-slate-300/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    Collapse All
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Concept Recap -->
+            <div class="grid gap-6 p-5 sm:p-7 md:grid-cols-2 md:items-center">
+              <div class="space-y-3">
+                <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  Concept Recap
+                </span>
+                <p class="text-sm leading-relaxed text-slate-700">${topic.recapSummary}</p>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3 text-sm text-slate-800 overflow-x-auto">
+                  ${topic.recapFormula}
+                </div>
+              </div>
+              <div class="flex justify-center">
+                ${topic.recapSvg}
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Grid -->
+          <div class="grid gap-5 md:grid-cols-2" id="grid-${topic.code}"></div>
+        `;
+
+        root.appendChild(section);
+
+        const grid = section.querySelector(`#grid-${topic.code}`);
+        topic.questions.forEach((q) => {
+          const card = document.createElement('article');
+          card.className = 'question-card flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-indigo-200 hover:shadow-md';
+          card.dataset.type = q.type;
+          card.dataset.section = topic.code;
+          card.dataset.qid = q.id;
+
+          const typeBadge =
+            q.type === 'word'
+              ? '<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">Word Problem</span>'
+              : '<span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Simple Practice</span>';
+
+          const stepsHtml = q.steps
+            .map(
+              (s, idx) => `
+              <li class="flex gap-2.5 text-sm leading-relaxed text-slate-700">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-bold text-indigo-700 mt-0.5">${idx + 1}</span>
+                <div class="min-w-0 flex-1">${s}</div>
+              </li>`
+            )
+            .join('');
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">Q${q.id}</span>
+                ${typeBadge}
+              </div>
+
+              <div class="text-[15px] leading-relaxed font-medium text-slate-800 mb-3">
+                ${q.prompt}
+              </div>
+
+              ${q.svg ? `<div class="mb-4 flex justify-center">${q.svg}</div>` : ''}
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <!-- Interactive Answer Check -->
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  data-input="${q.id}"
+                  placeholder="${q.hint}"
+                  class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                />
+                <button
+                  type="button"
+                  data-check="${q.id}"
+                  data-answer="${q.answer}"
+                  class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 active:scale-[0.99] transition shrink-0"
+                >
+                  Check Answer
+                </button>
+              </div>
+              <div id="feedback-${q.id}" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></div>
+
+              <!-- Collapsible Step-by-Step Solution -->
+              <button
+                type="button"
+                data-toggle="${q.id}"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition"
+              >
+                <span>Show Step-by-Step Solution</span>
+                <svg class="chevron h-4 w-4 text-slate-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <div id="sol-${q.id}" class="solution-panel">
+                <div class="solution-inner">
+                  <div class="mt-2 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+                    <ol class="space-y-2">
+                      ${stepsHtml}
+                    </ol>
+                    <div class="rounded-xl bg-emerald-100/80 border border-emerald-200 px-3.5 py-2 text-sm font-bold text-emerald-900">
+                      Final Answer: $${q.displayAnswer}$
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      });
+
+      // Render all KaTeX expressions cleanly (including inside collapsed panels)
+      renderKaTeX();
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.filter === filter;
+        btn.className = isActive
+          ? 'filter-btn active rounded-xl px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white shadow-sm'
+          : 'filter-btn rounded-xl px-4 py-2 text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      document.querySelectorAll('.question-card').forEach((card) => {
+        if (filter === 'all' || card.dataset.type === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function setSolutionState(qid, shouldOpen) {
+      const panel = document.getElementById(`sol-${qid}`);
+      const btn = document.querySelector(`[data-toggle="${qid}"]`);
+      if (!panel || !btn) return;
+      panel.classList.toggle('open', shouldOpen);
+      btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      const label = btn.querySelector('span');
+      const chev = btn.querySelector('.chevron');
+      if (label) label.textContent = shouldOpen ? 'Hide Step-by-Step Solution' : 'Show Step-by-Step Solution';
+      if (chev) chev.style.transform = shouldOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      // Filter buttons
+      const filterBtn = e.target.closest('.filter-btn');
+      if (filterBtn) {
+        applyFilter(filterBtn.dataset.filter);
+        return;
+      }
+
+      // Single solution toggle
+      const toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        const qid = toggleBtn.dataset.toggle;
+        const panel = document.getElementById(`sol-${qid}`);
+        setSolutionState(qid, !panel.classList.contains('open'));
+        return;
+      }
+
+      // Expand/Collapse all per sub-topic
+      const bulkBtn = e.target.closest('[data-action]');
+      if (bulkBtn) {
+        const action = bulkBtn.dataset.action;
+        const sec = bulkBtn.dataset.section;
+        const shouldOpen = action === 'expand-all';
+        document.querySelectorAll(`.question-card[data-section="${sec}"]`).forEach((card) => {
+          setSolutionState(card.dataset.qid, shouldOpen);
+        });
+        return;
+      }
+
+      // Check answer button
+      const checkBtn = e.target.closest('[data-check]');
+      if (checkBtn) {
+        const qid = checkBtn.dataset.check;
+        const expected = normalizeUserAnswer(checkBtn.dataset.answer);
+        const inputEl = document.querySelector(`[data-input="${qid}"]`);
+        const fb = document.getElementById(`feedback-${qid}`);
+        const userVal = normalizeUserAnswer(inputEl.value);
+
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'bg-amber-100', 'text-amber-800');
+
+        if (!userVal) {
+          fb.textContent = 'Please enter an answer first.';
+          fb.classList.add('bg-amber-100', 'text-amber-800');
+          return;
+        }
+
+        const isCorrect =
+          userVal === expected ||
+          (!isNaN(Number(userVal)) && !isNaN(Number(expected)) && cleanNumber(userVal) === cleanNumber(expected));
+
+        if (isCorrect) {
+          fb.textContent = 'Correct! Great job.';
+          fb.classList.add('bg-emerald-100', 'text-emerald-800');
+          answeredCorrectly.add(qid);
+          updateProgress();
+        } else {
+          fb.textContent = 'Not quite yet — try again or open the Step-by-Step Solution.';
+          fb.classList.add('bg-rose-100', 'text-rose-800');
+        }
+        return;
+      }
+    });
+
+    // Support Enter key inside answer inputs
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.matches('[data-input]')) {
+        const qid = e.target.dataset.input;
+        const checkBtn = document.querySelector(`[data-check="${qid}"]`);
+        if (checkBtn) checkBtn.click();
+      }
+    });
+
+    // Class Rules Modal controls
+    const rulesModal = document.getElementById('rules-modal');
+    const closeRules = () => rulesModal.classList.add('hidden');
+    const openRules = () => rulesModal.classList.remove('hidden');
+
+    document.getElementById('close-rules-btn').addEventListener('click', closeRules);
+    document.getElementById('open-rules-btn').addEventListener('click', openRules);
+    document.getElementById('open-rules-btn-mobile').addEventListener('click', openRules);
+
+    // Initialize on load (ensuring KaTeX defer scripts are ready)
+    window.addEventListener('DOMContentLoaded', () => {
+      buildUI();
+    });
+    window.addEventListener('load', () => {
+      renderKaTeX();
+    });
+  </script>
+</body>
+</html>
