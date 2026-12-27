@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laws of Arithmetic Workshop</title>
+<meta name="claude:search" content="An interactive bilingual maths lesson on the laws of arithmetic: commutative, associative and distributive laws for addition and multiplication. Learners read a short teaching card for each of eight sub-topics, then answer 100 practice questions with typed answers, instant marking and collapsible step-by-step solutions. English with an Indonesian translation under each sentence that can be switched on or off. Also known as a mental-maths or friendly-numbers practice workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Palette: cool mint workbook paper, teal ink, sunflower accent. Layout: one centred column, one sub-topic at a time. */
+:root{
+  --paper:#eef4f3; --card:#ffffff; --ink:#15353a; --muted:#5d7f84;
+  --teal:#11827c; --teal-soft:#d8efec; --sun:#f6a51d; --sun-soft:#fdf0d7;
+  --berry:#d6456b; --grass:#2f9e5e; --line:#cfe0dd;
+  --f-display:"Fredoka",system-ui,sans-serif; --f-body:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.25}
+button{font-family:var(--f-body);font-weight:700;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+.idn{font-style:italic;color:var(--muted);font-size:.92em;display:block}
+body.hide-id .idn{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== class rules modal ===== -->
+<style>
+#rules{position:fixed;inset:0;background:rgba(14,52,56,.72);display:grid;place-items:center;padding:16px;z-index:50}
+#rules .box{background:var(--card);border-radius:22px;max-width:520px;width:100%;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
+#rules h2{font-size:1.5rem;color:var(--teal)}
+#rules .sub{color:var(--muted);font-style:italic;margin:2px 0 18px}
+#rules ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+#rules li{background:var(--teal-soft);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+#rules .ic{font-size:1.5rem;line-height:1.2}
+#rules b{display:block}
+#rules button{margin-top:20px;width:100%;background:var(--teal);color:#fff;padding:14px;border-radius:14px;font-size:1.05rem}
+</style>
+<div id="rules" role="dialog" aria-modal="true" aria-labelledby="rules-h">
+  <div class="box">
+    <h2 id="rules-h">Our Class Rules</h2>
+    <p class="sub">Aturan Kelas Kita</p>
+    <ol>
+      <li><span class="ic">🙋</span><span><b>Take turns when speaking.</b><span class="idn">Berbicara secara bergantian.</span></span></li>
+      <li><span class="ic">🚪</span><span><b>Ask permission before leaving the class.</b><span class="idn">Meminta izin jika ingin meninggalkan kelas.</span></span></li>
+      <li><span class="ic">🎥</span><span><b>Turn on your camera and microphone when needed.</b><span class="idn">Menyalakan kamera dan mikrofon jika diperlukan.</span></span></li>
+    </ol>
+    <button id="rules-ok" type="button">I understand &mdash; let&rsquo;s start! / Saya mengerti &mdash; ayo mulai!</button>
+  </div>
+</div>
+
+<!-- ===== header ===== -->
+<style>
+header{background:linear-gradient(135deg,#11827c,#15a39a);color:#fff;padding:22px 16px 26px}
+header .in{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(1.5rem,5vw,2.1rem)}
+header .tag{opacity:.9;font-style:italic;margin:4px 0 0}
+.toolbar{max-width:860px;margin:-16px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;color:var(--teal);box-shadow:0 3px 10px rgba(17,130,124,.12)}
+.pill[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#3a2800}
+#score{margin-left:auto;background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700;border:2px solid var(--line);font-variant-numeric:tabular-nums}
+</style>
+<header>
+  <div class="in">
+    <h1>Use the Laws of Arithmetic to Simplify Calculations</h1>
+    <p class="tag">Menggunakan Hukum Aritmetika untuk Menyederhanakan Perhitungan</p>
+  </div>
+</header>
+<div class="toolbar">
+  <button class="pill" id="lang-btn" type="button" aria-pressed="true">🇮🇩 Terjemahan: ON</button>
+  <div id="score">⭐ 0 / 100</div>
+</div>
+
+<!-- ===== step nav ===== -->
+<style>
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+#steps{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scroll-snap-type:x proximity}
+#steps button{flex:0 0 auto;scroll-snap-align:start;width:44px;height:44px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--muted);font-size:1rem}
+#steps button[aria-current="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+#steps button.done{border-color:var(--grass);color:var(--grass)}
+#steps button[aria-current="true"].done{color:#fff}
+#bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grass),var(--teal));transition:width .3s}
+</style>
+<main>
+  <div id="bar" aria-hidden="true"><i id="bar-fill"></i></div>
+  <nav id="steps" aria-label="Sub-topics"></nav>
+
+<!-- ===== teaching cards ===== -->
+<style>
+.learn{background:var(--card);border-radius:20px;padding:22px;border:2px solid var(--line);box-shadow:0 6px 18px rgba(17,130,124,.08)}
+.learn[hidden]{display:none}
+.eyebrow{display:inline-block;background:var(--sun-soft);color:#8a5a00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.learn h2{font-size:1.4rem;color:var(--teal);margin:10px 0 2px}
+.learn h2 + .idn{margin-bottom:12px;font-size:1rem}
+.rule{background:var(--teal-soft);border-left:6px solid var(--teal);border-radius:12px;padding:14px 16px;margin:14px 0}
+.rule .big{font-size:1.15rem;text-align:center;margin:8px 0}
+.work{background:#f7fbfa;border:2px dashed var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.work .ln{margin:4px 0;font-size:1.05rem}
+.tip{background:var(--sun-soft);border-radius:14px;padding:12px 16px;margin:14px 0;display:flex;gap:10px}
+.tip .ic{font-size:1.3rem}
+.friendly{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.friendly span{background:#fff;border:2px solid var(--sun);border-radius:10px;padding:4px 10px;font-weight:700;font-size:.95rem}
+</style>
+
+<div class="learn" data-sub="1" hidden>
+  <span class="eyebrow">Sub-topic 1 of 8</span>
+  <h2>The Commutative Law of Addition</h2>
+  <span class="idn">Hukum Komutatif Penjumlahan</span>
+  <p>When we add, we may change the <b>order</b> of the numbers. The total stays exactly the same.<span class="idn">Saat menjumlahkan, kita boleh menukar <b>urutan</b> bilangan. Hasilnya tetap sama persis.</span></p>
+  <div class="rule"><div class="big">\(a + b = b + a\)</div>
+  <p style="margin:0">Swap the numbers so that a <b>friendly pair</b> meets &mdash; a pair that makes 10, 100 or 1000.<span class="idn">Tukar bilangannya agar <b>pasangan bersahabat</b> bertemu &mdash; pasangan yang hasilnya 10, 100, atau 1000.</span></p></div>
+  <div class="work">
+    <p class="ln">\(35 + 178 + 65\)</p>
+    <p class="ln">\(= 35 + 65 + 178\) &nbsp;<span style="color:var(--muted)">← swap / tukar</span></p>
+    <p class="ln">\(= 100 + 178\)</p>
+    <p class="ln"><b>\(= 278\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">💡</span><span>Friendly pairs to remember:<span class="idn">Pasangan bersahabat yang perlu diingat:</span>
+    <span class="friendly"><span>35 + 65</span><span>47 + 53</span><span>125 + 75</span><span>420 + 580</span></span></span></div>
+</div>
+
+<div class="learn" data-sub="2" hidden>
+  <span class="eyebrow">Sub-topic 2 of 8</span>
+  <h2>The Associative Law of Addition</h2>
+  <span class="idn">Hukum Asosiatif Penjumlahan</span>
+  <p>When we add three or more numbers, we may choose <b>which two to add first</b>. We show the choice with brackets.<span class="idn">Saat menjumlahkan tiga bilangan atau lebih, kita boleh memilih <b>dua bilangan mana yang dijumlahkan lebih dulu</b>. Pilihan itu ditunjukkan dengan tanda kurung.</span></p>
+  <div class="rule"><div class="big">\((a + b) + c = a + (b + c)\)</div>
+  <p style="margin:0">Put the brackets around the pair that makes a round number.<span class="idn">Letakkan tanda kurung pada pasangan yang hasilnya bilangan bulat.</span></p></div>
+  <div class="work">
+    <p class="ln">\(183 + 450 + 250\)</p>
+    <p class="ln">\(= 183 + (450 + 250)\) &nbsp;<span style="color:var(--muted)">← group / kelompokkan</span></p>
+    <p class="ln">\(= 183 + 700\)</p>
+    <p class="ln"><b>\(= 883\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">🔎</span><span>Commutative changes the <b>order</b>. Associative changes the <b>grouping</b>.<span class="idn">Komutatif mengubah <b>urutan</b>. Asosiatif mengubah <b>pengelompokan</b>.</span></span></div>
+</div>
+
+<div class="learn" data-sub="3" hidden>
+  <span class="eyebrow">Sub-topic 3 of 8</span>
+  <h2>Using Both Laws in Addition</h2>
+  <span class="idn">Menggunakan Kedua Hukum dalam Penjumlahan</span>
+  <p>With four numbers we often use both laws together: first <b>swap</b> to bring friendly pairs side by side, then <b>group</b> them with brackets.<span class="idn">Dengan empat bilangan, kita sering memakai kedua hukum sekaligus: pertama <b>tukar</b> agar pasangan bersahabat berdampingan, lalu <b>kelompokkan</b> dengan tanda kurung.</span></p>
+  <div class="work">
+    <p class="ln">\(175 + 48 + 25 + 52\)</p>
+    <p class="ln">\(= 175 + 25 + 48 + 52\) &nbsp;<span style="color:var(--muted)">← swap / tukar</span></p>
+    <p class="ln">\(= (175 + 25) + (48 + 52)\) &nbsp;<span style="color:var(--muted)">← group / kelompokkan</span></p>
+    <p class="ln">\(= 200 + 100\)</p>
+    <p class="ln"><b>\(= 300\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">🎯</span><span>Scan all four numbers before you start. Hunt for the pairs first!<span class="idn">Perhatikan keempat bilangan sebelum mulai. Cari pasangannya terlebih dahulu!</span></span></div>
+</div>
+
+<div class="learn" data-sub="4" hidden>
+  <span class="eyebrow">Sub-topic 4 of 8</span>
+  <h2>The Commutative Law of Multiplication</h2>
+  <span class="idn">Hukum Komutatif Perkalian</span>
+  <p>When we multiply, we may change the <b>order</b> of the factors. The product stays the same.<span class="idn">Saat mengalikan, kita boleh menukar <b>urutan</b> faktor. Hasil kalinya tetap sama.</span></p>
+  <div class="rule"><div class="big">\(a \times b = b \times a\)</div>
+  <p style="margin:0">Move factors so that a pair making 100 or 1000 meets.<span class="idn">Pindahkan faktor agar pasangan yang menghasilkan 100 atau 1000 bertemu.</span></p></div>
+  <div class="work">
+    <p class="ln">\(4 \times 9 \times 25\)</p>
+    <p class="ln">\(= 4 \times 25 \times 9\) &nbsp;<span style="color:var(--muted)">← swap / tukar</span></p>
+    <p class="ln">\(= 100 \times 9\)</p>
+    <p class="ln"><b>\(= 900\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">💡</span><span>Magic multiplying pairs:<span class="idn">Pasangan perkalian ajaib:</span>
+    <span class="friendly"><span>4 × 25 = 100</span><span>2 × 50 = 100</span><span>5 × 20 = 100</span><span>8 × 125 = 1000</span></span></span></div>
+</div>
+
+<div class="learn" data-sub="5" hidden>
+  <span class="eyebrow">Sub-topic 5 of 8</span>
+  <h2>The Associative Law of Multiplication</h2>
+  <span class="idn">Hukum Asosiatif Perkalian</span>
+  <p>When we multiply three or more factors, we may choose <b>which two to multiply first</b>, using brackets.<span class="idn">Saat mengalikan tiga faktor atau lebih, kita boleh memilih <b>dua faktor mana yang dikalikan lebih dulu</b>, dengan tanda kurung.</span></p>
+  <div class="rule"><div class="big">\((a \times b) \times c = a \times (b \times c)\)</div></div>
+  <div class="work">
+    <p class="ln">\(9 \times 4 \times 25\)</p>
+    <p class="ln">\(= 9 \times (4 \times 25)\) &nbsp;<span style="color:var(--muted)">← group / kelompokkan</span></p>
+    <p class="ln">\(= 9 \times 100\)</p>
+    <p class="ln"><b>\(= 900\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">⚠️</span><span>Brackets are a helper, not a different sum. We still multiply everything in the end.<span class="idn">Tanda kurung hanyalah alat bantu, bukan soal yang berbeda. Pada akhirnya semuanya tetap dikalikan.</span></span></div>
+</div>
+
+<div class="learn" data-sub="6" hidden>
+  <span class="eyebrow">Sub-topic 6 of 8</span>
+  <h2>Splitting a Number to Multiply Easily</h2>
+  <span class="idn">Memecah Bilangan agar Mudah Dikalikan</span>
+  <p>Sometimes there is no friendly pair yet. We can <b>split one factor</b> into two smaller factors, then swap and group.<span class="idn">Kadang belum ada pasangan bersahabat. Kita dapat <b>memecah satu faktor</b> menjadi dua faktor yang lebih kecil, lalu menukar dan mengelompokkan.</span></p>
+  <div class="work">
+    <p class="ln">\(36 \times 25\)</p>
+    <p class="ln">\(= 4 \times 9 \times 25\) &nbsp;<span style="color:var(--muted)">← split 36 = 4 × 9</span></p>
+    <p class="ln">\(= 9 \times (4 \times 25)\)</p>
+    <p class="ln">\(= 9 \times 100\)</p>
+    <p class="ln"><b>\(= 900\)</b></p>
+  </div>
+  <div class="tip"><span class="ic">🔑</span><span>Ask: what does the other factor <i>want</i>? A 25 wants a 4. A 50 wants a 2. A 125 wants an 8. A 20 wants a 5.<span class="idn">Tanyakan: faktor lainnya <i>membutuhkan</i> apa? Angka 25 membutuhkan 4. Angka 50 membutuhkan 2. Angka 125 membutuhkan 8. Angka 20 membutuhkan 5.</span></span></div>
+</div>
+
+<div class="learn" data-sub="7" hidden>
+  <span class="eyebrow">Sub-topic 7 of 8</span>
+  <h2>The Distributive Law of Multiplication</h2>
+  <span class="idn">Hukum Distributif Perkalian</span>
+  <p>We may <b>break one factor apart</b>, multiply each piece, then put the pieces back together.<span class="idn">Kita boleh <b>memecah salah satu faktor</b>, mengalikan setiap bagian, lalu menggabungkannya kembali.</span></p>
+  <div class="rule"><div class="big">\(a \times (b + c) = a \times b + a \times c\)</div></div>
+  <div class="work">
+    <p class="ln"><b>Way 1 &mdash; tens and ones / Cara 1 &mdash; puluhan dan satuan</b></p>
+    <p class="ln">\(110 \times 18 = 110 \times 10 + 110 \times 8\)</p>
+    <p class="ln">\(= 1100 + 880 = 1980\)</p>
+  </div>
+  <div class="work">
+    <p class="ln"><b>Way 2 &mdash; a friendly number / Cara 2 &mdash; bilangan bersahabat</b></p>
+    <p class="ln">\(99 \times 7 = (100 - 1) \times 7 = 700 - 7 = 693\)</p>
+  </div>
+  <div class="work">
+    <p class="ln"><b>Way 3 &mdash; backwards / Cara 3 &mdash; secara terbalik</b></p>
+    <p class="ln">\(17 \times 8 + 17 \times 2 = 17 \times (8 + 2) = 17 \times 10 = 170\)</p>
+  </div>
+</div>
+
+<div class="learn" data-sub="8" hidden>
+  <span class="eyebrow">Sub-topic 8 of 8</span>
+  <h2>Word Problems</h2>
+  <span class="idn">Soal Cerita</span>
+  <p>Now use every law to solve real stories. Follow three steps each time.<span class="idn">Sekarang gunakan semua hukum untuk menyelesaikan cerita nyata. Ikuti tiga langkah berikut setiap kali.</span></p>
+  <div class="rule">
+    <p style="margin:4px 0"><b>1.</b> Write the calculation.<span class="idn"><b>1.</b> Tulis kalimat matematikanya.</span></p>
+    <p style="margin:4px 0"><b>2.</b> Choose the law that makes it easy.<span class="idn"><b>2.</b> Pilih hukum yang membuatnya mudah.</span></p>
+    <p style="margin:4px 0"><b>3.</b> Answer with the right unit (books, ml, kg, $).<span class="idn"><b>3.</b> Jawab dengan satuan yang tepat (buku, ml, kg, $).</span></p>
+  </div>
+  <div class="tip"><span class="ic">✏️</span><span>Type only the number in the answer box.<span class="idn">Ketik hanya angkanya saja pada kotak jawaban.</span></span></div>
+</div>
+
+<!-- ===== practice ===== -->
+<style>
+#practice-h{margin:26px 0 4px;font-size:1.2rem;color:var(--teal)}
+#qlist{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.q.right{border-color:var(--grass);background:#f3fbf6}
+.q.wrong{border-color:var(--berry)}
+.q .head{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:700}
+.q.right .num{background:var(--grass)}
+.emoji{font-size:1.6rem;margin-right:6px}
+.q .text{font-size:1.06rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 0;padding-left:46px}
+.row input{width:140px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);font-size:1.05rem;font-family:var(--f-body);font-weight:700;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.row input:disabled{background:#eef4f3}
+.btn-check{background:var(--sun);color:#3a2800;padding:10px 18px;border-radius:12px}
+.btn-sol{background:var(--teal-soft);color:var(--teal);padding:10px 18px;border-radius:12px}
+.verdict{font-weight:700;padding-left:46px;margin-top:10px}
+.verdict.ok{color:var(--grass)}
+.verdict.no{color:var(--berry)}
+.sol{margin:14px 0 0 46px;background:#f7fbfa;border-left:6px solid var(--teal);border-radius:12px;padding:12px 16px}
+.sol[hidden]{display:none}
+.sol h4{margin:0 0 8px;font-family:var(--f-display);color:var(--teal);font-size:1rem}
+.sol ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+.sol li{line-height:1.55}
+.final-ans{margin-top:12px;background:var(--sun-soft);border-radius:10px;padding:8px 12px;font-weight:700}
+@media (max-width:460px){.row,.verdict{padding-left:0}.sol{margin-left:0}}
+#navrow{display:flex;gap:10px;margin-top:28px}
+#navrow button{flex:1;padding:14px;border-radius:14px;background:var(--teal);color:#fff;font-size:1rem}
+#navrow button:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+#done{margin-top:26px;background:var(--sun-soft);border-radius:18px;padding:22px;text-align:center}
+#done[hidden]{display:none}
+#done h3{font-size:1.3rem;color:#8a5a00}
+</style>
+  <h2 id="practice-h">Practice<span class="idn" style="display:inline;font-size:.9rem"> / Latihan</span></h2>
+  <p id="practice-count" style="margin:2px 0 0;color:var(--muted)"></p>
+  <div id="qlist"></div>
+
+  <div id="done" hidden>
+    <h3>🎉 Great work! You finished all 8 sub-topics.</h3>
+    <p class="idn">🎉 Kerja bagus! Kamu telah menyelesaikan 8 sub-topik.</p>
+    <p id="done-score" style="font-weight:700;font-size:1.1rem"></p>
+  </div>
+
+  <div id="navrow">
+    <button id="prev" type="button">← Back / Kembali</button>
+    <button id="next" type="button">Next / Lanjut →</button>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const QUESTIONS = [
+{
+"sub": 1,
+"en": "Add by changing the order: \\(35 + 178 + 65\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(35 + 178 + 65\\)",
+"ans": 278,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(35 + 65 = 100\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(35 + 65 = 100\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(35 + 178 + 65 = 35 + 65 + 178\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(35 + 178 + 65 = 35 + 65 + 178\\)."
+},
+{
+"en": "Add the friendly pair first: \\(35 + 65 = 100\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(35 + 65 = 100\\)."
+},
+{
+"en": "Then add the number that is left: \\(100 + 178 = 278\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(100 + 178 = 278\\)."
+},
+{
+"en": "So the answer is \\(278\\).",
+"id": "Jadi jawabannya adalah \\(278\\)."
+}
+],
+"emoji": "",
+"n": 1
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(47 + 213 + 53\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(47 + 213 + 53\\)",
+"ans": 313,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(47 + 53 = 100\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(47 + 53 = 100\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(47 + 213 + 53 = 47 + 53 + 213\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(47 + 213 + 53 = 47 + 53 + 213\\)."
+},
+{
+"en": "Add the friendly pair first: \\(47 + 53 = 100\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(47 + 53 = 100\\)."
+},
+{
+"en": "Then add the number that is left: \\(100 + 213 = 313\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(100 + 213 = 313\\)."
+},
+{
+"en": "So the answer is \\(313\\).",
+"id": "Jadi jawabannya adalah \\(313\\)."
+}
+],
+"emoji": "",
+"n": 2
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(125 + 269 + 75\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(125 + 269 + 75\\)",
+"ans": 469,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(125 + 75 = 200\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(125 + 75 = 200\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(125 + 269 + 75 = 125 + 75 + 269\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(125 + 269 + 75 = 125 + 75 + 269\\)."
+},
+{
+"en": "Add the friendly pair first: \\(125 + 75 = 200\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(125 + 75 = 200\\)."
+},
+{
+"en": "Then add the number that is left: \\(200 + 269 = 469\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(200 + 269 = 469\\)."
+},
+{
+"en": "So the answer is \\(469\\).",
+"id": "Jadi jawabannya adalah \\(469\\)."
+}
+],
+"emoji": "",
+"n": 3
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(68 + 450 + 32\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(68 + 450 + 32\\)",
+"ans": 550,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(68 + 32 = 100\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(68 + 32 = 100\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(68 + 450 + 32 = 68 + 32 + 450\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(68 + 450 + 32 = 68 + 32 + 450\\)."
+},
+{
+"en": "Add the friendly pair first: \\(68 + 32 = 100\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(68 + 32 = 100\\)."
+},
+{
+"en": "Then add the number that is left: \\(100 + 450 = 550\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(100 + 450 = 550\\)."
+},
+{
+"en": "So the answer is \\(550\\).",
+"id": "Jadi jawabannya adalah \\(550\\)."
+}
+],
+"emoji": "",
+"n": 4
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(236 + 190 + 64\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(236 + 190 + 64\\)",
+"ans": 490,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(236 + 64 = 300\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(236 + 64 = 300\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(236 + 190 + 64 = 236 + 64 + 190\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(236 + 190 + 64 = 236 + 64 + 190\\)."
+},
+{
+"en": "Add the friendly pair first: \\(236 + 64 = 300\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(236 + 64 = 300\\)."
+},
+{
+"en": "Then add the number that is left: \\(300 + 190 = 490\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(300 + 190 = 490\\)."
+},
+{
+"en": "So the answer is \\(490\\).",
+"id": "Jadi jawabannya adalah \\(490\\)."
+}
+],
+"emoji": "",
+"n": 5
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(175 + 348 + 25\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(175 + 348 + 25\\)",
+"ans": 548,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(175 + 25 = 200\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(175 + 25 = 200\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(175 + 348 + 25 = 175 + 25 + 348\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(175 + 348 + 25 = 175 + 25 + 348\\)."
+},
+{
+"en": "Add the friendly pair first: \\(175 + 25 = 200\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(175 + 25 = 200\\)."
+},
+{
+"en": "Then add the number that is left: \\(200 + 348 = 548\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(200 + 348 = 548\\)."
+},
+{
+"en": "So the answer is \\(548\\).",
+"id": "Jadi jawabannya adalah \\(548\\)."
+}
+],
+"emoji": "",
+"n": 6
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(93 + 526 + 7\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(93 + 526 + 7\\)",
+"ans": 626,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(93 + 7 = 100\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(93 + 7 = 100\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(93 + 526 + 7 = 93 + 7 + 526\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(93 + 526 + 7 = 93 + 7 + 526\\)."
+},
+{
+"en": "Add the friendly pair first: \\(93 + 7 = 100\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(93 + 7 = 100\\)."
+},
+{
+"en": "Then add the number that is left: \\(100 + 526 = 626\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(100 + 526 = 626\\)."
+},
+{
+"en": "So the answer is \\(626\\).",
+"id": "Jadi jawabannya adalah \\(626\\)."
+}
+],
+"emoji": "",
+"n": 7
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(420 + 137 + 580\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(420 + 137 + 580\\)",
+"ans": 1137,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(420 + 580 = 1000\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(420 + 580 = 1000\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(420 + 137 + 580 = 420 + 580 + 137\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(420 + 137 + 580 = 420 + 580 + 137\\)."
+},
+{
+"en": "Add the friendly pair first: \\(420 + 580 = 1000\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(420 + 580 = 1000\\)."
+},
+{
+"en": "Then add the number that is left: \\(1000 + 137 = 1137\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(1000 + 137 = 1137\\)."
+},
+{
+"en": "So the answer is \\(1137\\).",
+"id": "Jadi jawabannya adalah \\(1137\\)."
+}
+],
+"emoji": "",
+"n": 8
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(245 + 318 + 55\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(245 + 318 + 55\\)",
+"ans": 618,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(245 + 55 = 300\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(245 + 55 = 300\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(245 + 318 + 55 = 245 + 55 + 318\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(245 + 318 + 55 = 245 + 55 + 318\\)."
+},
+{
+"en": "Add the friendly pair first: \\(245 + 55 = 300\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(245 + 55 = 300\\)."
+},
+{
+"en": "Then add the number that is left: \\(300 + 318 = 618\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(300 + 318 = 618\\)."
+},
+{
+"en": "So the answer is \\(618\\).",
+"id": "Jadi jawabannya adalah \\(618\\)."
+}
+],
+"emoji": "",
+"n": 9
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(86 + 729 + 14\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(86 + 729 + 14\\)",
+"ans": 829,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(86 + 14 = 100\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(86 + 14 = 100\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(86 + 729 + 14 = 86 + 14 + 729\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(86 + 729 + 14 = 86 + 14 + 729\\)."
+},
+{
+"en": "Add the friendly pair first: \\(86 + 14 = 100\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(86 + 14 = 100\\)."
+},
+{
+"en": "Then add the number that is left: \\(100 + 729 = 829\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(100 + 729 = 829\\)."
+},
+{
+"en": "So the answer is \\(829\\).",
+"id": "Jadi jawabannya adalah \\(829\\)."
+}
+],
+"emoji": "",
+"n": 10
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(650 + 284 + 350\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(650 + 284 + 350\\)",
+"ans": 1284,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(650 + 350 = 1000\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(650 + 350 = 1000\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(650 + 284 + 350 = 650 + 350 + 284\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(650 + 284 + 350 = 650 + 350 + 284\\)."
+},
+{
+"en": "Add the friendly pair first: \\(650 + 350 = 1000\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(650 + 350 = 1000\\)."
+},
+{
+"en": "Then add the number that is left: \\(1000 + 284 = 1284\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(1000 + 284 = 1284\\)."
+},
+{
+"en": "So the answer is \\(1284\\).",
+"id": "Jadi jawabannya adalah \\(1284\\)."
+}
+],
+"emoji": "",
+"n": 11
+},
+{
+"sub": 1,
+"en": "Add by changing the order: \\(128 + 460 + 72\\)",
+"id": "Jumlahkan dengan menukar urutan: \\(128 + 460 + 72\\)",
+"ans": 660,
+"steps": [
+{
+"en": "Look for two numbers that make a round number. Here \\(128 + 72 = 200\\).",
+"id": "Cari dua bilangan yang hasilnya bilangan bulat (puluhan/ratusan/ribuan). Di sini \\(128 + 72 = 200\\)."
+},
+{
+"en": "The commutative law of addition lets us change the order: \\(128 + 460 + 72 = 128 + 72 + 460\\).",
+"id": "Hukum komutatif penjumlahan memperbolehkan kita menukar urutan: \\(128 + 460 + 72 = 128 + 72 + 460\\)."
+},
+{
+"en": "Add the friendly pair first: \\(128 + 72 = 200\\).",
+"id": "Jumlahkan pasangan bersahabat lebih dahulu: \\(128 + 72 = 200\\)."
+},
+{
+"en": "Then add the number that is left: \\(200 + 460 = 660\\).",
+"id": "Lalu tambahkan bilangan yang tersisa: \\(200 + 460 = 660\\)."
+},
+{
+"en": "So the answer is \\(660\\).",
+"id": "Jadi jawabannya adalah \\(660\\)."
+}
+],
+"emoji": "",
+"n": 12
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(183 + 450 + 250\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(183 + 450 + 250\\)",
+"ans": 883,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(450 + 250 = 700\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(450 + 250 = 700\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(183 + 450 + 250 = 183 + (450 + 250)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(183 + 450 + 250 = 183 + (450 + 250)\\)."
+},
+{
+"en": "Work out the bracket first: \\(450 + 250 = 700\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(450 + 250 = 700\\)."
+},
+{
+"en": "Now add: \\(183 + 700 = 883\\).",
+"id": "Sekarang jumlahkan: \\(183 + 700 = 883\\)."
+},
+{
+"en": "So the answer is \\(883\\).",
+"id": "Jadi jawabannya adalah \\(883\\)."
+}
+],
+"emoji": "",
+"n": 13
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(267 + 380 + 120\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(267 + 380 + 120\\)",
+"ans": 767,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(380 + 120 = 500\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(380 + 120 = 500\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(267 + 380 + 120 = 267 + (380 + 120)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(267 + 380 + 120 = 267 + (380 + 120)\\)."
+},
+{
+"en": "Work out the bracket first: \\(380 + 120 = 500\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(380 + 120 = 500\\)."
+},
+{
+"en": "Now add: \\(267 + 500 = 767\\).",
+"id": "Sekarang jumlahkan: \\(267 + 500 = 767\\)."
+},
+{
+"en": "So the answer is \\(767\\).",
+"id": "Jadi jawabannya adalah \\(767\\)."
+}
+],
+"emoji": "",
+"n": 14
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(148 + 275 + 325\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(148 + 275 + 325\\)",
+"ans": 748,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(275 + 325 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(275 + 325 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(148 + 275 + 325 = 148 + (275 + 325)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(148 + 275 + 325 = 148 + (275 + 325)\\)."
+},
+{
+"en": "Work out the bracket first: \\(275 + 325 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(275 + 325 = 600\\)."
+},
+{
+"en": "Now add: \\(148 + 600 = 748\\).",
+"id": "Sekarang jumlahkan: \\(148 + 600 = 748\\)."
+},
+{
+"en": "So the answer is \\(748\\).",
+"id": "Jadi jawabannya adalah \\(748\\)."
+}
+],
+"emoji": "",
+"n": 15
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(92 + 460 + 140\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(92 + 460 + 140\\)",
+"ans": 692,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(460 + 140 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(460 + 140 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(92 + 460 + 140 = 92 + (460 + 140)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(92 + 460 + 140 = 92 + (460 + 140)\\)."
+},
+{
+"en": "Work out the bracket first: \\(460 + 140 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(460 + 140 = 600\\)."
+},
+{
+"en": "Now add: \\(92 + 600 = 692\\).",
+"id": "Sekarang jumlahkan: \\(92 + 600 = 692\\)."
+},
+{
+"en": "So the answer is \\(692\\).",
+"id": "Jadi jawabannya adalah \\(692\\)."
+}
+],
+"emoji": "",
+"n": 16
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(375 + 290 + 310\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(375 + 290 + 310\\)",
+"ans": 975,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(290 + 310 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(290 + 310 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(375 + 290 + 310 = 375 + (290 + 310)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(375 + 290 + 310 = 375 + (290 + 310)\\)."
+},
+{
+"en": "Work out the bracket first: \\(290 + 310 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(290 + 310 = 600\\)."
+},
+{
+"en": "Now add: \\(375 + 600 = 975\\).",
+"id": "Sekarang jumlahkan: \\(375 + 600 = 975\\)."
+},
+{
+"en": "So the answer is \\(975\\).",
+"id": "Jadi jawabannya adalah \\(975\\)."
+}
+],
+"emoji": "",
+"n": 17
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(214 + 650 + 250\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(214 + 650 + 250\\)",
+"ans": 1114,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(650 + 250 = 900\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(650 + 250 = 900\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(214 + 650 + 250 = 214 + (650 + 250)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(214 + 650 + 250 = 214 + (650 + 250)\\)."
+},
+{
+"en": "Work out the bracket first: \\(650 + 250 = 900\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(650 + 250 = 900\\)."
+},
+{
+"en": "Now add: \\(214 + 900 = 1114\\).",
+"id": "Sekarang jumlahkan: \\(214 + 900 = 1114\\)."
+},
+{
+"en": "So the answer is \\(1114\\).",
+"id": "Jadi jawabannya adalah \\(1114\\)."
+}
+],
+"emoji": "",
+"n": 18
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(136 + 475 + 125\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(136 + 475 + 125\\)",
+"ans": 736,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(475 + 125 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(475 + 125 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(136 + 475 + 125 = 136 + (475 + 125)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(136 + 475 + 125 = 136 + (475 + 125)\\)."
+},
+{
+"en": "Work out the bracket first: \\(475 + 125 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(475 + 125 = 600\\)."
+},
+{
+"en": "Now add: \\(136 + 600 = 736\\).",
+"id": "Sekarang jumlahkan: \\(136 + 600 = 736\\)."
+},
+{
+"en": "So the answer is \\(736\\).",
+"id": "Jadi jawabannya adalah \\(736\\)."
+}
+],
+"emoji": "",
+"n": 19
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(58 + 370 + 230\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(58 + 370 + 230\\)",
+"ans": 658,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(370 + 230 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(370 + 230 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(58 + 370 + 230 = 58 + (370 + 230)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(58 + 370 + 230 = 58 + (370 + 230)\\)."
+},
+{
+"en": "Work out the bracket first: \\(370 + 230 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(370 + 230 = 600\\)."
+},
+{
+"en": "Now add: \\(58 + 600 = 658\\).",
+"id": "Sekarang jumlahkan: \\(58 + 600 = 658\\)."
+},
+{
+"en": "So the answer is \\(658\\).",
+"id": "Jadi jawabannya adalah \\(658\\)."
+}
+],
+"emoji": "",
+"n": 20
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(429 + 180 + 420\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(429 + 180 + 420\\)",
+"ans": 1029,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(180 + 420 = 600\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(180 + 420 = 600\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(429 + 180 + 420 = 429 + (180 + 420)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(429 + 180 + 420 = 429 + (180 + 420)\\)."
+},
+{
+"en": "Work out the bracket first: \\(180 + 420 = 600\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(180 + 420 = 600\\)."
+},
+{
+"en": "Now add: \\(429 + 600 = 1029\\).",
+"id": "Sekarang jumlahkan: \\(429 + 600 = 1029\\)."
+},
+{
+"en": "So the answer is \\(1029\\).",
+"id": "Jadi jawabannya adalah \\(1029\\)."
+}
+],
+"emoji": "",
+"n": 21
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(305 + 260 + 240\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(305 + 260 + 240\\)",
+"ans": 805,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(260 + 240 = 500\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(260 + 240 = 500\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(305 + 260 + 240 = 305 + (260 + 240)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(305 + 260 + 240 = 305 + (260 + 240)\\)."
+},
+{
+"en": "Work out the bracket first: \\(260 + 240 = 500\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(260 + 240 = 500\\)."
+},
+{
+"en": "Now add: \\(305 + 500 = 805\\).",
+"id": "Sekarang jumlahkan: \\(305 + 500 = 805\\)."
+},
+{
+"en": "So the answer is \\(805\\).",
+"id": "Jadi jawabannya adalah \\(805\\)."
+}
+],
+"emoji": "",
+"n": 22
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(167 + 550 + 450\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(167 + 550 + 450\\)",
+"ans": 1167,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(550 + 450 = 1000\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(550 + 450 = 1000\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(167 + 550 + 450 = 167 + (550 + 450)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(167 + 550 + 450 = 167 + (550 + 450)\\)."
+},
+{
+"en": "Work out the bracket first: \\(550 + 450 = 1000\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(550 + 450 = 1000\\)."
+},
+{
+"en": "Now add: \\(167 + 1000 = 1167\\).",
+"id": "Sekarang jumlahkan: \\(167 + 1000 = 1167\\)."
+},
+{
+"en": "So the answer is \\(1167\\).",
+"id": "Jadi jawabannya adalah \\(1167\\)."
+}
+],
+"emoji": "",
+"n": 23
+},
+{
+"sub": 2,
+"en": "Add by grouping: \\(243 + 725 + 275\\)",
+"id": "Jumlahkan dengan mengelompokkan: \\(243 + 725 + 275\\)",
+"ans": 1243,
+"steps": [
+{
+"en": "The last two numbers are friendly: \\(725 + 275 = 1000\\), a round number.",
+"id": "Dua bilangan terakhir bersahabat: \\(725 + 275 = 1000\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of addition lets us choose which two to add first, using brackets: \\(243 + 725 + 275 = 243 + (725 + 275)\\).",
+"id": "Hukum asosiatif penjumlahan memperbolehkan kita memilih dua bilangan mana yang dijumlahkan lebih dulu, dengan tanda kurung: \\(243 + 725 + 275 = 243 + (725 + 275)\\)."
+},
+{
+"en": "Work out the bracket first: \\(725 + 275 = 1000\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(725 + 275 = 1000\\)."
+},
+{
+"en": "Now add: \\(243 + 1000 = 1243\\).",
+"id": "Sekarang jumlahkan: \\(243 + 1000 = 1243\\)."
+},
+{
+"en": "So the answer is \\(1243\\).",
+"id": "Jadi jawabannya adalah \\(1243\\)."
+}
+],
+"emoji": "",
+"n": 24
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(175 + 48 + 25 + 52\\)",
+"id": "Jumlahkan dengan cara termudah: \\(175 + 48 + 25 + 52\\)",
+"ans": 300,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(175 + 25 = 200\\) and \\(48 + 52 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(175 + 25 = 200\\) dan \\(48 + 52 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(175 + 48 + 25 + 52 = 175 + 25 + 48 + 52\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(175 + 48 + 25 + 52 = 175 + 25 + 48 + 52\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((175 + 25) + (48 + 52)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((175 + 25) + (48 + 52)\\)."
+},
+{
+"en": "Work out both brackets: \\(200 + 100\\).",
+"id": "Hitung kedua kurung: \\(200 + 100\\)."
+},
+{
+"en": "Add them: \\(200 + 100 = 300\\).",
+"id": "Jumlahkan: \\(200 + 100 = 300\\)."
+},
+{
+"en": "So the answer is \\(300\\).",
+"id": "Jadi jawabannya adalah \\(300\\)."
+}
+],
+"emoji": "",
+"n": 25
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(63 + 290 + 37 + 110\\)",
+"id": "Jumlahkan dengan cara termudah: \\(63 + 290 + 37 + 110\\)",
+"ans": 500,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(63 + 37 = 100\\) and \\(290 + 110 = 400\\).",
+"id": "Cari pasangan bersahabat. \\(63 + 37 = 100\\) dan \\(290 + 110 = 400\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(63 + 290 + 37 + 110 = 63 + 37 + 290 + 110\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(63 + 290 + 37 + 110 = 63 + 37 + 290 + 110\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((63 + 37) + (290 + 110)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((63 + 37) + (290 + 110)\\)."
+},
+{
+"en": "Work out both brackets: \\(100 + 400\\).",
+"id": "Hitung kedua kurung: \\(100 + 400\\)."
+},
+{
+"en": "Add them: \\(100 + 400 = 500\\).",
+"id": "Jumlahkan: \\(100 + 400 = 500\\)."
+},
+{
+"en": "So the answer is \\(500\\).",
+"id": "Jadi jawabannya adalah \\(500\\)."
+}
+],
+"emoji": "",
+"n": 26
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(128 + 45 + 72 + 55\\)",
+"id": "Jumlahkan dengan cara termudah: \\(128 + 45 + 72 + 55\\)",
+"ans": 300,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(128 + 72 = 200\\) and \\(45 + 55 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(128 + 72 = 200\\) dan \\(45 + 55 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(128 + 45 + 72 + 55 = 128 + 72 + 45 + 55\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(128 + 45 + 72 + 55 = 128 + 72 + 45 + 55\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((128 + 72) + (45 + 55)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((128 + 72) + (45 + 55)\\)."
+},
+{
+"en": "Work out both brackets: \\(200 + 100\\).",
+"id": "Hitung kedua kurung: \\(200 + 100\\)."
+},
+{
+"en": "Add them: \\(200 + 100 = 300\\).",
+"id": "Jumlahkan: \\(200 + 100 = 300\\)."
+},
+{
+"en": "So the answer is \\(300\\).",
+"id": "Jadi jawabannya adalah \\(300\\)."
+}
+],
+"emoji": "",
+"n": 27
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(250 + 86 + 150 + 14\\)",
+"id": "Jumlahkan dengan cara termudah: \\(250 + 86 + 150 + 14\\)",
+"ans": 500,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(250 + 150 = 400\\) and \\(86 + 14 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(250 + 150 = 400\\) dan \\(86 + 14 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(250 + 86 + 150 + 14 = 250 + 150 + 86 + 14\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(250 + 86 + 150 + 14 = 250 + 150 + 86 + 14\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((250 + 150) + (86 + 14)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((250 + 150) + (86 + 14)\\)."
+},
+{
+"en": "Work out both brackets: \\(400 + 100\\).",
+"id": "Hitung kedua kurung: \\(400 + 100\\)."
+},
+{
+"en": "Add them: \\(400 + 100 = 500\\).",
+"id": "Jumlahkan: \\(400 + 100 = 500\\)."
+},
+{
+"en": "So the answer is \\(500\\).",
+"id": "Jadi jawabannya adalah \\(500\\)."
+}
+],
+"emoji": "",
+"n": 28
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(317 + 60 + 83 + 140\\)",
+"id": "Jumlahkan dengan cara termudah: \\(317 + 60 + 83 + 140\\)",
+"ans": 600,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(317 + 83 = 400\\) and \\(60 + 140 = 200\\).",
+"id": "Cari pasangan bersahabat. \\(317 + 83 = 400\\) dan \\(60 + 140 = 200\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(317 + 60 + 83 + 140 = 317 + 83 + 60 + 140\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(317 + 60 + 83 + 140 = 317 + 83 + 60 + 140\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((317 + 83) + (60 + 140)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((317 + 83) + (60 + 140)\\)."
+},
+{
+"en": "Work out both brackets: \\(400 + 200\\).",
+"id": "Hitung kedua kurung: \\(400 + 200\\)."
+},
+{
+"en": "Add them: \\(400 + 200 = 600\\).",
+"id": "Jumlahkan: \\(400 + 200 = 600\\)."
+},
+{
+"en": "So the answer is \\(600\\).",
+"id": "Jadi jawabannya adalah \\(600\\)."
+}
+],
+"emoji": "",
+"n": 29
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(95 + 230 + 105 + 170\\)",
+"id": "Jumlahkan dengan cara termudah: \\(95 + 230 + 105 + 170\\)",
+"ans": 600,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(95 + 105 = 200\\) and \\(230 + 170 = 400\\).",
+"id": "Cari pasangan bersahabat. \\(95 + 105 = 200\\) dan \\(230 + 170 = 400\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(95 + 230 + 105 + 170 = 95 + 105 + 230 + 170\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(95 + 230 + 105 + 170 = 95 + 105 + 230 + 170\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((95 + 105) + (230 + 170)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((95 + 105) + (230 + 170)\\)."
+},
+{
+"en": "Work out both brackets: \\(200 + 400\\).",
+"id": "Hitung kedua kurung: \\(200 + 400\\)."
+},
+{
+"en": "Add them: \\(200 + 400 = 600\\).",
+"id": "Jumlahkan: \\(200 + 400 = 600\\)."
+},
+{
+"en": "So the answer is \\(600\\).",
+"id": "Jadi jawabannya adalah \\(600\\)."
+}
+],
+"emoji": "",
+"n": 30
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(46 + 275 + 54 + 125\\)",
+"id": "Jumlahkan dengan cara termudah: \\(46 + 275 + 54 + 125\\)",
+"ans": 500,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(46 + 54 = 100\\) and \\(275 + 125 = 400\\).",
+"id": "Cari pasangan bersahabat. \\(46 + 54 = 100\\) dan \\(275 + 125 = 400\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(46 + 275 + 54 + 125 = 46 + 54 + 275 + 125\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(46 + 275 + 54 + 125 = 46 + 54 + 275 + 125\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((46 + 54) + (275 + 125)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((46 + 54) + (275 + 125)\\)."
+},
+{
+"en": "Work out both brackets: \\(100 + 400\\).",
+"id": "Hitung kedua kurung: \\(100 + 400\\)."
+},
+{
+"en": "Add them: \\(100 + 400 = 500\\).",
+"id": "Jumlahkan: \\(100 + 400 = 500\\)."
+},
+{
+"en": "So the answer is \\(500\\).",
+"id": "Jadi jawabannya adalah \\(500\\)."
+}
+],
+"emoji": "",
+"n": 31
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(380 + 29 + 220 + 71\\)",
+"id": "Jumlahkan dengan cara termudah: \\(380 + 29 + 220 + 71\\)",
+"ans": 700,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(380 + 220 = 600\\) and \\(29 + 71 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(380 + 220 = 600\\) dan \\(29 + 71 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(380 + 29 + 220 + 71 = 380 + 220 + 29 + 71\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(380 + 29 + 220 + 71 = 380 + 220 + 29 + 71\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((380 + 220) + (29 + 71)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((380 + 220) + (29 + 71)\\)."
+},
+{
+"en": "Work out both brackets: \\(600 + 100\\).",
+"id": "Hitung kedua kurung: \\(600 + 100\\)."
+},
+{
+"en": "Add them: \\(600 + 100 = 700\\).",
+"id": "Jumlahkan: \\(600 + 100 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 32
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(156 + 90 + 44 + 210\\)",
+"id": "Jumlahkan dengan cara termudah: \\(156 + 90 + 44 + 210\\)",
+"ans": 500,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(156 + 44 = 200\\) and \\(90 + 210 = 300\\).",
+"id": "Cari pasangan bersahabat. \\(156 + 44 = 200\\) dan \\(90 + 210 = 300\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(156 + 90 + 44 + 210 = 156 + 44 + 90 + 210\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(156 + 90 + 44 + 210 = 156 + 44 + 90 + 210\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((156 + 44) + (90 + 210)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((156 + 44) + (90 + 210)\\)."
+},
+{
+"en": "Work out both brackets: \\(200 + 300\\).",
+"id": "Hitung kedua kurung: \\(200 + 300\\)."
+},
+{
+"en": "Add them: \\(200 + 300 = 500\\).",
+"id": "Jumlahkan: \\(200 + 300 = 500\\)."
+},
+{
+"en": "So the answer is \\(500\\).",
+"id": "Jadi jawabannya adalah \\(500\\)."
+}
+],
+"emoji": "",
+"n": 33
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(68 + 450 + 132 + 50\\)",
+"id": "Jumlahkan dengan cara termudah: \\(68 + 450 + 132 + 50\\)",
+"ans": 700,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(68 + 132 = 200\\) and \\(450 + 50 = 500\\).",
+"id": "Cari pasangan bersahabat. \\(68 + 132 = 200\\) dan \\(450 + 50 = 500\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(68 + 450 + 132 + 50 = 68 + 132 + 450 + 50\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(68 + 450 + 132 + 50 = 68 + 132 + 450 + 50\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((68 + 132) + (450 + 50)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((68 + 132) + (450 + 50)\\)."
+},
+{
+"en": "Work out both brackets: \\(200 + 500\\).",
+"id": "Hitung kedua kurung: \\(200 + 500\\)."
+},
+{
+"en": "Add them: \\(200 + 500 = 700\\).",
+"id": "Jumlahkan: \\(200 + 500 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 34
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(285 + 37 + 115 + 63\\)",
+"id": "Jumlahkan dengan cara termudah: \\(285 + 37 + 115 + 63\\)",
+"ans": 500,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(285 + 115 = 400\\) and \\(37 + 63 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(285 + 115 = 400\\) dan \\(37 + 63 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(285 + 37 + 115 + 63 = 285 + 115 + 37 + 63\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(285 + 37 + 115 + 63 = 285 + 115 + 37 + 63\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((285 + 115) + (37 + 63)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((285 + 115) + (37 + 63)\\)."
+},
+{
+"en": "Work out both brackets: \\(400 + 100\\).",
+"id": "Hitung kedua kurung: \\(400 + 100\\)."
+},
+{
+"en": "Add them: \\(400 + 100 = 500\\).",
+"id": "Jumlahkan: \\(400 + 100 = 500\\)."
+},
+{
+"en": "So the answer is \\(500\\).",
+"id": "Jadi jawabannya adalah \\(500\\)."
+}
+],
+"emoji": "",
+"n": 35
+},
+{
+"sub": 3,
+"en": "Add in the easiest way: \\(720 + 48 + 280 + 52\\)",
+"id": "Jumlahkan dengan cara termudah: \\(720 + 48 + 280 + 52\\)",
+"ans": 1100,
+"steps": [
+{
+"en": "Hunt for friendly pairs. \\(720 + 280 = 1000\\) and \\(48 + 52 = 100\\).",
+"id": "Cari pasangan bersahabat. \\(720 + 280 = 1000\\) dan \\(48 + 52 = 100\\)."
+},
+{
+"en": "Use the commutative law to move the pairs next to each other: \\(720 + 48 + 280 + 52 = 720 + 280 + 48 + 52\\).",
+"id": "Gunakan hukum komutatif untuk memindahkan pasangan agar berdekatan: \\(720 + 48 + 280 + 52 = 720 + 280 + 48 + 52\\)."
+},
+{
+"en": "Use the associative law to put brackets around each pair: \\((720 + 280) + (48 + 52)\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung pada tiap pasangan: \\((720 + 280) + (48 + 52)\\)."
+},
+{
+"en": "Work out both brackets: \\(1000 + 100\\).",
+"id": "Hitung kedua kurung: \\(1000 + 100\\)."
+},
+{
+"en": "Add them: \\(1000 + 100 = 1100\\).",
+"id": "Jumlahkan: \\(1000 + 100 = 1100\\)."
+},
+{
+"en": "So the answer is \\(1100\\).",
+"id": "Jadi jawabannya adalah \\(1100\\)."
+}
+],
+"emoji": "",
+"n": 36
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(4 \\times 9 \\times 25\\)",
+"id": "Kalikan dengan menukar urutan: \\(4 \\times 9 \\times 25\\)",
+"ans": 900,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(4 \\times 25 = 100\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(4 \\times 25 = 100\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(9\\) and \\(25\\): \\(4 \\times 9 \\times 25 = 4 \\times 25 \\times 9\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(9\\) dan \\(25\\): \\(4 \\times 9 \\times 25 = 4 \\times 25 \\times 9\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(4 \\times 25 = 100\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(4 \\times 25 = 100\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(100 \\times 9 = 900\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(100 \\times 9 = 900\\)."
+},
+{
+"en": "So the answer is \\(900\\).",
+"id": "Jadi jawabannya adalah \\(900\\)."
+}
+],
+"emoji": "",
+"n": 37
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(2 \\times 17 \\times 50\\)",
+"id": "Kalikan dengan menukar urutan: \\(2 \\times 17 \\times 50\\)",
+"ans": 1700,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(2 \\times 50 = 100\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(2 \\times 50 = 100\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(17\\) and \\(50\\): \\(2 \\times 17 \\times 50 = 2 \\times 50 \\times 17\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(17\\) dan \\(50\\): \\(2 \\times 17 \\times 50 = 2 \\times 50 \\times 17\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(2 \\times 50 = 100\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(2 \\times 50 = 100\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(100 \\times 17 = 1700\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(100 \\times 17 = 1700\\)."
+},
+{
+"en": "So the answer is \\(1700\\).",
+"id": "Jadi jawabannya adalah \\(1700\\)."
+}
+],
+"emoji": "",
+"n": 38
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(5 \\times 13 \\times 20\\)",
+"id": "Kalikan dengan menukar urutan: \\(5 \\times 13 \\times 20\\)",
+"ans": 1300,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(5 \\times 20 = 100\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(5 \\times 20 = 100\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(13\\) and \\(20\\): \\(5 \\times 13 \\times 20 = 5 \\times 20 \\times 13\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(13\\) dan \\(20\\): \\(5 \\times 13 \\times 20 = 5 \\times 20 \\times 13\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(5 \\times 20 = 100\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(5 \\times 20 = 100\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(100 \\times 13 = 1300\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(100 \\times 13 = 1300\\)."
+},
+{
+"en": "So the answer is \\(1300\\).",
+"id": "Jadi jawabannya adalah \\(1300\\)."
+}
+],
+"emoji": "",
+"n": 39
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(8 \\times 7 \\times 125\\)",
+"id": "Kalikan dengan menukar urutan: \\(8 \\times 7 \\times 125\\)",
+"ans": 7000,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(8 \\times 125 = 1000\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(8 \\times 125 = 1000\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(7\\) and \\(125\\): \\(8 \\times 7 \\times 125 = 8 \\times 125 \\times 7\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(7\\) dan \\(125\\): \\(8 \\times 7 \\times 125 = 8 \\times 125 \\times 7\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(8 \\times 125 = 1000\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(8 \\times 125 = 1000\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(1000 \\times 7 = 7000\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(1000 \\times 7 = 7000\\)."
+},
+{
+"en": "So the answer is \\(7000\\).",
+"id": "Jadi jawabannya adalah \\(7000\\)."
+}
+],
+"emoji": "",
+"n": 40
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(25 \\times 6 \\times 4\\)",
+"id": "Kalikan dengan menukar urutan: \\(25 \\times 6 \\times 4\\)",
+"ans": 600,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(25 \\times 4 = 100\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(25 \\times 4 = 100\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(6\\) and \\(4\\): \\(25 \\times 6 \\times 4 = 25 \\times 4 \\times 6\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(6\\) dan \\(4\\): \\(25 \\times 6 \\times 4 = 25 \\times 4 \\times 6\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(25 \\times 4 = 100\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(25 \\times 4 = 100\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(100 \\times 6 = 600\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(100 \\times 6 = 600\\)."
+},
+{
+"en": "So the answer is \\(600\\).",
+"id": "Jadi jawabannya adalah \\(600\\)."
+}
+],
+"emoji": "",
+"n": 41
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(2 \\times 19 \\times 500\\)",
+"id": "Kalikan dengan menukar urutan: \\(2 \\times 19 \\times 500\\)",
+"ans": 19000,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(2 \\times 500 = 1000\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(2 \\times 500 = 1000\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(19\\) and \\(500\\): \\(2 \\times 19 \\times 500 = 2 \\times 500 \\times 19\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(19\\) dan \\(500\\): \\(2 \\times 19 \\times 500 = 2 \\times 500 \\times 19\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(2 \\times 500 = 1000\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(2 \\times 500 = 1000\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(1000 \\times 19 = 19000\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(1000 \\times 19 = 19000\\)."
+},
+{
+"en": "So the answer is \\(19000\\).",
+"id": "Jadi jawabannya adalah \\(19000\\)."
+}
+],
+"emoji": "",
+"n": 42
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(4 \\times 12 \\times 50\\)",
+"id": "Kalikan dengan menukar urutan: \\(4 \\times 12 \\times 50\\)",
+"ans": 2400,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(4 \\times 50 = 200\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(4 \\times 50 = 200\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(12\\) and \\(50\\): \\(4 \\times 12 \\times 50 = 4 \\times 50 \\times 12\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(12\\) dan \\(50\\): \\(4 \\times 12 \\times 50 = 4 \\times 50 \\times 12\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(4 \\times 50 = 200\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(4 \\times 50 = 200\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(200 \\times 12 = 2400\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(200 \\times 12 = 2400\\)."
+},
+{
+"en": "So the answer is \\(2400\\).",
+"id": "Jadi jawabannya adalah \\(2400\\)."
+}
+],
+"emoji": "",
+"n": 43
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(5 \\times 23 \\times 40\\)",
+"id": "Kalikan dengan menukar urutan: \\(5 \\times 23 \\times 40\\)",
+"ans": 4600,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(5 \\times 40 = 200\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(5 \\times 40 = 200\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(23\\) and \\(40\\): \\(5 \\times 23 \\times 40 = 5 \\times 40 \\times 23\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(23\\) dan \\(40\\): \\(5 \\times 23 \\times 40 = 5 \\times 40 \\times 23\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(5 \\times 40 = 200\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(5 \\times 40 = 200\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(200 \\times 23 = 4600\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(200 \\times 23 = 4600\\)."
+},
+{
+"en": "So the answer is \\(4600\\).",
+"id": "Jadi jawabannya adalah \\(4600\\)."
+}
+],
+"emoji": "",
+"n": 44
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(25 \\times 7 \\times 8\\)",
+"id": "Kalikan dengan menukar urutan: \\(25 \\times 7 \\times 8\\)",
+"ans": 1400,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(25 \\times 8 = 200\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(25 \\times 8 = 200\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(7\\) and \\(8\\): \\(25 \\times 7 \\times 8 = 25 \\times 8 \\times 7\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(7\\) dan \\(8\\): \\(25 \\times 7 \\times 8 = 25 \\times 8 \\times 7\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(25 \\times 8 = 200\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(25 \\times 8 = 200\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(200 \\times 7 = 1400\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(200 \\times 7 = 1400\\)."
+},
+{
+"en": "So the answer is \\(1400\\).",
+"id": "Jadi jawabannya adalah \\(1400\\)."
+}
+],
+"emoji": "",
+"n": 45
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(2 \\times 31 \\times 250\\)",
+"id": "Kalikan dengan menukar urutan: \\(2 \\times 31 \\times 250\\)",
+"ans": 15500,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(2 \\times 250 = 500\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(2 \\times 250 = 500\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(31\\) and \\(250\\): \\(2 \\times 31 \\times 250 = 2 \\times 250 \\times 31\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(31\\) dan \\(250\\): \\(2 \\times 31 \\times 250 = 2 \\times 250 \\times 31\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(2 \\times 250 = 500\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(2 \\times 250 = 500\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(500 \\times 31 = 15500\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(500 \\times 31 = 15500\\)."
+},
+{
+"en": "So the answer is \\(15500\\).",
+"id": "Jadi jawabannya adalah \\(15500\\)."
+}
+],
+"emoji": "",
+"n": 46
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(5 \\times 14 \\times 60\\)",
+"id": "Kalikan dengan menukar urutan: \\(5 \\times 14 \\times 60\\)",
+"ans": 4200,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(5 \\times 60 = 300\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(5 \\times 60 = 300\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(14\\) and \\(60\\): \\(5 \\times 14 \\times 60 = 5 \\times 60 \\times 14\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(14\\) dan \\(60\\): \\(5 \\times 14 \\times 60 = 5 \\times 60 \\times 14\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(5 \\times 60 = 300\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(5 \\times 60 = 300\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(300 \\times 14 = 4200\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(300 \\times 14 = 4200\\)."
+},
+{
+"en": "So the answer is \\(4200\\).",
+"id": "Jadi jawabannya adalah \\(4200\\)."
+}
+],
+"emoji": "",
+"n": 47
+},
+{
+"sub": 4,
+"en": "Multiply by changing the order: \\(8 \\times 9 \\times 25\\)",
+"id": "Kalikan dengan menukar urutan: \\(8 \\times 9 \\times 25\\)",
+"ans": 1800,
+"steps": [
+{
+"en": "Look for two factors that make a round number. Here \\(8 \\times 25 = 200\\).",
+"id": "Cari dua faktor yang hasilnya bilangan bulat. Di sini \\(8 \\times 25 = 200\\)."
+},
+{
+"en": "The commutative law of multiplication lets us swap the positions of \\(9\\) and \\(25\\): \\(8 \\times 9 \\times 25 = 8 \\times 25 \\times 9\\).",
+"id": "Hukum komutatif perkalian memperbolehkan kita menukar posisi \\(9\\) dan \\(25\\): \\(8 \\times 9 \\times 25 = 8 \\times 25 \\times 9\\)."
+},
+{
+"en": "Multiply the friendly pair first: \\(8 \\times 25 = 200\\).",
+"id": "Kalikan pasangan bersahabat lebih dahulu: \\(8 \\times 25 = 200\\)."
+},
+{
+"en": "Then multiply by the factor that is left: \\(200 \\times 9 = 1800\\).",
+"id": "Lalu kalikan dengan faktor yang tersisa: \\(200 \\times 9 = 1800\\)."
+},
+{
+"en": "So the answer is \\(1800\\).",
+"id": "Jadi jawabannya adalah \\(1800\\)."
+}
+],
+"emoji": "",
+"n": 48
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(9 \\times 4 \\times 25\\)",
+"id": "Kalikan dengan mengelompokkan: \\(9 \\times 4 \\times 25\\)",
+"ans": 900,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(4 \\times 25 = 100\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(4 \\times 25 = 100\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(9 \\times 4 \\times 25 = 9 \\times (4 \\times 25)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(9 \\times 4 \\times 25 = 9 \\times (4 \\times 25)\\)."
+},
+{
+"en": "Work out the bracket first: \\(4 \\times 25 = 100\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(4 \\times 25 = 100\\)."
+},
+{
+"en": "Now multiply: \\(9 \\times 100 = 900\\).",
+"id": "Sekarang kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "So the answer is \\(900\\).",
+"id": "Jadi jawabannya adalah \\(900\\)."
+}
+],
+"emoji": "",
+"n": 49
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(7 \\times 2 \\times 50\\)",
+"id": "Kalikan dengan mengelompokkan: \\(7 \\times 2 \\times 50\\)",
+"ans": 700,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(2 \\times 50 = 100\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(2 \\times 50 = 100\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(7 \\times 2 \\times 50 = 7 \\times (2 \\times 50)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(7 \\times 2 \\times 50 = 7 \\times (2 \\times 50)\\)."
+},
+{
+"en": "Work out the bracket first: \\(2 \\times 50 = 100\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(2 \\times 50 = 100\\)."
+},
+{
+"en": "Now multiply: \\(7 \\times 100 = 700\\).",
+"id": "Sekarang kalikan: \\(7 \\times 100 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 50
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(13 \\times 5 \\times 20\\)",
+"id": "Kalikan dengan mengelompokkan: \\(13 \\times 5 \\times 20\\)",
+"ans": 1300,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(5 \\times 20 = 100\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(5 \\times 20 = 100\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(13 \\times 5 \\times 20 = 13 \\times (5 \\times 20)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(13 \\times 5 \\times 20 = 13 \\times (5 \\times 20)\\)."
+},
+{
+"en": "Work out the bracket first: \\(5 \\times 20 = 100\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(5 \\times 20 = 100\\)."
+},
+{
+"en": "Now multiply: \\(13 \\times 100 = 1300\\).",
+"id": "Sekarang kalikan: \\(13 \\times 100 = 1300\\)."
+},
+{
+"en": "So the answer is \\(1300\\).",
+"id": "Jadi jawabannya adalah \\(1300\\)."
+}
+],
+"emoji": "",
+"n": 51
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(6 \\times 8 \\times 125\\)",
+"id": "Kalikan dengan mengelompokkan: \\(6 \\times 8 \\times 125\\)",
+"ans": 6000,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(8 \\times 125 = 1000\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(8 \\times 125 = 1000\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(6 \\times 8 \\times 125 = 6 \\times (8 \\times 125)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(6 \\times 8 \\times 125 = 6 \\times (8 \\times 125)\\)."
+},
+{
+"en": "Work out the bracket first: \\(8 \\times 125 = 1000\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(8 \\times 125 = 1000\\)."
+},
+{
+"en": "Now multiply: \\(6 \\times 1000 = 6000\\).",
+"id": "Sekarang kalikan: \\(6 \\times 1000 = 6000\\)."
+},
+{
+"en": "So the answer is \\(6000\\).",
+"id": "Jadi jawabannya adalah \\(6000\\)."
+}
+],
+"emoji": "",
+"n": 52
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(17 \\times 4 \\times 250\\)",
+"id": "Kalikan dengan mengelompokkan: \\(17 \\times 4 \\times 250\\)",
+"ans": 17000,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(4 \\times 250 = 1000\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(4 \\times 250 = 1000\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(17 \\times 4 \\times 250 = 17 \\times (4 \\times 250)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(17 \\times 4 \\times 250 = 17 \\times (4 \\times 250)\\)."
+},
+{
+"en": "Work out the bracket first: \\(4 \\times 250 = 1000\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(4 \\times 250 = 1000\\)."
+},
+{
+"en": "Now multiply: \\(17 \\times 1000 = 17000\\).",
+"id": "Sekarang kalikan: \\(17 \\times 1000 = 17000\\)."
+},
+{
+"en": "So the answer is \\(17000\\).",
+"id": "Jadi jawabannya adalah \\(17000\\)."
+}
+],
+"emoji": "",
+"n": 53
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(23 \\times 2 \\times 500\\)",
+"id": "Kalikan dengan mengelompokkan: \\(23 \\times 2 \\times 500\\)",
+"ans": 23000,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(2 \\times 500 = 1000\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(2 \\times 500 = 1000\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(23 \\times 2 \\times 500 = 23 \\times (2 \\times 500)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(23 \\times 2 \\times 500 = 23 \\times (2 \\times 500)\\)."
+},
+{
+"en": "Work out the bracket first: \\(2 \\times 500 = 1000\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(2 \\times 500 = 1000\\)."
+},
+{
+"en": "Now multiply: \\(23 \\times 1000 = 23000\\).",
+"id": "Sekarang kalikan: \\(23 \\times 1000 = 23000\\)."
+},
+{
+"en": "So the answer is \\(23000\\).",
+"id": "Jadi jawabannya adalah \\(23000\\)."
+}
+],
+"emoji": "",
+"n": 54
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(12 \\times 5 \\times 40\\)",
+"id": "Kalikan dengan mengelompokkan: \\(12 \\times 5 \\times 40\\)",
+"ans": 2400,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(5 \\times 40 = 200\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(5 \\times 40 = 200\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(12 \\times 5 \\times 40 = 12 \\times (5 \\times 40)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(12 \\times 5 \\times 40 = 12 \\times (5 \\times 40)\\)."
+},
+{
+"en": "Work out the bracket first: \\(5 \\times 40 = 200\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(5 \\times 40 = 200\\)."
+},
+{
+"en": "Now multiply: \\(12 \\times 200 = 2400\\).",
+"id": "Sekarang kalikan: \\(12 \\times 200 = 2400\\)."
+},
+{
+"en": "So the answer is \\(2400\\).",
+"id": "Jadi jawabannya adalah \\(2400\\)."
+}
+],
+"emoji": "",
+"n": 55
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(15 \\times 4 \\times 50\\)",
+"id": "Kalikan dengan mengelompokkan: \\(15 \\times 4 \\times 50\\)",
+"ans": 3000,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(4 \\times 50 = 200\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(4 \\times 50 = 200\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(15 \\times 4 \\times 50 = 15 \\times (4 \\times 50)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(15 \\times 4 \\times 50 = 15 \\times (4 \\times 50)\\)."
+},
+{
+"en": "Work out the bracket first: \\(4 \\times 50 = 200\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(4 \\times 50 = 200\\)."
+},
+{
+"en": "Now multiply: \\(15 \\times 200 = 3000\\).",
+"id": "Sekarang kalikan: \\(15 \\times 200 = 3000\\)."
+},
+{
+"en": "So the answer is \\(3000\\).",
+"id": "Jadi jawabannya adalah \\(3000\\)."
+}
+],
+"emoji": "",
+"n": 56
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(21 \\times 8 \\times 25\\)",
+"id": "Kalikan dengan mengelompokkan: \\(21 \\times 8 \\times 25\\)",
+"ans": 4200,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(8 \\times 25 = 200\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(8 \\times 25 = 200\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(21 \\times 8 \\times 25 = 21 \\times (8 \\times 25)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(21 \\times 8 \\times 25 = 21 \\times (8 \\times 25)\\)."
+},
+{
+"en": "Work out the bracket first: \\(8 \\times 25 = 200\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(8 \\times 25 = 200\\)."
+},
+{
+"en": "Now multiply: \\(21 \\times 200 = 4200\\).",
+"id": "Sekarang kalikan: \\(21 \\times 200 = 4200\\)."
+},
+{
+"en": "So the answer is \\(4200\\).",
+"id": "Jadi jawabannya adalah \\(4200\\)."
+}
+],
+"emoji": "",
+"n": 57
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(14 \\times 2 \\times 150\\)",
+"id": "Kalikan dengan mengelompokkan: \\(14 \\times 2 \\times 150\\)",
+"ans": 4200,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(2 \\times 150 = 300\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(2 \\times 150 = 300\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(14 \\times 2 \\times 150 = 14 \\times (2 \\times 150)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(14 \\times 2 \\times 150 = 14 \\times (2 \\times 150)\\)."
+},
+{
+"en": "Work out the bracket first: \\(2 \\times 150 = 300\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(2 \\times 150 = 300\\)."
+},
+{
+"en": "Now multiply: \\(14 \\times 300 = 4200\\).",
+"id": "Sekarang kalikan: \\(14 \\times 300 = 4200\\)."
+},
+{
+"en": "So the answer is \\(4200\\).",
+"id": "Jadi jawabannya adalah \\(4200\\)."
+}
+],
+"emoji": "",
+"n": 58
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(18 \\times 5 \\times 60\\)",
+"id": "Kalikan dengan mengelompokkan: \\(18 \\times 5 \\times 60\\)",
+"ans": 5400,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(5 \\times 60 = 300\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(5 \\times 60 = 300\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(18 \\times 5 \\times 60 = 18 \\times (5 \\times 60)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(18 \\times 5 \\times 60 = 18 \\times (5 \\times 60)\\)."
+},
+{
+"en": "Work out the bracket first: \\(5 \\times 60 = 300\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(5 \\times 60 = 300\\)."
+},
+{
+"en": "Now multiply: \\(18 \\times 300 = 5400\\).",
+"id": "Sekarang kalikan: \\(18 \\times 300 = 5400\\)."
+},
+{
+"en": "So the answer is \\(5400\\).",
+"id": "Jadi jawabannya adalah \\(5400\\)."
+}
+],
+"emoji": "",
+"n": 59
+},
+{
+"sub": 5,
+"en": "Multiply by grouping: \\(11 \\times 25 \\times 8\\)",
+"id": "Kalikan dengan mengelompokkan: \\(11 \\times 25 \\times 8\\)",
+"ans": 2200,
+"steps": [
+{
+"en": "The last two factors are friendly: \\(25 \\times 8 = 200\\), a round number.",
+"id": "Dua faktor terakhir bersahabat: \\(25 \\times 8 = 200\\), sebuah bilangan bulat."
+},
+{
+"en": "The associative law of multiplication lets us choose which two to multiply first, using brackets: \\(11 \\times 25 \\times 8 = 11 \\times (25 \\times 8)\\).",
+"id": "Hukum asosiatif perkalian memperbolehkan kita memilih dua faktor mana yang dikalikan lebih dulu, dengan tanda kurung: \\(11 \\times 25 \\times 8 = 11 \\times (25 \\times 8)\\)."
+},
+{
+"en": "Work out the bracket first: \\(25 \\times 8 = 200\\).",
+"id": "Kerjakan isi kurung lebih dahulu: \\(25 \\times 8 = 200\\)."
+},
+{
+"en": "Now multiply: \\(11 \\times 200 = 2200\\).",
+"id": "Sekarang kalikan: \\(11 \\times 200 = 2200\\)."
+},
+{
+"en": "So the answer is \\(2200\\).",
+"id": "Jadi jawabannya adalah \\(2200\\)."
+}
+],
+"emoji": "",
+"n": 60
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(36 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(36 \\times 25\\)",
+"ans": 900,
+"steps": [
+{
+"en": "Split \\(36\\) into two factors so that one of them pairs nicely with \\(25\\): \\(36 = 4 \\times 9\\).",
+"id": "Pecah \\(36\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(36 = 4 \\times 9\\)."
+},
+{
+"en": "Rewrite the question: \\(36 \\times 25 = 4 \\times 9 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(36 \\times 25 = 4 \\times 9 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(9 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(9 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(9 \\times (4 \\times 25) = 9 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(9 \\times (4 \\times 25) = 9 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(9 \\times 100 = 900\\).",
+"id": "Kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "So the answer is \\(900\\).",
+"id": "Jadi jawabannya adalah \\(900\\)."
+}
+],
+"emoji": "",
+"n": 61
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(24 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(24 \\times 25\\)",
+"ans": 600,
+"steps": [
+{
+"en": "Split \\(24\\) into two factors so that one of them pairs nicely with \\(25\\): \\(24 = 4 \\times 6\\).",
+"id": "Pecah \\(24\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(24 = 4 \\times 6\\)."
+},
+{
+"en": "Rewrite the question: \\(24 \\times 25 = 4 \\times 6 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(24 \\times 25 = 4 \\times 6 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(6 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(6 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(6 \\times (4 \\times 25) = 6 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(6 \\times (4 \\times 25) = 6 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(6 \\times 100 = 600\\).",
+"id": "Kalikan: \\(6 \\times 100 = 600\\)."
+},
+{
+"en": "So the answer is \\(600\\).",
+"id": "Jadi jawabannya adalah \\(600\\)."
+}
+],
+"emoji": "",
+"n": 62
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(16 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(16 \\times 25\\)",
+"ans": 400,
+"steps": [
+{
+"en": "Split \\(16\\) into two factors so that one of them pairs nicely with \\(25\\): \\(16 = 4 \\times 4\\).",
+"id": "Pecah \\(16\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(16 = 4 \\times 4\\)."
+},
+{
+"en": "Rewrite the question: \\(16 \\times 25 = 4 \\times 4 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(16 \\times 25 = 4 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(4 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(4 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(4 \\times (4 \\times 25) = 4 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(4 \\times (4 \\times 25) = 4 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(4 \\times 100 = 400\\).",
+"id": "Kalikan: \\(4 \\times 100 = 400\\)."
+},
+{
+"en": "So the answer is \\(400\\).",
+"id": "Jadi jawabannya adalah \\(400\\)."
+}
+],
+"emoji": "",
+"n": 63
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(32 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(32 \\times 25\\)",
+"ans": 800,
+"steps": [
+{
+"en": "Split \\(32\\) into two factors so that one of them pairs nicely with \\(25\\): \\(32 = 4 \\times 8\\).",
+"id": "Pecah \\(32\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(32 = 4 \\times 8\\)."
+},
+{
+"en": "Rewrite the question: \\(32 \\times 25 = 4 \\times 8 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(32 \\times 25 = 4 \\times 8 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(8 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(8 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(8 \\times (4 \\times 25) = 8 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(8 \\times (4 \\times 25) = 8 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(8 \\times 100 = 800\\).",
+"id": "Kalikan: \\(8 \\times 100 = 800\\)."
+},
+{
+"en": "So the answer is \\(800\\).",
+"id": "Jadi jawabannya adalah \\(800\\)."
+}
+],
+"emoji": "",
+"n": 64
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(48 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(48 \\times 25\\)",
+"ans": 1200,
+"steps": [
+{
+"en": "Split \\(48\\) into two factors so that one of them pairs nicely with \\(25\\): \\(48 = 4 \\times 12\\).",
+"id": "Pecah \\(48\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(48 = 4 \\times 12\\)."
+},
+{
+"en": "Rewrite the question: \\(48 \\times 25 = 4 \\times 12 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(48 \\times 25 = 4 \\times 12 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(12 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(12 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(12 \\times (4 \\times 25) = 12 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(12 \\times (4 \\times 25) = 12 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(12 \\times 100 = 1200\\).",
+"id": "Kalikan: \\(12 \\times 100 = 1200\\)."
+},
+{
+"en": "So the answer is \\(1200\\).",
+"id": "Jadi jawabannya adalah \\(1200\\)."
+}
+],
+"emoji": "",
+"n": 65
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(14 \\times 50\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(14 \\times 50\\)",
+"ans": 700,
+"steps": [
+{
+"en": "Split \\(14\\) into two factors so that one of them pairs nicely with \\(50\\): \\(14 = 2 \\times 7\\).",
+"id": "Pecah \\(14\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(50\\): \\(14 = 2 \\times 7\\)."
+},
+{
+"en": "Rewrite the question: \\(14 \\times 50 = 2 \\times 7 \\times 50\\).",
+"id": "Tulis ulang soalnya: \\(14 \\times 50 = 2 \\times 7 \\times 50\\)."
+},
+{
+"en": "Use the commutative law to put \\(2\\) next to \\(50\\): \\(7 \\times 2 \\times 50\\).",
+"id": "Gunakan hukum komutatif agar \\(2\\) berdekatan dengan \\(50\\): \\(7 \\times 2 \\times 50\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(7 \\times (2 \\times 50) = 7 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(7 \\times (2 \\times 50) = 7 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(7 \\times 100 = 700\\).",
+"id": "Kalikan: \\(7 \\times 100 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 66
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(18 \\times 50\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(18 \\times 50\\)",
+"ans": 900,
+"steps": [
+{
+"en": "Split \\(18\\) into two factors so that one of them pairs nicely with \\(50\\): \\(18 = 2 \\times 9\\).",
+"id": "Pecah \\(18\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(50\\): \\(18 = 2 \\times 9\\)."
+},
+{
+"en": "Rewrite the question: \\(18 \\times 50 = 2 \\times 9 \\times 50\\).",
+"id": "Tulis ulang soalnya: \\(18 \\times 50 = 2 \\times 9 \\times 50\\)."
+},
+{
+"en": "Use the commutative law to put \\(2\\) next to \\(50\\): \\(9 \\times 2 \\times 50\\).",
+"id": "Gunakan hukum komutatif agar \\(2\\) berdekatan dengan \\(50\\): \\(9 \\times 2 \\times 50\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(9 \\times (2 \\times 50) = 9 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(9 \\times (2 \\times 50) = 9 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(9 \\times 100 = 900\\).",
+"id": "Kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "So the answer is \\(900\\).",
+"id": "Jadi jawabannya adalah \\(900\\)."
+}
+],
+"emoji": "",
+"n": 67
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(24 \\times 125\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(24 \\times 125\\)",
+"ans": 3000,
+"steps": [
+{
+"en": "Split \\(24\\) into two factors so that one of them pairs nicely with \\(125\\): \\(24 = 8 \\times 3\\).",
+"id": "Pecah \\(24\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(125\\): \\(24 = 8 \\times 3\\)."
+},
+{
+"en": "Rewrite the question: \\(24 \\times 125 = 8 \\times 3 \\times 125\\).",
+"id": "Tulis ulang soalnya: \\(24 \\times 125 = 8 \\times 3 \\times 125\\)."
+},
+{
+"en": "Use the commutative law to put \\(8\\) next to \\(125\\): \\(3 \\times 8 \\times 125\\).",
+"id": "Gunakan hukum komutatif agar \\(8\\) berdekatan dengan \\(125\\): \\(3 \\times 8 \\times 125\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(3 \\times (8 \\times 125) = 3 \\times 1000\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(3 \\times (8 \\times 125) = 3 \\times 1000\\)."
+},
+{
+"en": "Multiply: \\(3 \\times 1000 = 3000\\).",
+"id": "Kalikan: \\(3 \\times 1000 = 3000\\)."
+},
+{
+"en": "So the answer is \\(3000\\).",
+"id": "Jadi jawabannya adalah \\(3000\\)."
+}
+],
+"emoji": "",
+"n": 68
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(16 \\times 125\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(16 \\times 125\\)",
+"ans": 2000,
+"steps": [
+{
+"en": "Split \\(16\\) into two factors so that one of them pairs nicely with \\(125\\): \\(16 = 8 \\times 2\\).",
+"id": "Pecah \\(16\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(125\\): \\(16 = 8 \\times 2\\)."
+},
+{
+"en": "Rewrite the question: \\(16 \\times 125 = 8 \\times 2 \\times 125\\).",
+"id": "Tulis ulang soalnya: \\(16 \\times 125 = 8 \\times 2 \\times 125\\)."
+},
+{
+"en": "Use the commutative law to put \\(8\\) next to \\(125\\): \\(2 \\times 8 \\times 125\\).",
+"id": "Gunakan hukum komutatif agar \\(8\\) berdekatan dengan \\(125\\): \\(2 \\times 8 \\times 125\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(2 \\times (8 \\times 125) = 2 \\times 1000\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(2 \\times (8 \\times 125) = 2 \\times 1000\\)."
+},
+{
+"en": "Multiply: \\(2 \\times 1000 = 2000\\).",
+"id": "Kalikan: \\(2 \\times 1000 = 2000\\)."
+},
+{
+"en": "So the answer is \\(2000\\).",
+"id": "Jadi jawabannya adalah \\(2000\\)."
+}
+],
+"emoji": "",
+"n": 69
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(45 \\times 20\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(45 \\times 20\\)",
+"ans": 900,
+"steps": [
+{
+"en": "Split \\(45\\) into two factors so that one of them pairs nicely with \\(20\\): \\(45 = 5 \\times 9\\).",
+"id": "Pecah \\(45\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(20\\): \\(45 = 5 \\times 9\\)."
+},
+{
+"en": "Rewrite the question: \\(45 \\times 20 = 5 \\times 9 \\times 20\\).",
+"id": "Tulis ulang soalnya: \\(45 \\times 20 = 5 \\times 9 \\times 20\\)."
+},
+{
+"en": "Use the commutative law to put \\(5\\) next to \\(20\\): \\(9 \\times 5 \\times 20\\).",
+"id": "Gunakan hukum komutatif agar \\(5\\) berdekatan dengan \\(20\\): \\(9 \\times 5 \\times 20\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(9 \\times (5 \\times 20) = 9 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(9 \\times (5 \\times 20) = 9 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(9 \\times 100 = 900\\).",
+"id": "Kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "So the answer is \\(900\\).",
+"id": "Jadi jawabannya adalah \\(900\\)."
+}
+],
+"emoji": "",
+"n": 70
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(35 \\times 20\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(35 \\times 20\\)",
+"ans": 700,
+"steps": [
+{
+"en": "Split \\(35\\) into two factors so that one of them pairs nicely with \\(20\\): \\(35 = 5 \\times 7\\).",
+"id": "Pecah \\(35\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(20\\): \\(35 = 5 \\times 7\\)."
+},
+{
+"en": "Rewrite the question: \\(35 \\times 20 = 5 \\times 7 \\times 20\\).",
+"id": "Tulis ulang soalnya: \\(35 \\times 20 = 5 \\times 7 \\times 20\\)."
+},
+{
+"en": "Use the commutative law to put \\(5\\) next to \\(20\\): \\(7 \\times 5 \\times 20\\).",
+"id": "Gunakan hukum komutatif agar \\(5\\) berdekatan dengan \\(20\\): \\(7 \\times 5 \\times 20\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(7 \\times (5 \\times 20) = 7 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(7 \\times (5 \\times 20) = 7 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(7 \\times 100 = 700\\).",
+"id": "Kalikan: \\(7 \\times 100 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 71
+},
+{
+"sub": 6,
+"en": "Make it easy, then multiply: \\(28 \\times 25\\)",
+"id": "Buat jadi mudah, lalu kalikan: \\(28 \\times 25\\)",
+"ans": 700,
+"steps": [
+{
+"en": "Split \\(28\\) into two factors so that one of them pairs nicely with \\(25\\): \\(28 = 4 \\times 7\\).",
+"id": "Pecah \\(28\\) menjadi dua faktor agar salah satunya cocok dipasangkan dengan \\(25\\): \\(28 = 4 \\times 7\\)."
+},
+{
+"en": "Rewrite the question: \\(28 \\times 25 = 4 \\times 7 \\times 25\\).",
+"id": "Tulis ulang soalnya: \\(28 \\times 25 = 4 \\times 7 \\times 25\\)."
+},
+{
+"en": "Use the commutative law to put \\(4\\) next to \\(25\\): \\(7 \\times 4 \\times 25\\).",
+"id": "Gunakan hukum komutatif agar \\(4\\) berdekatan dengan \\(25\\): \\(7 \\times 4 \\times 25\\)."
+},
+{
+"en": "Use the associative law to bracket them: \\(7 \\times (4 \\times 25) = 7 \\times 100\\).",
+"id": "Gunakan hukum asosiatif untuk memberi tanda kurung: \\(7 \\times (4 \\times 25) = 7 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(7 \\times 100 = 700\\).",
+"id": "Kalikan: \\(7 \\times 100 = 700\\)."
+},
+{
+"en": "So the answer is \\(700\\).",
+"id": "Jadi jawabannya adalah \\(700\\)."
+}
+],
+"emoji": "",
+"n": 72
+},
+{
+"sub": 7,
+"en": "Use the distributive law: \\(110 \\times 18\\)",
+"id": "Gunakan hukum distributif: \\(110 \\times 18\\)",
+"ans": 1980,
+"steps": [
+{
+"en": "Split \\(18\\) into tens and ones: \\(18 = 10 + 8\\).",
+"id": "Pecah \\(18\\) menjadi puluhan dan satuan: \\(18 = 10 + 8\\)."
+},
+{
+"en": "The distributive law says \\(18\\) groups of \\(110\\) is the same as \\(10\\) groups of \\(110\\) plus \\(8\\) groups of \\(110\\): \\(110 \\times 18 = 110 \\times 10 + 110 \\times 8\\).",
+"id": "Hukum distributif menyatakan \\(18\\) kelompok \\(110\\) sama dengan \\(10\\) kelompok \\(110\\) ditambah \\(8\\) kelompok \\(110\\): \\(110 \\times 18 = 110 \\times 10 + 110 \\times 8\\)."
+},
+{
+"en": "Work out each part: \\(110 \\times 10 = 1100\\) and \\(110 \\times 8 = 880\\).",
+"id": "Hitung tiap bagian: \\(110 \\times 10 = 1100\\) dan \\(110 \\times 8 = 880\\)."
+},
+{
+"en": "Add the two parts: \\(1100 + 880 = 1980\\).",
+"id": "Jumlahkan kedua bagian: \\(1100 + 880 = 1980\\)."
+},
+{
+"en": "So the answer is \\(1980\\).",
+"id": "Jadi jawabannya adalah \\(1980\\)."
+}
+],
+"emoji": "",
+"n": 73
+},
+{
+"sub": 7,
+"en": "Use the distributive law: \\(120 \\times 23\\)",
+"id": "Gunakan hukum distributif: \\(120 \\times 23\\)",
+"ans": 2760,
+"steps": [
+{
+"en": "Split \\(23\\) into tens and ones: \\(23 = 20 + 3\\).",
+"id": "Pecah \\(23\\) menjadi puluhan dan satuan: \\(23 = 20 + 3\\)."
+},
+{
+"en": "The distributive law says \\(23\\) groups of \\(120\\) is the same as \\(20\\) groups of \\(120\\) plus \\(3\\) groups of \\(120\\): \\(120 \\times 23 = 120 \\times 20 + 120 \\times 3\\).",
+"id": "Hukum distributif menyatakan \\(23\\) kelompok \\(120\\) sama dengan \\(20\\) kelompok \\(120\\) ditambah \\(3\\) kelompok \\(120\\): \\(120 \\times 23 = 120 \\times 20 + 120 \\times 3\\)."
+},
+{
+"en": "Work out each part: \\(120 \\times 20 = 2400\\) and \\(120 \\times 3 = 360\\).",
+"id": "Hitung tiap bagian: \\(120 \\times 20 = 2400\\) dan \\(120 \\times 3 = 360\\)."
+},
+{
+"en": "Add the two parts: \\(2400 + 360 = 2760\\).",
+"id": "Jumlahkan kedua bagian: \\(2400 + 360 = 2760\\)."
+},
+{
+"en": "So the answer is \\(2760\\).",
+"id": "Jadi jawabannya adalah \\(2760\\)."
+}
+],
+"emoji": "",
+"n": 74
+},
+{
+"sub": 7,
+"en": "Use the distributive law: \\(15 \\times 24\\)",
+"id": "Gunakan hukum distributif: \\(15 \\times 24\\)",
+"ans": 360,
+"steps": [
+{
+"en": "Split \\(24\\) into tens and ones: \\(24 = 20 + 4\\).",
+"id": "Pecah \\(24\\) menjadi puluhan dan satuan: \\(24 = 20 + 4\\)."
+},
+{
+"en": "The distributive law says \\(24\\) groups of \\(15\\) is the same as \\(20\\) groups of \\(15\\) plus \\(4\\) groups of \\(15\\): \\(15 \\times 24 = 15 \\times 20 + 15 \\times 4\\).",
+"id": "Hukum distributif menyatakan \\(24\\) kelompok \\(15\\) sama dengan \\(20\\) kelompok \\(15\\) ditambah \\(4\\) kelompok \\(15\\): \\(15 \\times 24 = 15 \\times 20 + 15 \\times 4\\)."
+},
+{
+"en": "Work out each part: \\(15 \\times 20 = 300\\) and \\(15 \\times 4 = 60\\).",
+"id": "Hitung tiap bagian: \\(15 \\times 20 = 300\\) dan \\(15 \\times 4 = 60\\)."
+},
+{
+"en": "Add the two parts: \\(300 + 60 = 360\\).",
+"id": "Jumlahkan kedua bagian: \\(300 + 60 = 360\\)."
+},
+{
+"en": "So the answer is \\(360\\).",
+"id": "Jadi jawabannya adalah \\(360\\)."
+}
+],
+"emoji": "",
+"n": 75
+},
+{
+"sub": 7,
+"en": "Use the distributive law: \\(32 \\times 12\\)",
+"id": "Gunakan hukum distributif: \\(32 \\times 12\\)",
+"ans": 384,
+"steps": [
+{
+"en": "Split \\(12\\) into tens and ones: \\(12 = 10 + 2\\).",
+"id": "Pecah \\(12\\) menjadi puluhan dan satuan: \\(12 = 10 + 2\\)."
+},
+{
+"en": "The distributive law says \\(12\\) groups of \\(32\\) is the same as \\(10\\) groups of \\(32\\) plus \\(2\\) groups of \\(32\\): \\(32 \\times 12 = 32 \\times 10 + 32 \\times 2\\).",
+"id": "Hukum distributif menyatakan \\(12\\) kelompok \\(32\\) sama dengan \\(10\\) kelompok \\(32\\) ditambah \\(2\\) kelompok \\(32\\): \\(32 \\times 12 = 32 \\times 10 + 32 \\times 2\\)."
+},
+{
+"en": "Work out each part: \\(32 \\times 10 = 320\\) and \\(32 \\times 2 = 64\\).",
+"id": "Hitung tiap bagian: \\(32 \\times 10 = 320\\) dan \\(32 \\times 2 = 64\\)."
+},
+{
+"en": "Add the two parts: \\(320 + 64 = 384\\).",
+"id": "Jumlahkan kedua bagian: \\(320 + 64 = 384\\)."
+},
+{
+"en": "So the answer is \\(384\\).",
+"id": "Jadi jawabannya adalah \\(384\\)."
+}
+],
+"emoji": "",
+"n": 76
+},
+{
+"sub": 7,
+"en": "Use the distributive law: \\(45 \\times 13\\)",
+"id": "Gunakan hukum distributif: \\(45 \\times 13\\)",
+"ans": 585,
+"steps": [
+{
+"en": "Split \\(13\\) into tens and ones: \\(13 = 10 + 3\\).",
+"id": "Pecah \\(13\\) menjadi puluhan dan satuan: \\(13 = 10 + 3\\)."
+},
+{
+"en": "The distributive law says \\(13\\) groups of \\(45\\) is the same as \\(10\\) groups of \\(45\\) plus \\(3\\) groups of \\(45\\): \\(45 \\times 13 = 45 \\times 10 + 45 \\times 3\\).",
+"id": "Hukum distributif menyatakan \\(13\\) kelompok \\(45\\) sama dengan \\(10\\) kelompok \\(45\\) ditambah \\(3\\) kelompok \\(45\\): \\(45 \\times 13 = 45 \\times 10 + 45 \\times 3\\)."
+},
+{
+"en": "Work out each part: \\(45 \\times 10 = 450\\) and \\(45 \\times 3 = 135\\).",
+"id": "Hitung tiap bagian: \\(45 \\times 10 = 450\\) dan \\(45 \\times 3 = 135\\)."
+},
+{
+"en": "Add the two parts: \\(450 + 135 = 585\\).",
+"id": "Jumlahkan kedua bagian: \\(450 + 135 = 585\\)."
+},
+{
+"en": "So the answer is \\(585\\).",
+"id": "Jadi jawabannya adalah \\(585\\)."
+}
+],
+"emoji": "",
+"n": 77
+},
+{
+"sub": 7,
+"en": "Use a friendly number: \\(99 \\times 7\\)",
+"id": "Gunakan bilangan bersahabat: \\(99 \\times 7\\)",
+"ans": 693,
+"steps": [
+{
+"en": "\\(99\\) is close to the round number \\(100\\): \\(99 = 100 - 1\\).",
+"id": "\\(99\\) dekat dengan bilangan bulat \\(100\\): \\(99 = 100 - 1\\)."
+},
+{
+"en": "The distributive law lets us share the \\(7\\) across both parts: \\(99 \\times 7 = (100 - 1) \\times 7 = 100 \\times 7 - 1 \\times 7\\).",
+"id": "Hukum distributif memperbolehkan kita membagikan \\(7\\) ke kedua bagian: \\(99 \\times 7 = (100 - 1) \\times 7 = 100 \\times 7 - 1 \\times 7\\)."
+},
+{
+"en": "Work out each part: \\(100 \\times 7 = 700\\) and \\(1 \\times 7 = 7\\).",
+"id": "Hitung tiap bagian: \\(100 \\times 7 = 700\\) dan \\(1 \\times 7 = 7\\)."
+},
+{
+"en": "Now subtract the second part: \\(700 - 7 = 693\\).",
+"id": "Sekarang mengurangkan bagian kedua: \\(700 - 7 = 693\\)."
+},
+{
+"en": "So the answer is \\(693\\).",
+"id": "Jadi jawabannya adalah \\(693\\)."
+}
+],
+"emoji": "",
+"n": 78
+},
+{
+"sub": 7,
+"en": "Use a friendly number: \\(98 \\times 6\\)",
+"id": "Gunakan bilangan bersahabat: \\(98 \\times 6\\)",
+"ans": 588,
+"steps": [
+{
+"en": "\\(98\\) is close to the round number \\(100\\): \\(98 = 100 - 2\\).",
+"id": "\\(98\\) dekat dengan bilangan bulat \\(100\\): \\(98 = 100 - 2\\)."
+},
+{
+"en": "The distributive law lets us share the \\(6\\) across both parts: \\(98 \\times 6 = (100 - 2) \\times 6 = 100 \\times 6 - 2 \\times 6\\).",
+"id": "Hukum distributif memperbolehkan kita membagikan \\(6\\) ke kedua bagian: \\(98 \\times 6 = (100 - 2) \\times 6 = 100 \\times 6 - 2 \\times 6\\)."
+},
+{
+"en": "Work out each part: \\(100 \\times 6 = 600\\) and \\(2 \\times 6 = 12\\).",
+"id": "Hitung tiap bagian: \\(100 \\times 6 = 600\\) dan \\(2 \\times 6 = 12\\)."
+},
+{
+"en": "Now subtract the second part: \\(600 - 12 = 588\\).",
+"id": "Sekarang mengurangkan bagian kedua: \\(600 - 12 = 588\\)."
+},
+{
+"en": "So the answer is \\(588\\).",
+"id": "Jadi jawabannya adalah \\(588\\)."
+}
+],
+"emoji": "",
+"n": 79
+},
+{
+"sub": 7,
+"en": "Use a friendly number: \\(199 \\times 4\\)",
+"id": "Gunakan bilangan bersahabat: \\(199 \\times 4\\)",
+"ans": 796,
+"steps": [
+{
+"en": "\\(199\\) is close to the round number \\(200\\): \\(199 = 200 - 1\\).",
+"id": "\\(199\\) dekat dengan bilangan bulat \\(200\\): \\(199 = 200 - 1\\)."
+},
+{
+"en": "The distributive law lets us share the \\(4\\) across both parts: \\(199 \\times 4 = (200 - 1) \\times 4 = 200 \\times 4 - 1 \\times 4\\).",
+"id": "Hukum distributif memperbolehkan kita membagikan \\(4\\) ke kedua bagian: \\(199 \\times 4 = (200 - 1) \\times 4 = 200 \\times 4 - 1 \\times 4\\)."
+},
+{
+"en": "Work out each part: \\(200 \\times 4 = 800\\) and \\(1 \\times 4 = 4\\).",
+"id": "Hitung tiap bagian: \\(200 \\times 4 = 800\\) dan \\(1 \\times 4 = 4\\)."
+},
+{
+"en": "Now subtract the second part: \\(800 - 4 = 796\\).",
+"id": "Sekarang mengurangkan bagian kedua: \\(800 - 4 = 796\\)."
+},
+{
+"en": "So the answer is \\(796\\).",
+"id": "Jadi jawabannya adalah \\(796\\)."
+}
+],
+"emoji": "",
+"n": 80
+},
+{
+"sub": 7,
+"en": "Use a friendly number: \\(49 \\times 8\\)",
+"id": "Gunakan bilangan bersahabat: \\(49 \\times 8\\)",
+"ans": 392,
+"steps": [
+{
+"en": "\\(49\\) is close to the round number \\(50\\): \\(49 = 50 - 1\\).",
+"id": "\\(49\\) dekat dengan bilangan bulat \\(50\\): \\(49 = 50 - 1\\)."
+},
+{
+"en": "The distributive law lets us share the \\(8\\) across both parts: \\(49 \\times 8 = (50 - 1) \\times 8 = 50 \\times 8 - 1 \\times 8\\).",
+"id": "Hukum distributif memperbolehkan kita membagikan \\(8\\) ke kedua bagian: \\(49 \\times 8 = (50 - 1) \\times 8 = 50 \\times 8 - 1 \\times 8\\)."
+},
+{
+"en": "Work out each part: \\(50 \\times 8 = 400\\) and \\(1 \\times 8 = 8\\).",
+"id": "Hitung tiap bagian: \\(50 \\times 8 = 400\\) dan \\(1 \\times 8 = 8\\)."
+},
+{
+"en": "Now subtract the second part: \\(400 - 8 = 392\\).",
+"id": "Sekarang mengurangkan bagian kedua: \\(400 - 8 = 392\\)."
+},
+{
+"en": "So the answer is \\(392\\).",
+"id": "Jadi jawabannya adalah \\(392\\)."
+}
+],
+"emoji": "",
+"n": 81
+},
+{
+"sub": 7,
+"en": "Use a friendly number: \\(102 \\times 7\\)",
+"id": "Gunakan bilangan bersahabat: \\(102 \\times 7\\)",
+"ans": 714,
+"steps": [
+{
+"en": "\\(102\\) is close to the round number \\(100\\): \\(102 = 100 + 2\\).",
+"id": "\\(102\\) dekat dengan bilangan bulat \\(100\\): \\(102 = 100 + 2\\)."
+},
+{
+"en": "The distributive law lets us share the \\(7\\) across both parts: \\(102 \\times 7 = (100 + 2) \\times 7 = 100 \\times 7 + 2 \\times 7\\).",
+"id": "Hukum distributif memperbolehkan kita membagikan \\(7\\) ke kedua bagian: \\(102 \\times 7 = (100 + 2) \\times 7 = 100 \\times 7 + 2 \\times 7\\)."
+},
+{
+"en": "Work out each part: \\(100 \\times 7 = 700\\) and \\(2 \\times 7 = 14\\).",
+"id": "Hitung tiap bagian: \\(100 \\times 7 = 700\\) dan \\(2 \\times 7 = 14\\)."
+},
+{
+"en": "Now add the second part: \\(700 + 14 = 714\\).",
+"id": "Sekarang menambahkan bagian kedua: \\(700 + 14 = 714\\)."
+},
+{
+"en": "So the answer is \\(714\\).",
+"id": "Jadi jawabannya adalah \\(714\\)."
+}
+],
+"emoji": "",
+"n": 82
+},
+{
+"sub": 7,
+"en": "Use the distributive law backwards: \\(17 \\times 8 + 17 \\times 2\\)",
+"id": "Gunakan hukum distributif secara terbalik: \\(17 \\times 8 + 17 \\times 2\\)",
+"ans": 170,
+"steps": [
+{
+"en": "Both parts share the same factor \\(17\\).",
+"id": "Kedua bagian memiliki faktor yang sama, yaitu \\(17\\)."
+},
+{
+"en": "Take \\(17\\) outside a bracket: \\(17 \\times 8 + 17 \\times 2 = 17 \\times (8 + 2)\\).",
+"id": "Keluarkan \\(17\\) dari tanda kurung: \\(17 \\times 8 + 17 \\times 2 = 17 \\times (8 + 2)\\)."
+},
+{
+"en": "Work out the bracket: \\(8 + 2 = 10\\).",
+"id": "Hitung isi kurung: \\(8 + 2 = 10\\)."
+},
+{
+"en": "Multiply: \\(17 \\times 10 = 170\\).",
+"id": "Kalikan: \\(17 \\times 10 = 170\\)."
+},
+{
+"en": "So the answer is \\(170\\).",
+"id": "Jadi jawabannya adalah \\(170\\)."
+}
+],
+"emoji": "",
+"n": 83
+},
+{
+"sub": 7,
+"en": "Use the distributive law backwards: \\(36 \\times 7 + 36 \\times 3\\)",
+"id": "Gunakan hukum distributif secara terbalik: \\(36 \\times 7 + 36 \\times 3\\)",
+"ans": 360,
+"steps": [
+{
+"en": "Both parts share the same factor \\(36\\).",
+"id": "Kedua bagian memiliki faktor yang sama, yaitu \\(36\\)."
+},
+{
+"en": "Take \\(36\\) outside a bracket: \\(36 \\times 7 + 36 \\times 3 = 36 \\times (7 + 3)\\).",
+"id": "Keluarkan \\(36\\) dari tanda kurung: \\(36 \\times 7 + 36 \\times 3 = 36 \\times (7 + 3)\\)."
+},
+{
+"en": "Work out the bracket: \\(7 + 3 = 10\\).",
+"id": "Hitung isi kurung: \\(7 + 3 = 10\\)."
+},
+{
+"en": "Multiply: \\(36 \\times 10 = 360\\).",
+"id": "Kalikan: \\(36 \\times 10 = 360\\)."
+},
+{
+"en": "So the answer is \\(360\\).",
+"id": "Jadi jawabannya adalah \\(360\\)."
+}
+],
+"emoji": "",
+"n": 84
+},
+{
+"sub": 7,
+"en": "Use the distributive law backwards: \\(25 \\times 13 - 25 \\times 3\\)",
+"id": "Gunakan hukum distributif secara terbalik: \\(25 \\times 13 - 25 \\times 3\\)",
+"ans": 250,
+"steps": [
+{
+"en": "Both parts share the same factor \\(25\\).",
+"id": "Kedua bagian memiliki faktor yang sama, yaitu \\(25\\)."
+},
+{
+"en": "Take \\(25\\) outside a bracket: \\(25 \\times 13 - 25 \\times 3 = 25 \\times (13 - 3)\\).",
+"id": "Keluarkan \\(25\\) dari tanda kurung: \\(25 \\times 13 - 25 \\times 3 = 25 \\times (13 - 3)\\)."
+},
+{
+"en": "Work out the bracket: \\(13 - 3 = 10\\).",
+"id": "Hitung isi kurung: \\(13 - 3 = 10\\)."
+},
+{
+"en": "Multiply: \\(25 \\times 10 = 250\\).",
+"id": "Kalikan: \\(25 \\times 10 = 250\\)."
+},
+{
+"en": "So the answer is \\(250\\).",
+"id": "Jadi jawabannya adalah \\(250\\)."
+}
+],
+"emoji": "",
+"n": 85
+},
+{
+"sub": 7,
+"en": "Use the distributive law backwards: \\(48 \\times 9 + 48\\)",
+"id": "Gunakan hukum distributif secara terbalik: \\(48 \\times 9 + 48\\)",
+"ans": 480,
+"steps": [
+{
+"en": "Both parts share the same factor \\(48\\). (remember \\(48\\) on its own means \\(48 \\times 1\\))",
+"id": "Kedua bagian memiliki faktor yang sama, yaitu \\(48\\). (ingat \\(48\\) sendirian berarti \\(48 \\times 1\\))"
+},
+{
+"en": "Take \\(48\\) outside a bracket: \\(48 \\times 9 + 48 = 48 \\times (9 + 1)\\).",
+"id": "Keluarkan \\(48\\) dari tanda kurung: \\(48 \\times 9 + 48 = 48 \\times (9 + 1)\\)."
+},
+{
+"en": "Work out the bracket: \\(9 + 1 = 10\\).",
+"id": "Hitung isi kurung: \\(9 + 1 = 10\\)."
+},
+{
+"en": "Multiply: \\(48 \\times 10 = 480\\).",
+"id": "Kalikan: \\(48 \\times 10 = 480\\)."
+},
+{
+"en": "So the answer is \\(480\\).",
+"id": "Jadi jawabannya adalah \\(480\\)."
+}
+],
+"emoji": "",
+"n": 86
+},
+{
+"sub": 8,
+"en": "Wesley has 243 books. Eric has 158 books and Joe has 57 books. How many books do they have altogether?",
+"id": "Wesley memiliki 243 buku. Eric memiliki 158 buku dan Joe memiliki 57 buku. Berapa banyak buku mereka seluruhnya?",
+"ans": 458,
+"steps": [
+{
+"en": "Write the sum: \\(243 + 158 + 57\\).",
+"id": "Tulis penjumlahannya: \\(243 + 158 + 57\\)."
+},
+{
+"en": "Look for a friendly pair: \\(243 + 57 = 300\\).",
+"id": "Cari pasangan bersahabat: \\(243 + 57 = 300\\)."
+},
+{
+"en": "Use the commutative law to swap: \\(243 + 57 + 158\\).",
+"id": "Gunakan hukum komutatif untuk menukar: \\(243 + 57 + 158\\)."
+},
+{
+"en": "Add: \\(300 + 158 = 458\\).",
+"id": "Jumlahkan: \\(300 + 158 = 458\\)."
+},
+{
+"en": "They have 458 books altogether.",
+"id": "Mereka memiliki 458 buku seluruhnya."
+}
+],
+"emoji": "📚",
+"n": 87
+},
+{
+"sub": 8,
+"en": "Strawberries are sold in packs of 16. Natalie bought 25 packs for her pastry shop. How many strawberries did she buy altogether?",
+"id": "Stroberi dijual dalam kemasan berisi 16 buah. Natalie membeli 25 kemasan untuk toko kuenya. Berapa banyak stroberi yang ia beli seluruhnya?",
+"ans": 400,
+"steps": [
+{
+"en": "Write the multiplication: \\(16 \\times 25\\).",
+"id": "Tulis perkaliannya: \\(16 \\times 25\\)."
+},
+{
+"en": "Split 16 so that one factor pairs with 25: \\(16 = 4 \\times 4\\).",
+"id": "Pecah 16 agar salah satu faktornya cocok dengan 25: \\(16 = 4 \\times 4\\)."
+},
+{
+"en": "Rewrite and group: \\(4 \\times (4 \\times 25) = 4 \\times 100\\).",
+"id": "Tulis ulang dan kelompokkan: \\(4 \\times (4 \\times 25) = 4 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(4 \\times 100 = 400\\).",
+"id": "Kalikan: \\(4 \\times 100 = 400\\)."
+},
+{
+"en": "She bought 400 strawberries.",
+"id": "Ia membeli 400 stroberi."
+}
+],
+"emoji": "🍓",
+"n": 88
+},
+{
+"sub": 8,
+"en": "For every 10 books Jayden sold, he got $25. He sold 180 books in the morning, 118 books in the afternoon and 182 books at night. How much did he get in all?",
+"id": "Untuk setiap 10 buku yang terjual, Jayden mendapat $25. Ia menjual 180 buku pada pagi hari, 118 buku pada siang hari, dan 182 buku pada malam hari. Berapa total uang yang ia dapatkan?",
+"ans": 1200,
+"steps": [
+{
+"en": "First find the total number of books: \\(180 + 118 + 182\\).",
+"id": "Pertama cari jumlah seluruh buku: \\(180 + 118 + 182\\)."
+},
+{
+"en": "Use the associative law, because \\(118 + 182 = 300\\): \\(180 + (118 + 182) = 180 + 300 = 480\\).",
+"id": "Gunakan hukum asosiatif, karena \\(118 + 182 = 300\\): \\(180 + (118 + 182) = 180 + 300 = 480\\)."
+},
+{
+"en": "Find how many groups of 10 books there are: \\(480 \\div 10 = 48\\) groups.",
+"id": "Cari ada berapa kelompok berisi 10 buku: \\(480 \\div 10 = 48\\) kelompok."
+},
+{
+"en": "Each group gives $25, so multiply: \\(48 \\times 25\\). Split \\(48 = 4 \\times 12\\), then \\(12 \\times (4 \\times 25) = 12 \\times 100 = 1200\\).",
+"id": "Setiap kelompok menghasilkan $25, jadi kalikan: \\(48 \\times 25\\). Pecah \\(48 = 4 \\times 12\\), lalu \\(12 \\times (4 \\times 25) = 12 \\times 100 = 1200\\)."
+},
+{
+"en": "He got $1200 in all.",
+"id": "Ia mendapatkan $1200 seluruhnya."
+}
+],
+"emoji": "💵",
+"n": 89
+},
+{
+"sub": 8,
+"en": "In a school hall, the seats are arranged in rows of 36. There are 25 rows. How many seats are there altogether?",
+"id": "Di sebuah aula sekolah, kursi disusun dalam baris berisi 36 kursi. Terdapat 25 baris. Berapa banyak kursi seluruhnya?",
+"ans": 900,
+"steps": [
+{
+"en": "Write the multiplication: \\(36 \\times 25\\).",
+"id": "Tulis perkaliannya: \\(36 \\times 25\\)."
+},
+{
+"en": "Split 36 into friendly factors: \\(36 = 4 \\times 9\\).",
+"id": "Pecah 36 menjadi faktor bersahabat: \\(36 = 4 \\times 9\\)."
+},
+{
+"en": "Rewrite and group: \\(9 \\times (4 \\times 25) = 9 \\times 100\\).",
+"id": "Tulis ulang dan kelompokkan: \\(9 \\times (4 \\times 25) = 9 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(9 \\times 100 = 900\\).",
+"id": "Kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "There are 900 seats altogether.",
+"id": "Terdapat 900 kursi seluruhnya."
+}
+],
+"emoji": "🎭",
+"n": 90
+},
+{
+"sub": 8,
+"en": "A container holds 110 ml of honey. There are 18 such containers. How many millilitres of honey are there altogether?",
+"id": "Sebuah wadah berisi 110 ml madu. Terdapat 18 wadah seperti itu. Berapa mililiter madu seluruhnya?",
+"ans": 1980,
+"steps": [
+{
+"en": "Write the multiplication: \\(110 \\times 18\\).",
+"id": "Tulis perkaliannya: \\(110 \\times 18\\)."
+},
+{
+"en": "Split 18 into tens and ones: \\(18 = 10 + 8\\).",
+"id": "Pecah 18 menjadi puluhan dan satuan: \\(18 = 10 + 8\\)."
+},
+{
+"en": "Use the distributive law: \\(110 \\times 18 = 110 \\times 10 + 110 \\times 8\\).",
+"id": "Gunakan hukum distributif: \\(110 \\times 18 = 110 \\times 10 + 110 \\times 8\\)."
+},
+{
+"en": "Work out each part: \\(110 \\times 10 = 1100\\) and \\(110 \\times 8 = 880\\).",
+"id": "Hitung tiap bagian: \\(110 \\times 10 = 1100\\) dan \\(110 \\times 8 = 880\\)."
+},
+{
+"en": "Add: \\(1100 + 880 = 1980\\).",
+"id": "Jumlahkan: \\(1100 + 880 = 1980\\)."
+},
+{
+"en": "There are 1980 ml of honey altogether.",
+"id": "Terdapat 1980 ml madu seluruhnya."
+}
+],
+"emoji": "🍯",
+"n": 91
+},
+{
+"sub": 8,
+"en": "A factory produces 183 knives, 450 spoons and 250 forks a day. How many pieces of cutlery does the factory produce in a day?",
+"id": "Sebuah pabrik memproduksi 183 pisau, 450 sendok, dan 250 garpu setiap hari. Berapa banyak alat makan yang diproduksi pabrik itu dalam sehari?",
+"ans": 883,
+"steps": [
+{
+"en": "Write the sum: \\(183 + 450 + 250\\).",
+"id": "Tulis penjumlahannya: \\(183 + 450 + 250\\)."
+},
+{
+"en": "The last two are friendly: \\(450 + 250 = 700\\).",
+"id": "Dua bilangan terakhir bersahabat: \\(450 + 250 = 700\\)."
+},
+{
+"en": "Use the associative law: \\(183 + (450 + 250) = 183 + 700\\).",
+"id": "Gunakan hukum asosiatif: \\(183 + (450 + 250) = 183 + 700\\)."
+},
+{
+"en": "Add: \\(183 + 700 = 883\\).",
+"id": "Jumlahkan: \\(183 + 700 = 883\\)."
+},
+{
+"en": "The factory produces 883 pieces of cutlery a day.",
+"id": "Pabrik itu memproduksi 883 alat makan sehari."
+}
+],
+"emoji": "🍴",
+"n": 92
+},
+{
+"sub": 8,
+"en": "There are 35 motorcycles, 178 cars and 65 vans in a car park. Find the total number of vehicles in the car park.",
+"id": "Terdapat 35 sepeda motor, 178 mobil, dan 65 van di sebuah tempat parkir. Tentukan jumlah seluruh kendaraan di tempat parkir itu.",
+"ans": 278,
+"steps": [
+{
+"en": "Write the sum: \\(35 + 178 + 65\\).",
+"id": "Tulis penjumlahannya: \\(35 + 178 + 65\\)."
+},
+{
+"en": "Find the friendly pair: \\(35 + 65 = 100\\).",
+"id": "Cari pasangan bersahabat: \\(35 + 65 = 100\\)."
+},
+{
+"en": "Use the commutative law to swap the order: \\(35 + 65 + 178\\).",
+"id": "Gunakan hukum komutatif untuk menukar urutan: \\(35 + 65 + 178\\)."
+},
+{
+"en": "Add: \\(100 + 178 = 278\\).",
+"id": "Jumlahkan: \\(100 + 178 = 278\\)."
+},
+{
+"en": "There are 278 vehicles in the car park.",
+"id": "Terdapat 278 kendaraan di tempat parkir itu."
+}
+],
+"emoji": "🚗",
+"n": 93
+},
+{
+"sub": 8,
+"en": "A shop sells 125 red pens, 268 blue pens and 75 black pens. How many pens does the shop sell altogether?",
+"id": "Sebuah toko menjual 125 pulpen merah, 268 pulpen biru, dan 75 pulpen hitam. Berapa banyak pulpen yang terjual seluruhnya?",
+"ans": 468,
+"steps": [
+{
+"en": "Write the sum: \\(125 + 268 + 75\\).",
+"id": "Tulis penjumlahannya: \\(125 + 268 + 75\\)."
+},
+{
+"en": "Find the friendly pair: \\(125 + 75 = 200\\).",
+"id": "Cari pasangan bersahabat: \\(125 + 75 = 200\\)."
+},
+{
+"en": "Use the commutative law to swap the order: \\(125 + 75 + 268\\).",
+"id": "Gunakan hukum komutatif untuk menukar urutan: \\(125 + 75 + 268\\)."
+},
+{
+"en": "Add: \\(200 + 268 = 468\\).",
+"id": "Jumlahkan: \\(200 + 268 = 468\\)."
+},
+{
+"en": "The shop sells 468 pens altogether.",
+"id": "Toko itu menjual 468 pulpen seluruhnya."
+}
+],
+"emoji": "🖊️",
+"n": 94
+},
+{
+"sub": 8,
+"en": "A teacher buys 24 boxes of crayons. Each box holds 25 crayons. How many crayons are there in total?",
+"id": "Seorang guru membeli 24 kotak krayon. Setiap kotak berisi 25 krayon. Berapa jumlah krayon seluruhnya?",
+"ans": 600,
+"steps": [
+{
+"en": "Write the multiplication: \\(24 \\times 25\\).",
+"id": "Tulis perkaliannya: \\(24 \\times 25\\)."
+},
+{
+"en": "Split 24 into friendly factors: \\(24 = 4 \\times 6\\).",
+"id": "Pecah 24 menjadi faktor bersahabat: \\(24 = 4 \\times 6\\)."
+},
+{
+"en": "Rewrite and group: \\(6 \\times (4 \\times 25) = 6 \\times 100\\).",
+"id": "Tulis ulang dan kelompokkan: \\(6 \\times (4 \\times 25) = 6 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(6 \\times 100 = 600\\).",
+"id": "Kalikan: \\(6 \\times 100 = 600\\)."
+},
+{
+"en": "There are 600 crayons in total.",
+"id": "Terdapat 600 krayon seluruhnya."
+}
+],
+"emoji": "🖍️",
+"n": 95
+},
+{
+"sub": 8,
+"en": "A bus carries 45 passengers on each trip. It makes 20 trips in a week. How many passengers does it carry in a week?",
+"id": "Sebuah bus mengangkut 45 penumpang setiap perjalanan. Bus itu melakukan 20 perjalanan dalam seminggu. Berapa penumpang yang diangkut dalam seminggu?",
+"ans": 900,
+"steps": [
+{
+"en": "Write the multiplication: \\(45 \\times 20\\).",
+"id": "Tulis perkaliannya: \\(45 \\times 20\\)."
+},
+{
+"en": "Split 45 into friendly factors: \\(45 = 5 \\times 9\\).",
+"id": "Pecah 45 menjadi faktor bersahabat: \\(45 = 5 \\times 9\\)."
+},
+{
+"en": "Rewrite and group: \\(9 \\times (5 \\times 20) = 9 \\times 100\\).",
+"id": "Tulis ulang dan kelompokkan: \\(9 \\times (5 \\times 20) = 9 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(9 \\times 100 = 900\\).",
+"id": "Kalikan: \\(9 \\times 100 = 900\\)."
+},
+{
+"en": "The bus carries 900 passengers in a week.",
+"id": "Bus itu mengangkut 900 penumpang dalam seminggu."
+}
+],
+"emoji": "🚌",
+"n": 96
+},
+{
+"sub": 8,
+"en": "A museum ticket costs $12. On Monday 15 adults and 5 children visit. Everyone pays the same price. How much money does the museum collect?",
+"id": "Sebuah tiket museum berharga $12. Pada hari Senin, 15 orang dewasa dan 5 anak berkunjung. Semua membayar harga yang sama. Berapa uang yang terkumpul di museum?",
+"ans": 240,
+"steps": [
+{
+"en": "Write the two parts: \\(12 \\times 15 + 12 \\times 5\\).",
+"id": "Tulis kedua bagiannya: \\(12 \\times 15 + 12 \\times 5\\)."
+},
+{
+"en": "Both parts share the factor 12, so take it outside a bracket: \\(12 \\times (15 + 5)\\).",
+"id": "Kedua bagian memiliki faktor 12, jadi keluarkan dari tanda kurung: \\(12 \\times (15 + 5)\\)."
+},
+{
+"en": "Work out the bracket: \\(15 + 5 = 20\\).",
+"id": "Hitung isi kurung: \\(15 + 5 = 20\\)."
+},
+{
+"en": "Multiply: \\(12 \\times 20 = 240\\).",
+"id": "Kalikan: \\(12 \\times 20 = 240\\)."
+},
+{
+"en": "The museum collects $240.",
+"id": "Museum mengumpulkan $240."
+}
+],
+"emoji": "🎟️",
+"n": 97
+},
+{
+"sub": 8,
+"en": "A farmer plants 99 rows of trees. Each row has 7 trees. How many trees does the farmer plant?",
+"id": "Seorang petani menanam 99 baris pohon. Setiap baris berisi 7 pohon. Berapa banyak pohon yang ditanam petani itu?",
+"ans": 693,
+"steps": [
+{
+"en": "Write the multiplication: \\(99 \\times 7\\).",
+"id": "Tulis perkaliannya: \\(99 \\times 7\\)."
+},
+{
+"en": "99 is close to 100: \\(99 = 100 - 1\\).",
+"id": "99 dekat dengan 100: \\(99 = 100 - 1\\)."
+},
+{
+"en": "Use the distributive law: \\((100 - 1) \\times 7 = 100 \\times 7 - 1 \\times 7\\).",
+"id": "Gunakan hukum distributif: \\((100 - 1) \\times 7 = 100 \\times 7 - 1 \\times 7\\)."
+},
+{
+"en": "Work out each part: \\(100 \\times 7 = 700\\) and \\(1 \\times 7 = 7\\).",
+"id": "Hitung tiap bagian: \\(100 \\times 7 = 700\\) dan \\(1 \\times 7 = 7\\)."
+},
+{
+"en": "Subtract: \\(700 - 7 = 693\\).",
+"id": "Kurangkan: \\(700 - 7 = 693\\)."
+},
+{
+"en": "The farmer plants 693 trees.",
+"id": "Petani itu menanam 693 pohon."
+}
+],
+"emoji": "🌳",
+"n": 98
+},
+{
+"sub": 8,
+"en": "A juice carton holds 120 ml. A café opens 23 cartons in one morning. How many millilitres of juice is that?",
+"id": "Sebuah kotak jus berisi 120 ml. Sebuah kafe membuka 23 kotak dalam satu pagi. Berapa mililiter jus seluruhnya?",
+"ans": 2760,
+"steps": [
+{
+"en": "Write the multiplication: \\(120 \\times 23\\).",
+"id": "Tulis perkaliannya: \\(120 \\times 23\\)."
+},
+{
+"en": "Split 23 into tens and ones: \\(23 = 20 + 3\\).",
+"id": "Pecah 23 menjadi puluhan dan satuan: \\(23 = 20 + 3\\)."
+},
+{
+"en": "Use the distributive law: \\(120 \\times 23 = 120 \\times 20 + 120 \\times 3\\).",
+"id": "Gunakan hukum distributif: \\(120 \\times 23 = 120 \\times 20 + 120 \\times 3\\)."
+},
+{
+"en": "Work out each part: \\(120 \\times 20 = 2400\\) and \\(120 \\times 3 = 360\\).",
+"id": "Hitung tiap bagian: \\(120 \\times 20 = 2400\\) dan \\(120 \\times 3 = 360\\)."
+},
+{
+"en": "Add: \\(2400 + 360 = 2760\\).",
+"id": "Jumlahkan: \\(2400 + 360 = 2760\\)."
+},
+{
+"en": "That is 2760 ml of juice.",
+"id": "Jumlahnya adalah 2760 ml jus."
+}
+],
+"emoji": "🧃",
+"n": 99
+},
+{
+"sub": 8,
+"en": "A warehouse stores 48 sacks of rice. Each sack weighs 25 kg. What is the total mass of the rice?",
+"id": "Sebuah gudang menyimpan 48 karung beras. Setiap karung memiliki berat 25 kg. Berapa total massa beras itu?",
+"ans": 1200,
+"steps": [
+{
+"en": "Write the multiplication: \\(48 \\times 25\\).",
+"id": "Tulis perkaliannya: \\(48 \\times 25\\)."
+},
+{
+"en": "Split 48 into friendly factors: \\(48 = 4 \\times 12\\).",
+"id": "Pecah 48 menjadi faktor bersahabat: \\(48 = 4 \\times 12\\)."
+},
+{
+"en": "Rewrite and group: \\(12 \\times (4 \\times 25) = 12 \\times 100\\).",
+"id": "Tulis ulang dan kelompokkan: \\(12 \\times (4 \\times 25) = 12 \\times 100\\)."
+},
+{
+"en": "Multiply: \\(12 \\times 100 = 1200\\).",
+"id": "Kalikan: \\(12 \\times 100 = 1200\\)."
+},
+{
+"en": "The total mass is 1200 kg.",
+"id": "Total massanya adalah 1200 kg."
+}
+],
+"emoji": "🌾",
+"n": 100
+}
+];
+</script>
+<script>
+(function(){
+  "use strict";
+  var TOTAL_SUBS = 8;
+  var state = { sub:1, lang:true, rules:false, vals:{}, checked:{}, open:{} };
+
+  function tex(el){
+    if (typeof renderMathInElement !== "function") return;
+    try{
+      renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+    }catch(e){}
+  }
+
+  /* ---------- rules modal ---------- */
+  var modal = document.getElementById("rules");
+  document.getElementById("rules-ok").addEventListener("click", function(){
+    state.rules = true; modal.style.display = "none"; snap();
+  });
+
+  /* ---------- language toggle ---------- */
+  var langBtn = document.getElementById("lang-btn");
+  function paintLang(){
+    document.body.classList.toggle("hide-id", !state.lang);
+    langBtn.setAttribute("aria-pressed", String(state.lang));
+    langBtn.textContent = state.lang ? "🇮🇩 Terjemahan: ON" : "🇮🇩 Terjemahan: OFF";
+  }
+  langBtn.addEventListener("click", function(){ state.lang = !state.lang; paintLang(); snap(); });
+
+  /* ---------- step nav ---------- */
+  var steps = document.getElementById("steps");
+  for (var s=1; s<=TOTAL_SUBS; s++){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = s; b.dataset.sub = s;
+    b.setAttribute("aria-label", "Sub-topic " + s);
+    steps.appendChild(b);
+  }
+  steps.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    go(parseInt(b.dataset.sub,10));
+  });
+
+  /* ---------- score ---------- */
+  function correctCount(){
+    var n = 0;
+    for (var k in state.checked){ if (state.checked[k] === true) n++; }
+    return n;
+  }
+  function paintScore(){
+    var c = correctCount();
+    document.getElementById("score").textContent = "⭐ " + c + " / 100";
+    document.getElementById("bar-fill").style.width = c + "%";
+    document.getElementById("done-score").textContent = "Score / Nilai: " + c + " / 100";
+    var btns = steps.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      var sub = i+1;
+      var all = QUESTIONS.filter(function(q){ return q.sub === sub; });
+      var ok = all.every(function(q){ return state.checked[q.n] === true; });
+      btns[i].classList.toggle("done", ok);
+    }
+  }
+
+  /* ---------- render one sub-topic ---------- */
+  var list = document.getElementById("qlist");
+
+  function makeQ(q){
+    var card = document.createElement("div");
+    card.className = "q";
+    card.id = "q" + q.n;
+
+    var head = document.createElement("div");
+    head.className = "head";
+    var num = document.createElement("div");
+    num.className = "num"; num.textContent = q.n;
+    var txt = document.createElement("div");
+    txt.className = "text";
+    var pen = document.createElement("div");
+    if (q.emoji) { var em = document.createElement("span"); em.className = "emoji"; em.textContent = q.emoji; em.setAttribute("aria-hidden","true"); pen.appendChild(em); }
+    pen.appendChild(document.createTextNode(""));
+    var spanEn = document.createElement("span"); spanEn.innerHTML = q.en; pen.appendChild(spanEn);
+    var pid = document.createElement("span"); pid.className = "idn"; pid.innerHTML = q.id;
+    txt.appendChild(pen); txt.appendChild(pid);
+    head.appendChild(num); head.appendChild(txt);
+    card.appendChild(head);
+
+    var row = document.createElement("div");
+    row.className = "row";
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off";
+    inp.id = "in" + q.n; inp.placeholder = "Answer / Jawaban";
+    inp.setAttribute("aria-label", "Answer for question " + q.n);
+    if (state.vals[q.n] != null) inp.value = state.vals[q.n];
+    var bc = document.createElement("button");
+    bc.type = "button"; bc.className = "btn-check"; bc.textContent = "Check / Periksa";
+    var bs = document.createElement("button");
+    bs.type = "button"; bs.className = "btn-sol"; bs.textContent = "Show solution / Lihat pembahasan";
+    row.appendChild(inp); row.appendChild(bc); row.appendChild(bs);
+    card.appendChild(row);
+
+    var verdict = document.createElement("div");
+    verdict.className = "verdict";
+    card.appendChild(verdict);
+
+    var sol = document.createElement("div");
+    sol.className = "sol"; sol.hidden = true;
+    var h4 = document.createElement("h4");
+    h4.textContent = "Step-by-step solution / Pembahasan langkah demi langkah";
+    var ol = document.createElement("ol");
+    q.steps.forEach(function(st){
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.innerHTML = st.en;
+      var b = document.createElement("span"); b.className = "idn"; b.innerHTML = st.id;
+      li.appendChild(a); li.appendChild(b); ol.appendChild(li);
+    });
+    var fin = document.createElement("div");
+    fin.className = "final-ans";
+    fin.innerHTML = "Answer / Jawaban: \\(" + q.ans + "\\)";
+    sol.appendChild(h4); sol.appendChild(ol); sol.appendChild(fin);
+    card.appendChild(sol);
+
+    function paintCard(){
+      var st = state.checked[q.n];
+      card.classList.toggle("right", st === true);
+      card.classList.toggle("wrong", st === false);
+      if (st === true){
+        verdict.className = "verdict ok";
+        verdict.textContent = "✅ Correct! / Benar!";
+      } else if (st === false){
+        verdict.className = "verdict no";
+        verdict.textContent = "❌ Not yet — try again, or open the solution. / Belum tepat — coba lagi, atau buka pembahasan.";
+      } else {
+        verdict.className = "verdict"; verdict.textContent = "";
+      }
+      sol.hidden = !state.open[q.n];
+      bs.textContent = state.open[q.n]
+        ? "Hide solution / Sembunyikan pembahasan"
+        : "Show solution / Lihat pembahasan";
+    }
+
+    inp.addEventListener("input", function(){
+      state.vals[q.n] = inp.value;
+      if (state.checked[q.n] === false){ delete state.checked[q.n]; paintCard(); paintScore(); }
+      snap();
+    });
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); bc.click(); } });
+
+    bc.addEventListener("click", function(){
+      var raw = (inp.value || "").replace(/[,\s$]/g, "");
+      if (raw === ""){ verdict.className = "verdict no"; verdict.textContent = "✏️ Type your answer first. / Ketik jawabanmu dulu."; return; }
+      var v = Number(raw);
+      state.checked[q.n] = (isFinite(v) && v === q.ans);
+      paintCard(); paintScore(); snap();
+    });
+    bs.addEventListener("click", function(){
+      state.open[q.n] = !state.open[q.n];
+      paintCard(); snap();
+    });
+
+    paintCard();
+    return card;
+  }
+
+  function go(sub){
+    state.sub = Math.min(TOTAL_SUBS, Math.max(1, sub));
+    var cards = document.querySelectorAll(".learn");
+    for (var i=0;i<cards.length;i++){
+      cards[i].hidden = (parseInt(cards[i].dataset.sub,10) !== state.sub);
+    }
+    var btns = steps.querySelectorAll("button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].setAttribute("aria-current", String(j+1 === state.sub));
+    }
+    var qs = QUESTIONS.filter(function(q){ return q.sub === state.sub; });
+    document.getElementById("practice-count").textContent =
+      qs.length + " questions in this sub-topic / " + qs.length + " soal pada sub-topik ini";
+    list.textContent = "";
+    qs.forEach(function(q){ list.appendChild(makeQ(q)); });
+    tex(list);
+    document.getElementById("prev").disabled = (state.sub === 1);
+    document.getElementById("next").disabled = (state.sub === TOTAL_SUBS);
+    document.getElementById("done").hidden = (state.sub !== TOTAL_SUBS);
+    paintScore();
+  }
+
+  document.getElementById("prev").addEventListener("click", function(){
+    go(state.sub - 1); window.scrollTo({top:0,behavior:"smooth"}); snap();
+  });
+  document.getElementById("next").addEventListener("click", function(){
+    go(state.sub + 1); window.scrollTo({top:0,behavior:"smooth"}); snap();
+  });
+
+  /* ---------- keep work across republish ---------- */
+  var hot = (window.claude && window.claude.hot) || null;
+  function snap(){ if (hot && hot.snapshot) hot.snapshot(function(){ return state; }); }
+
+  function start(saved){
+    if (saved && typeof saved === "object"){
+      if (saved.vals) state.vals = saved.vals;
+      if (saved.checked) state.checked = saved.checked;
+      if (saved.open) state.open = saved.open;
+      if (typeof saved.lang === "boolean") state.lang = saved.lang;
+      if (saved.rules) state.rules = true;
+      if (saved.sub) state.sub = saved.sub;
+    }
+    if (state.rules) modal.style.display = "none";
+    paintLang();
+    tex(document.querySelector("main"));
+    go(state.sub);
+    snap();
+  }
+
+  if (hot && hot.ready) { hot.ready(function(d){ start(d || {}); }); }
+  else { start({}); }
+})();
+</script>
+</body>
+</html>
